@@ -11,13 +11,7 @@ local function boss(name,short,id,hint,position,roles,rows,preview)
   bosses[#bosses+1]=g
 end
 
-boss("Chillhowl","Chillhowl",259867,
-  "Choose a tank swap call and reserve a movement ability for a sudden pull.",
-  "Spread five yards apart. Keep a clear route away from the boss.",
-  {"Agree on a swap before the pull.","Keep both tanks in range as the group moves.","Plan a fast exit from melee.","Leave a gap between your lane and the next player."},
-  {{"Bitter Cold","Stacks persist. Plan the first tank swap around ten stacks and rotate defensives as incoming damage rises."},
-   {"Frigid Squall into Furious Smash","As soon as the pull starts, run out. Aim for 20 yards of clearance before the smash. Wait for the impact before returning."},
-   {"Stalagmite Upheaval","Keep your spread as you reset. Sidestep incoming snowballs and reposition the boss away from ice."}})
+bosses[1]=a.chillhowl
 
 boss("Amethrax","Amethrax",259907,
   "Pick a direction to move around the room. Make sure both tanks know the route.",

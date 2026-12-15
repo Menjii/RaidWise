@@ -34,8 +34,10 @@ function addon.CreateMap(parent)
     l:SetText(s)
     return l
   end
-  art(map,"Den",188,188,376,"BACKGROUND")
-  caption(map,118,348,140,"ENTRANCE",12)
+  local den=CreateFrame("Frame",nil,map)
+  den:SetAllPoints()
+  art(den,"Den",188,188,376,"BACKGROUND")
+  caption(den,118,348,140,"ENTRANCE",12)
   local ground=CreateFrame("Frame",nil,map)
   local air=CreateFrame("Frame",nil,map)
   ground:SetAllPoints()
@@ -66,6 +68,12 @@ function addon.CreateMap(parent)
     art(air,"Guard",188+side*79,261,27)
   end
 
+  local frost={}
+  for i=1,3 do
+    frost[i]=CreateFrame("Frame",nil,map)
+    frost[i]:SetAllPoints()
+  end
+  addon.chillhowl.drawings(art,caption,pin,frost)
   local gold={.98,.79,.46}
   local title=J.text(map,393,10,212,17,gold)
   local roleLabels={}
@@ -80,12 +88,23 @@ function addon.CreateMap(parent)
   local note=J.text(map,393,228,209,14)
   note:SetSpacing(3)
   J.text(map,393,350,210,12,{.77,.73,.68}):SetText("Example only. Not live positions.")
-  function map:Draw(phase,role)
-    ground:SetShown(phase~=2)
-    air:SetShown(phase==2)
+  function map:Draw(phase,role,guide)
+    local icy=guide.mapKey=="chillhowl"
+    den:SetShown(not icy)
+    for i,layer in ipairs(frost) do layer:SetShown(icy and i==phase) end
+    ground:SetShown(not icy and phase~=2)
+    air:SetShown(not icy and phase==2)
     for _,pair in ipairs(rings) do pair[1]:SetShown(role==pair[2]) end
     for i,l in ipairs(roleLabels) do
       if i==role then l:SetTextColor(1,.86,.46) else l:SetTextColor(.96,.89,.73) end
+    end
+    if icy then
+      local copy=guide.mapText[phase]
+      title:SetText(copy[1])
+      key:SetText(copy[2])
+      note:SetText(role and guide.roles[role][2] or copy[3])
+      self:Show()
+      return
     end
     title:SetText(phases[phase])
     key:SetText(phase==2 and "Red lane / Guard skulls" or "Red zones / Head and tail")
