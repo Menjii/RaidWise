@@ -2,19 +2,25 @@ RaidWise 0.5.7-alpha | WoW Forever 1.60.1 | English
 Copy RaidWise (including the Media folder) to _forever_/Interface/AddOns/ and restart the game.
 No dependencies. Type /raidwise outside combat.
 
+Guide controls
+Left pair: Hints or Full Tactic (Mechanics Preview for unverified encounters).
+Right pair: Text or map. Starting Map shows the pull by role. Phase Map or
+Mechanic Map follows the active tab. Switching views keeps your selected tab.
+Opening another boss returns to hints in text view.
+
 Test in town
 1. Choose Onyxia's Lair. Switch roles. The active tab turns gold and the hint below the divider changes.
-2. Open Positioning. The preview only shows the pull. Switch roles and check the highlighted marker.
+2. Open Starting Map. The preview only shows the pull. Switch roles and check the highlighted marker.
    Shield = tank, cross = healer, crossed swords = melee DPS, bow = ranged DPS.
    The gold ring follows the selected role. The cave is an illustrated schematic.
-3. Choose Show Full Tactic. Switch between the three phases and open each map.
-4. Back to Hints hides spoilers. Escape closes the guide. Reopening starts with hints.
+3. Choose Full Tactic. Switch between the three phases and open each map.
+4. Hints hides spoilers. Escape closes the guide. Reopening starts with hints.
 5. Drag the window and check text at your UI scale. Entering combat closes the guide.
 For errors, use /console scriptErrors 1 and /reload. Save the first error and line number.
 
 Maps are illustrative and do not track the encounter. Phase thresholds are approximate.
 Barrow Deeps
-Choose a raid on the left. Positioning covers Onyxia and all eight Barrow Deeps encounters.
+Choose a raid on the left. Map coverage includes Onyxia and all eight Barrow Deeps encounters.
 The final three encounters offer ability previews and suggested responses pending raid verification.
 Personal Notes saves up to 3000 characters per encounter per character. Click Done to return.
 Use /reload after editing to check persistence. WoW writes saved variables on reload or logout.
@@ -44,8 +50,8 @@ Notes tests simulate a reload in memory. Confirm real persistence, layout, creat
 and client API compatibility in WoW. Do not include tests or .github in the addon ZIP.
 
 Chillhowl | 0.5.1-alpha
-Select Barrow Deeps > Chillhowl > Positioning. Change roles to highlight starting spots.
-Show Full Tactic > Positioning reveals Spread, Run out and Reset. These are recurring
+Select Barrow Deeps > Chillhowl > Starting Map. Change roles to highlight starting spots.
+Full Tactic > Phase Map reveals Spread, Run out and Reset. These are recurring
 steps, not health phases. The example uses two tanks, two healers and six DPS.
 The map is schematic. The red overlay represents Furious Smash, not Blizzard.
 Strategy and positioning references reviewed 2026-12-15
@@ -53,25 +59,25 @@ https://www.method.gg/wow-forever/raids/the-barrow-deeps/chillhowl
 https://guildos.me/forever/raids/barrow-deeps/chillhowl?lang=en
 
 Amethrax | 0.5.1-alpha
-Show Full Tactic > Positioning covers a repeating cycle. The example shows two tanks,
+Full Tactic > Phase Map covers a repeating cycle. The example shows two tanks,
 two healers and six DPS. Crystal locations, danger areas and distances are schematic.
 https://www.method.gg/wow-forever/raids/the-barrow-deeps/amethrax
 
 Elder Tangleclaw | 0.5.2-alpha
-Select Positioning for the opening spread. Show Full Tactic unlocks a sample pair
+Select Starting Map for the opening spread. Full Tactic unlocks a sample pair
 and the 30% overlap. Numbers indicate priority among totems, not spawn order.
 The arena and locations are schematic. No live tracking.
 https://www.method.gg/wow-forever/raids/the-barrow-deeps/elder-tangleclaw
 
 Khalith and Arrax | 0.5.3-alpha
-Open Barrow Deeps > Khalith > Positioning. Select Show Full Tactic and Positioning
+Open Barrow Deeps > Khalith > Starting Map. Select Full Tactic and Phase Map
 to compare Setup, Fixate and Rescue. These views show situations, not timed phases.
 One ranged player illustrates Fixate. The target and path can change.
 The illustrated arena, distances and clockwise direction are examples only.
 https://www.method.gg/wow-forever/raids/the-barrow-deeps/khalith-the-dreadspinner
 
 Well of Sorrow | 0.5.4-alpha
-Open Barrow Deeps > Well of Sorrow > Positioning. Show Full Tactic unlocks
+Open Barrow Deeps > Well of Sorrow > Starting Map. Full Tactic unlocks
 Setup, Power, Tears and Burn. The examples illustrate decisions during the
 fight. Targets, distances and pool positions are illustrative.
 https://www.method.gg/wow-forever/raids/the-barrow-deeps/well-of-sorrow

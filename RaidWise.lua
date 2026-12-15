@@ -46,7 +46,6 @@ for i=1,8 do
 end
 local notesButton=button(-225,507,206,"Personal Notes",function()
   writing=not writing
-  viewingMap=false
   refresh()
 end)
 
@@ -109,16 +108,28 @@ for i=1,4 do
     refresh()
   end)
 end
-local position=button(253,430,148,"Positioning",function()
-  viewingMap=not viewingMap
+-- Scope and presentation are independent. Changing scope keeps the current view.
+local hints=button(12,430,92,"Hints",function()
+  full,phase=false,1
   refresh()
 end)
-local toggle=button(420,430,190,"",function()
-  if writing then writing=false
-  else full=not full; phase=1 end
-  viewingMap=false
+local tactic=button(110,430,184,"",function()
+  full,phase=true,1
   refresh()
 end,"primary")
+local textView=button(370,430,100,"Text",function()
+  viewingMap=false
+  refresh()
+end)
+local mapView=button(476,430,162,"",function()
+  viewingMap=true
+  refresh()
+end)
+local done=button(448,430,190,"Done",function()
+  writing=false
+  refresh()
+end,"primary")
+local controls={hints,tactic,textView,mapView}
 refresh=function()
   setPortrait()
   heading:SetText(g.raid)
@@ -150,7 +161,7 @@ refresh=function()
     mode:SetText("Personal Notes")
     add({"Private to this character","Type below. Your notes are saved automatically."})
   elseif full then
-    mode:SetText(g.preview and "Mechanics Preview" or "Full tactic / "..data[phase].range)
+    mode:SetText(g.preview and "Mechanics Preview / Unverified" or "Full tactic / "..data[phase].range)
     for _,pair in ipairs(data[phase].rows) do add(pair) end
   else
     mode:SetText("Pre-pull hints")
@@ -158,7 +169,8 @@ refresh=function()
     add(g.roles[role])
   end
   local compact=writing or #data==1
-  local y=layout(raid,rows,compact,not full and not writing,viewingMap)
+  local showMap=viewingMap and not writing
+  local y=layout(raid,rows,compact,not full and not writing,showMap)
   scroll:SetShown(writing)
   if writing then
     editor:SetText(RaidWiseNotes[g.title] or "")
@@ -166,18 +178,27 @@ refresh=function()
     scroll:SetVerticalScroll(0)
     editor:SetFocus()
   else editor:ClearFocus() end
-  if viewingMap then map:Draw(full and phase or 1,not full and role,g) else map:Hide() end
-  position:SetShown(g.hasMap==true and not writing)
-  position:SetText(viewingMap and "Show Text" or "Positioning")
-  anchor(foot,18,y+9)
+  if showMap then map:Draw(full and phase or 1,not full and role,g) else map:Hide() end
   anchor(notesButton,-225,y)
-  foot:SetWidth(g.hasMap and 222 or 380)
-  foot:SetText(writing and "Up to 3000 characters." or
-    (g.preview and g.hasMap and "Unverified positioning.") or (g.preview and "Preview based on abilities. Strategy not yet confirmed.") or
-    (full and (#data>1 and "Choose a phase above." or "Review with your raid leader.")) or "Full tactic reveals mechanics.")
-  anchor(position,281,y)
-  anchor(toggle,448,y)
-  toggle:SetText(writing and "Done" or full and "Back to Hints" or g.preview and "Mechanics Preview" or "Show Full Tactic")
+  foot:SetShown(writing)
+  done:SetShown(writing)
+  for _,control in ipairs(controls) do control:SetShown(not writing) end
+  if writing then
+    anchor(foot,18,y+9)
+    foot:SetText("Up to 3000 characters.")
+    anchor(done,448,y)
+  else
+    anchor(hints,12,y)
+    anchor(tactic,110,y)
+    anchor(textView,370,y)
+    anchor(mapView,476,y)
+    tactic:SetText(g.preview and "Mechanics Preview" or "Full Tactic")
+    mapView:SetText(not full and "Starting Map" or g.preview and "Mechanic Map" or "Phase Map")
+    hints:Select(not full)
+    tactic:Select(full)
+    textView:Select(not viewingMap)
+    mapView:Select(viewingMap)
+  end
   root:SetSize(894,y+48)
   local scale=math.min(1,UIParent:GetWidth()/918,UIParent:GetHeight()/(y+80))
   root:SetScale(scale)
