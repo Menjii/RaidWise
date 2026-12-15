@@ -169,7 +169,7 @@ refresh=function()
     scroll:SetVerticalScroll(0)
     editor:SetFocus()
   else editor:ClearFocus() end
-  if viewingMap then map:Draw(full and phase or 1,not full and role) else map:Hide() end
+  if viewingMap then map:Draw(full and phase or 1,not full and role,g) else map:Hide() end
   position:SetShown(g.hasMap==true and not writing)
   position:SetText(viewingMap and "Show Text" or "Positioning")
   anchor(foot,18,y+9)

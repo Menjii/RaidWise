@@ -16,9 +16,9 @@ return function(ui)
   local bosses=ui.addon.raids[2].bosses
   assert(#bosses==8)
   for i,g in ipairs(bosses) do
-    if i>1 then click(g.short) end
+    if i>1 then click(g.short or g.title) end
     assert(ui.model.npc==g.npc and ui.find(g.title,"Label"))
-    assert(not ui.find("Positioning") and ui.find("Pre-pull hints","Label"))
+    assert((ui.find("Positioning")~=nil)==(i==1) and ui.find("Pre-pull hints","Label"))
     assert(#g.roles==4)
     for _,role in ipairs(g.roles) do
       if ui.find(role[1]).enabled then click(role[1]) end
