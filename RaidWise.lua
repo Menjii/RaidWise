@@ -1,5 +1,5 @@
 local _, addon = ...
-local root=CreateFrame("Frame","RaidWiseGuideFrame",UIParent,"BackdropTemplate")
+local root=CreateFrame("Frame","RaidWiseGuideFrame",UIParent)
 root:Hide()
 root:SetSize(894,555)
 root:SetPoint("CENTER")
@@ -10,9 +10,6 @@ root:SetMovable(true)
 root:RegisterForDrag("LeftButton")
 root:SetScript("OnDragStart",root.StartMoving)
 root:SetScript("OnDragStop",root.StopMovingOrSizing)
-root:SetBackdrop({bgFile="Interface/Buttons/WHITE8X8",edgeFile="Interface/Buttons/WHITE8X8",edgeSize=1})
-root:SetBackdropColor(.056,.067,.088,.99)
-root:SetBackdropBorderColor(.72,.53,.27)
 table.insert(UISpecialFrames,"RaidWiseGuideFrame")
 local f=CreateFrame("Frame",nil,root)
 f:SetPoint("TOPLEFT",244,0)
@@ -182,7 +179,9 @@ refresh=function()
   anchor(toggle,448,y)
   toggle:SetText(writing and "Done" or full and "Back to Hints" or g.preview and "Mechanics Preview" or "Show Full Tactic")
   root:SetSize(894,y+48)
-  root:SetScale(math.min(1,UIParent:GetWidth()/918,UIParent:GetHeight()/(y+80)))
+  local scale=math.min(1,UIParent:GetWidth()/918,UIParent:GetHeight()/(y+80))
+  root:SetScale(scale)
+  J.updateBorders(scale)
 end
 root:SetScript("OnHide",function() editor:ClearFocus(); shownNpc=nil; reset() end)
 local current
@@ -196,13 +195,15 @@ local function detect()
   if r and r~=current then choose(r,1) end
   current=r
 end
-for _,event in ipairs({"ADDON_LOADED","PLAYER_ENTERING_WORLD","ZONE_CHANGED_NEW_AREA","PLAYER_REGEN_DISABLED"}) do
+for _,event in ipairs({"ADDON_LOADED","PLAYER_ENTERING_WORLD","ZONE_CHANGED_NEW_AREA","PLAYER_REGEN_DISABLED","UI_SCALE_CHANGED","DISPLAY_SIZE_CHANGED"}) do
   root:RegisterEvent(event)
 end
 root:SetScript("OnEvent",function(_,event,name)
   if event=="ADDON_LOADED" then
     if name=="RaidWise" then RaidWiseNotes=RaidWiseNotes or {} end
   elseif event=="PLAYER_REGEN_DISABLED" then root:Hide()
+  elseif event=="UI_SCALE_CHANGED" or event=="DISPLAY_SIZE_CHANGED" then
+    if root:IsShown() then refresh() end
   else detect() end
 end)
 SLASH_RAIDWISE1="/raidwise"
