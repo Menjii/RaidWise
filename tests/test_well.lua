@@ -1,0 +1,28 @@
+return function(ui)
+  local function count(name)
+    local n=0
+    for _,obj in ipairs(ui.objects) do
+      if obj.path=="Interface/AddOns/RaidWise/Media/"..name..".tga" and obj:visible() then n=n+1 end
+    end
+    return n
+  end
+  local click=ui.click
+  click("Barrow Deeps")
+  click("Well of Sorrow")
+  click("Positioning")
+  assert(count("Moonwell")==1 and count("PowerPulse")==0 and count("Focus")==2)
+  click("Ranged")
+  assert(count("Focus")==5)
+  click("Show Full Tactic")
+  click("Positioning")
+  assert(count("Focus")==0 and ui.find("Stay in melee","Label"))
+  click("2 - Power")
+  assert(count("PowerPulse")==3 and count("CleansePool")==0)
+  click("3 - Tears")
+  assert(count("CorruptTear")==3 and count("PowerPulse")==0)
+  click("4 - Burn")
+  assert(count("CleansePool")==3 and count("PowerPulse")==3 and count("CorruptTear")==0)
+  click("Back to Hints")
+  click("Positioning")
+  assert(count("CleansePool")==0 and count("PowerPulse")==0)
+end
