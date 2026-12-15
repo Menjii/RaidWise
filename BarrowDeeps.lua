@@ -15,15 +15,7 @@ bosses[1]=a.chillhowl
 
 bosses[2]=a.amethrax
 
-boss("Elder Tangleclaw","Elder Tangleclaw",259904,
-  "Make sure everyone can switch targets quickly. Pick one player to call priorities.",
-  "Keep ranged players separated by roughly eight yards.",
-  {"Keep the boss accessible to melee.","Assign a backup healer for emergencies.","Keep a quick single-target attack ready.","Watch for targets beyond melee reach."},
-  {{"Chain Lightning","Stay spread, including while changing targets. Avoid running through a group of ranged players."},
-   {"Totems","Use direct attacks. Focus Fire first, then Wind, Water and Earth. Do not rely on area damage."},
-   {"Water bubbles","Attack trapped players' bubbles, starting with healers. Destroying the Water totem alone will not free them."},
-   {"Final 30%","All four totems can appear together. Save burst damage and healing cooldowns for this overlap."}})
-
+bosses[3]=a.elder
 boss("Khalith the Dreadspinner","Khalith",259902,
   "Assign slows and poison removal. Decide who calls target switches.",
   "Leave an open loop around the group for anyone being chased.",
