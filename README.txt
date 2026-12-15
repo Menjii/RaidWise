@@ -1,4 +1,4 @@
-RaidWise 0.5.1-alpha | WoW Forever 1.60.1 | English
+RaidWise 0.5.2-alpha | WoW Forever 1.60.1 | English
 Copy RaidWise (including the Media folder) to _forever_/Interface/AddOns/ and restart the game.
 No dependencies. Type /raidwise outside combat.
 
@@ -14,7 +14,7 @@ For errors, use /console scriptErrors 1 and /reload. Save the first error and li
 
 Maps are illustrative and do not track the encounter. Phase thresholds are approximate.
 Barrow Deeps
-Choose a raid on the left, then one of eight encounters. Maps cover Onyxia, Chillhowl and Amethrax.
+Choose a raid on the left, then one of eight encounters. Maps cover Onyxia, Chillhowl, Amethrax and Elder Tangleclaw.
 The final three encounters offer ability previews and suggested responses pending raid verification.
 Personal Notes saves up to 3000 characters per encounter per character. Click Done to return.
 Use /reload after editing to check persistence. WoW writes saved variables on reload or logout.
@@ -56,3 +56,9 @@ Amethrax | 0.5.1-alpha
 Show Full Tactic > Positioning covers a repeating cycle. The example shows two tanks,
 two healers and six DPS. Crystal locations, danger areas and distances are schematic.
 https://www.method.gg/wow-forever/raids/the-barrow-deeps/amethrax
+
+Elder Tangleclaw | 0.5.2-alpha
+Select Positioning for the opening spread. Show Full Tactic unlocks a sample pair
+and the 30% overlap. Numbers indicate priority among totems, not spawn order.
+The arena and locations are schematic. No live tracking.
+https://www.method.gg/wow-forever/raids/the-barrow-deeps/elder-tangleclaw
