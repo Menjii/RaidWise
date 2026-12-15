@@ -13,7 +13,7 @@ return function(savedNotes)
     SetAutoFocus SetBackdrop SetBackdropBorderColor SetBackdropColor SetClampedToScreen
     SetColorTexture SetCursorPosition SetFocus SetFontObject SetFrameStrata SetJustifyH
     SetMaxLetters SetMovable SetMultiLine SetPoint SetPortraitZoom SetScale SetScrollChild
-    SetSize SetSpacing SetTexture SetWidth StartMoving StopMovingOrSizing
+    SetSize SetSpacing SetTexture SetWidth SetFont SetTextColor SetShadowOffset SetFontString StartMoving StopMovingOrSizing
   ]], "%w+") do m[name] = function() end end
 
   function env.CreateFrame(kind, name, parent)
