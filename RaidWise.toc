@@ -1,8 +1,10 @@
 ## Interface: 16001
 ## Title: |cffffce79RaidWise|r
-## Notes: Onyxia - Pre-pull guide. Type /raidwise
-## Version: 0.2.0-alpha
+## Notes: Onyxia and Barrow Deeps - Pre-pull guide. Type /raidwise
+## Version: 0.3.0-alpha
 ## IconTexture: Interface\Icons\INV_Misc_Book_09
+## SavedVariablesPerCharacter: RaidWiseNotes
 Onyxia.lua
+BarrowDeeps.lua
 Positioning.lua
 RaidWise.lua
