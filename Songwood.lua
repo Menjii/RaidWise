@@ -43,7 +43,7 @@ function guide.drawings(art,caption,pin,layers)
   local safe={{1,188,235},{3,122,235},{3,254,235},{3,188,285},{2,66,253},{2,310,253},
     {4,92,316},{4,143,316},{4,233,316},{4,284,316}}
   for i,f in ipairs(layers) do
-    art(f,"Prison",188,188,376,"BACKGROUND")
+    art(f,"ArcaneHall",188,188,376,"BACKGROUND")
     art(f,"Songwood",188,i==3 and 77 or 95,40)
     local group=spread
     if i==2 then
