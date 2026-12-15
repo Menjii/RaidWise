@@ -2,6 +2,8 @@ return function(ui)
   local click=ui.click
   assert(ui.model.npc==10184 and ui.find("Pre-pull hints","Label"))
   click("Healer")
+  assert(not ui.find("Healer").enabled and ui.find("Tank").enabled)
+  assert(ui.find(ui.addon.guide.roles[2][2],"Label"))
   click("Positioning")
   assert(ui.find("Starting positions","Label"))
   click("Show Full Tactic")

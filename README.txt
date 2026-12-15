@@ -1,9 +1,9 @@
-RaidWise 0.3.0-alpha | WoW Forever 1.60.1 | English
-Copy RaidWise to _forever_/Interface/AddOns/ and restart the game.
+RaidWise 0.4.0-alpha | WoW Forever 1.60.1 | English
+Copy RaidWise (including the Media folder) to _forever_/Interface/AddOns/ and restart the game.
 No dependencies. Type /raidwise outside combat.
 
 Test in town
-1. Choose Onyxia's Lair. Switch roles. Only the last hint changes.
+1. Choose Onyxia's Lair. Switch roles. The active tab turns gold and the hint below the divider changes.
 2. Open Positioning. The preview only shows the pull. Switch roles and check the highlighted marker.
 3. Choose Show Full Tactic. Switch between the three phases and open each map.
 4. Back to Hints hides spoilers. Escape closes the guide. Reopening starts with hints.
