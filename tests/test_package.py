@@ -26,6 +26,17 @@ class Packaging(unittest.TestCase):
         self.assertEqual(toc, (ROOT / "RaidWise.toc").read_text())
         self.assertEqual(readme, (ROOT / "README.txt").read_text())
 
+    def test_packaged_icon(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with ZipFile(build("v0.6.0-beta", Path(tmp))) as archive:
+                toc = archive.read("RaidWise/RaidWise.toc").decode()
+                icon, = [line.split(": ", 1)[1] for line in toc.splitlines()
+                         if line.startswith("## IconTexture: ")]
+                path = icon.replace("\\", "/")
+                self.assertTrue(path.startswith("Interface/AddOns/RaidWise/Media/"))
+                data = archive.read(path.removeprefix("Interface/AddOns/"))
+                self.assertEqual(data, (ROOT / "Media/RaidWise.tga").read_bytes())
+
     def test_invalid_tags(self):
         for tag in ("main", "v1", "v1.0.0-rc", "v01.0.1", "v1.2.3/../oops"):
             with self.assertRaises(ValueError):
