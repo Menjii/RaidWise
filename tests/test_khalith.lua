@@ -32,5 +32,5 @@ return function(ui)
   click("Positioning")
   check(1)
   click("Sonya Darkhallow")
-  assert(not ui.find("Positioning"))
+  assert(ui.find("Positioning"))
 end
