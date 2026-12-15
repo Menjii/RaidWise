@@ -176,7 +176,7 @@ refresh=function()
   anchor(notesButton,-225,y)
   foot:SetWidth(g.hasMap and 222 or 380)
   foot:SetText(writing and "Up to 3000 characters." or
-    (g.preview and "Preview based on abilities. Strategy not yet confirmed.") or
+    (g.preview and g.hasMap and "Unverified positioning.") or (g.preview and "Preview based on abilities. Strategy not yet confirmed.") or
     (full and (#data>1 and "Choose a phase above." or "Review with your raid leader.")) or "Full tactic reveals mechanics.")
   anchor(position,281,y)
   anchor(toggle,448,y)
