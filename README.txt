@@ -1,4 +1,4 @@
-RaidWise 0.5.7-alpha | WoW Forever 1.60.1 | English
+RaidWise 0.5.8-alpha | WoW Forever 1.60.1 | English
 Copy RaidWise (including the Media folder) to _forever_/Interface/AddOns/ and restart the game.
 No dependencies. Type /raidwise outside combat.
 

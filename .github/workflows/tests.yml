@@ -18,3 +18,66 @@ jobs:
         run: luac5.1 -p *.lua tests/*.lua
       - name: Run simulated WoW tests
         run: lua5.1 tests/run.lua
+      - name: Test release packaging
+        run: python3 -B tests/test_package.py
+
+  release:
+    needs: lua
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Build from the tested tag
+        run: python3 scripts/package.py "$GITHUB_REF_NAME"
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          archive="dist/RaidWise-${tag#v}.zip"
+          flags=(--verify-tag --generate-notes --title "RaidWise $tag")
+          if [[ "$tag" == *-* ]]; then flags+=(--prerelease --latest=false); fi
+          gh release create "$tag" "$archive" "${flags[@]}"
+
+  curseforge:
+    needs: release
+    if: vars.CURSEFORGE_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Download the published ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --pattern "RaidWise-${GITHUB_REF_NAME#v}.zip"
+      - name: Submit to CurseForge
+        env:
+          CF_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          CF_PROJECT: ${{ vars.CURSEFORGE_PROJECT_ID }}
+          CF_VERSION: ${{ vars.CURSEFORGE_GAME_VERSION_ID }}
+        run: |
+          set -o pipefail
+          : "${CF_TOKEN:?Set the CURSEFORGE_TOKEN secret}"
+          [[ "$CF_PROJECT" =~ ^[1-9][0-9]*$ && "$CF_VERSION" =~ ^[1-9][0-9]*$ ]] || {
+            echo "Set numeric CurseForge project and game version IDs"; exit 1;
+          }
+          tag="$GITHUB_REF_NAME"
+          case "$tag" in
+            *-alpha*) channel=alpha ;;
+            *-beta*) channel=beta ;;
+            *) channel=release ;;
+          esac
+          metadata=$(jq -nc --arg name "RaidWise $tag" --arg channel "$channel" \
+            --argjson version "$CF_VERSION" \
+            --arg notes "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$tag" \
+            '{displayName:$name,releaseType:$channel,gameVersions:[$version],changelog:$notes,changelogType:"text"}')
+          curl --fail-with-body --silent --show-error \
+            --header "X-Api-Token: $CF_TOKEN" \
+            --form-string "metadata=$metadata" --form "file=@RaidWise-${tag#v}.zip" \
+            "https://wow.curseforge.com/api/projects/$CF_PROJECT/upload-file" | jq -e '.id > 0'
