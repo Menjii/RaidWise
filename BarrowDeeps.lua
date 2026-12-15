@@ -18,13 +18,7 @@ bosses[2]=a.amethrax
 bosses[3]=a.elder
 bosses[4]=a.khalith
 bosses[5]=a.well
-boss("Ravus and Darlissa","Ravus & Darlissa",259905,
-  "Assign a caller to track both sides. Agree on a starting split.",
-  "Use opposite sides as landmarks and leave the middle open.",
-  {"Keep both enemies visible.","Cover both groups before movement starts.","Watch your allegiance when switching targets.","Keep extra space between partners."},
-  {{"Shared health","The pair share a health pool. Prioritize a stable split over trying to equalize their health."},
-   {"Subjects","Track Ravus Reverers and Darlissa Devotees. Either boss enrages at seven followers. Call an imbalance before it reaches that threshold."},
-   {"Primal Attraction","Linked players are forced toward each other. Start far apart to buy time. Contact triggers Love Crazed. Verify the release method with your group."}},true)
+bosses[6]=a.pair
 
 boss("Del'lynar Songwood","Del'lynar Songwood",259911,
   "Agree on a rotation for intercepts. Call out when you cannot take another hit.",

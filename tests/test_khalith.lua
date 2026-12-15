@@ -31,6 +31,6 @@ return function(ui)
   click("Back to Hints")
   click("Positioning")
   check(1)
-  click("Ravus & Darlissa")
+  click("Del'lynar Songwood")
   assert(not ui.find("Positioning"))
 end

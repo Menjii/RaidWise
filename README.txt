@@ -1,4 +1,4 @@
-RaidWise 0.5.4-alpha | WoW Forever 1.60.1 | English
+RaidWise 0.5.5-alpha | WoW Forever 1.60.1 | English
 Copy RaidWise (including the Media folder) to _forever_/Interface/AddOns/ and restart the game.
 No dependencies. Type /raidwise outside combat.
 
@@ -14,7 +14,7 @@ For errors, use /console scriptErrors 1 and /reload. Save the first error and li
 
 Maps are illustrative and do not track the encounter. Phase thresholds are approximate.
 Barrow Deeps
-Choose a raid on the left, then one of eight encounters. Maps cover Onyxia, Chillhowl, Amethrax, Elder Tangleclaw, Khalith and Well of Sorrow.
+Choose a raid on the left, then one of eight encounters. Maps cover Onyxia, Chillhowl, Amethrax, Elder Tangleclaw, Khalith, Well of Sorrow and Ravus & Darlissa.
 The final three encounters offer ability previews and suggested responses pending raid verification.
 Personal Notes saves up to 3000 characters per encounter per character. Click Done to return.
 Use /reload after editing to check persistence. WoW writes saved variables on reload or logout.
@@ -76,3 +76,9 @@ Setup, Power, Tears and Burn. The examples illustrate decisions during the
 fight. Targets, distances and pool positions are illustrative.
 https://www.method.gg/wow-forever/raids/the-barrow-deeps/well-of-sorrow
 https://guildos.me/forever/raids/barrow-deeps/well-of-sorrow?lang=en
+
+Ravus and Darlissa | 0.5.5-alpha
+Mechanics Preview covers shared health, Subjects and Primal Attraction.
+The room, split, counts and linked players are examples. These tabs explain
+abilities, not a phase order. No confirmed way to break the link is assumed.
+https://guildos.me/forever/raids/barrow-deeps/ravus-and-darlissa?lang=en
