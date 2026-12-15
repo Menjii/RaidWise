@@ -17,15 +17,7 @@ bosses[2]=a.amethrax
 
 bosses[3]=a.elder
 bosses[4]=a.khalith
-boss("Well of Sorrow","Well of Sorrow",259866,
-  "Agree on three separate drop locations and a call for the final burn.",
-  "Keep one player in melee range at all times. Leave space around the group.",
-  {"Maintain melee contact.","Plan group healing and a separate tank cooldown.","Make sure someone stays in if you move out.","Leave room to spread without losing sight of healers."},
-  {{"Power Overwhelming","Affected players gain offensive power but hurt nearby allies. Stay eight yards away from others and watch your stacks."},
-   {"Corrupted Tears","Place the three green pools apart. Use them to clear dangerous stacks. Coordinate resets so the group does not waste pools."},
-   {"Hydraulic Press and Merciless Flood","Use mitigation on the tank for Press and group healing for Flood. Keep someone in melee throughout."},
-   {"Closing the fight","Watch the four-minute limit. Around 30%, decide whether healing can support a final push without further resets."}})
-
+bosses[5]=a.well
 boss("Ravus and Darlissa","Ravus & Darlissa",259905,
   "Assign a caller to track both sides. Agree on a starting split.",
   "Use opposite sides as landmarks and leave the middle open.",
