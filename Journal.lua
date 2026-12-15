@@ -116,7 +116,7 @@ function J.decorate(root,f)
         end
       end
     end
-    local bottom=math.max(495,y+8)
+    local bottom=map and 542 or math.max(495,y+8)
     page:ClearAllPoints()
     page:SetPoint("TOPLEFT",12,-top)
     page:SetSize(626,bottom-top)

@@ -1,80 +1,95 @@
-local _, addon = ...
--- Coordinates are relative to the diagram, with the entrance at the bottom.
+local _,addon=...
+local J=addon.journal
+local roles={"Tank","Healer","Melee","Ranged"}
+local labels={"Tank","Healer","Melee DPS","Ranged DPS"}
+local advice={
+  "Face Onyxia toward the far wall. Keep your back to the wall.",
+  "Hold the middle distance. Keep both the tank and your flank in range.",
+  "Take the inner flank beside the wings. Avoid the head and tail.",
+  "Use the outer flank. Stay spread and keep away from the egg nests."
+}
+local phases={"Starting positions","Air phase","After landing"}
+local notes={
+  "Only the tank stands in front. Melee take the inner flanks. Ranged stay farther out.",
+  "Step sideways out of Deep Breath. Its direction varies. Split the two guards near the entrance and avoid Blast Nova.",
+  "Let the tank turn Onyxia first. After fear, leave the lava cracks and return to a safe flank."
+}
+
+-- Coordinates in the 376-unit square refer to the centre of each icon.
 function addon.CreateMap(parent)
   local map=CreateFrame("Frame",nil,parent)
-  map:SetPoint("TOPLEFT",25,-135)
-  map:SetSize(600,280)
+  map:SetPoint("TOPLEFT",20,-158)
+  map:SetSize(610,376)
   map:Hide()
-  local function rect(frame,x,y,w,h,r,g,b)
-    local t=frame:CreateTexture(nil,"BACKGROUND")
-    t:SetPoint("TOPLEFT",x,-y)
-    t:SetSize(w,h)
-    t:SetColorTexture(r,g,b,1)
+  local function art(frame,name,x,y,size,layer)
+    local t=frame:CreateTexture(nil,layer or "ARTWORK")
+    t:SetPoint("TOPLEFT",x-size/2,-y+size/2)
+    t:SetSize(size,size)
+    J.art(t,name)
+    return t
   end
-  local function text(frame,x,y,w,value,center)
-    local l=frame:CreateFontString(nil,"OVERLAY","GameFontHighlight")
-    l:SetPoint("TOPLEFT",x,-y)
-    l:SetWidth(w)
-    l:SetJustifyH(center and "CENTER" or "LEFT")
-    l:SetSpacing(3)
-    l:SetText(value)
+  local function caption(frame,x,y,w,s,size)
+    local l=J.text(frame,x,y,w,size or 13,nil,"CENTER")
+    l:SetShadowOffset(1,-1)
+    l:SetText(s)
     return l
   end
-  rect(map,0,0,330,276,.032,.039,.055)
-  for y=0,244,4 do
-    local radius=math.floor(153*math.sqrt(1-((y-122)/124)^2))
-    rect(map,165-radius,y+9,2*radius,4,.15,.115,.106)
-  end
-  text(map,0,255,330,"|cffd2b58bENTRANCE|r",true)
+  art(map,"Den",188,188,376,"BACKGROUND")
+  caption(map,118,348,140,"ENTRANCE",12)
   local ground=CreateFrame("Frame",nil,map)
   local air=CreateFrame("Frame",nil,map)
   ground:SetAllPoints()
   air:SetAllPoints()
-  local colors={"75bdff","6be3a1","ffc569","d5a5ff"}
-  local marks={}
-  local function marker(frame,x,y,id)
-    local label=text(frame,x-21,y-8,42,"",true)
-    marks[#marks+1]={label,id}
+  local rings={}
+  local function pin(frame,id,x,y,size)
+    local ring=art(frame,"Focus",x,y,size+12,"BORDER")
+    rings[#rings+1]={ring,id}
+    art(frame,roles[id],x,y,size)
   end
-  marker(ground,165,36,1)
-  text(ground,124,54,82,"|cffff9776^\nONYXIA|r",true)
-  rect(ground,152,95,26,113,.32,.115,.10)
-  text(ground,137,156,56,"Tail",true)
+
+  art(ground,"Sweep",188,188,376,"BACKGROUND")
+  art(ground,"Drake",188,148,136,"BORDER")
+  caption(ground,142,213,92,"ONYXIA",12)
+  pin(ground,1,188,51,30)
+  art(air,"Breath",188,188,376,"BACKGROUND")
+  caption(air,123,50,130,"ONYXIA",12)
+  caption(air,120,204,136,"Deep Breath",12)
   for _,side in ipairs({-1,1}) do
-    marker(ground,165+side*68,87,3)
-    marker(ground,165+side*106,122,4)
-    marker(ground,165+side*78,164,2)
-    text(ground,135+side*102,193,60,"|cffc9967bEggs|r",true)
+    pin(ground,3,188+side*64,155,30)
+    pin(ground,4,188+side*120,115,30)
+    pin(ground,4,188+side*128,192,30)
+    pin(ground,2,188+side*75,236,30)
+    pin(air,4,188+side*88,85,30)
+    pin(air,2,188+side*121,138,30)
+    pin(air,3,188+side*86,229,30)
+    pin(air,1,188+side*76,292,30)
+    art(air,"Guard",188+side*79,261,27)
   end
-  rect(air,139,14,52,236,.36,.115,.10)
-  text(air,119,38,92,"ONYXIA\nv",true)
-  text(air,95,112,140,"<     MOVE     >",true)
-  for _,side in ipairs({-1,1}) do
-    marker(air,165+side*83,62,4)
-    marker(air,165+side*113,104,2)
-    marker(air,165+side*86,149,3)
-    marker(air,165+side*66,187,1)
-    text(air,135+side*66,200,60,"Guard",true)
+
+  local gold={.98,.79,.46}
+  local title=J.text(map,393,10,212,17,gold)
+  local roleLabels={}
+  for i,name in ipairs(labels) do
+    local y=55+(i-1)*35
+    pin(map,i,407,y,24)
+    roleLabels[i]=J.text(map,430,y-7,172,14)
+    roleLabels[i]:SetText(name)
   end
-  local title=text(map,351,7,246,"")
-  text(map,351,37,246,"|cff75bdffT  Tank|r        |cff6be3a1H  Healer|r\n|cffffc569M  Melee|r     |cffd5a5ffR  Ranged|r")
-  local note=text(map,351,90,246,"")
-  text(map,351,249,246,"|cffb4b8c2Example only - not live positions.|r")
-  local tips={
-    "Face Onyxia toward the far wall. Only the main tank stands in front.\n\nUse either flank. Keep clear of the tail and the eggs.",
-    "Red shows one possible Deep Breath path. The direction changes. Move across the path to get clear.\n\nSpread out. Split the guards near the entrance and leave Blast Nova range.",
-    "Let the tank turn Onyxia back toward the wall before moving in.\n\nAfter fear, avoid lava cracks and return to the nearest safe flank."
-  }
+  J.box(map,393,183,203,1,{.51,.37,.22})
+  local key=J.text(map,393,199,210,13,gold)
+  local note=J.text(map,393,228,209,14)
+  note:SetSpacing(3)
+  J.text(map,393,350,210,12,{.77,.73,.68}):SetText("Example only. Not live positions.")
   function map:Draw(phase,role)
     ground:SetShown(phase~=2)
     air:SetShown(phase==2)
-    for _,m in ipairs(marks) do
-      local id=m[2]
-      local key=({"T","H","M","R"})[id]
-      m[1]:SetText("|cff"..colors[id]..(role==id and "["..key.."]" or key).."|r")
+    for _,pair in ipairs(rings) do pair[1]:SetShown(role==pair[2]) end
+    for i,l in ipairs(roleLabels) do
+      if i==role then l:SetTextColor(1,.86,.46) else l:SetTextColor(.96,.89,.73) end
     end
-    title:SetText("|cffffcf80"..({"Starting positions","Air phase","After landing"})[phase].."|r")
-    note:SetText(tips[phase])
+    title:SetText(phases[phase])
+    key:SetText(phase==2 and "Red lane / Guard skulls" or "Red zones / Head and tail")
+    note:SetText(advice[role] or notes[phase])
     self:Show()
   end
   return map

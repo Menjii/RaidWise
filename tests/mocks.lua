@@ -13,7 +13,7 @@ return function(savedNotes)
     SetAutoFocus SetBackdrop SetBackdropBorderColor SetBackdropColor SetClampedToScreen
     SetColorTexture SetCursorPosition SetFocus SetFontObject SetFrameStrata SetJustifyH
     SetMaxLetters SetMovable SetMultiLine SetPoint SetPortraitZoom SetScale SetScrollChild
-    SetSize SetSpacing SetTexture SetWidth SetFont SetTextColor SetShadowOffset SetFontString StartMoving StopMovingOrSizing
+    SetSize SetSpacing SetWidth SetFont SetTextColor SetShadowOffset SetFontString StartMoving StopMovingOrSizing
   ]], "%w+") do m[name] = function() end end
 
   function env.CreateFrame(kind, name, parent)
@@ -28,6 +28,7 @@ return function(savedNotes)
   end
   function m:CreateFontString() return env.CreateFrame("Label",nil,self) end
   function m:CreateTexture() return env.CreateFrame("Texture",nil,self) end
+  function m:SetTexture(path) self.path=path end
   function m:GetWidth() return 1280 end
   function m:GetHeight() return 720 end
   function m:GetStringHeight() return #self.text/5 end
