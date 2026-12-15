@@ -1,10 +1,12 @@
-RaidWise 0.4.0-alpha | WoW Forever 1.60.1 | English
+RaidWise 0.4.1-alpha | WoW Forever 1.60.1 | English
 Copy RaidWise (including the Media folder) to _forever_/Interface/AddOns/ and restart the game.
 No dependencies. Type /raidwise outside combat.
 
 Test in town
 1. Choose Onyxia's Lair. Switch roles. The active tab turns gold and the hint below the divider changes.
 2. Open Positioning. The preview only shows the pull. Switch roles and check the highlighted marker.
+   Shield = tank, cross = healer, crossed swords = melee DPS, bow = ranged DPS.
+   The gold ring follows the selected role. The cave is an illustrated schematic.
 3. Choose Show Full Tactic. Switch between the three phases and open each map.
 4. Back to Hints hides spoilers. Escape closes the guide. Reopening starts with hints.
 5. Drag the window and check text at your UI scale. Entering combat closes the guide.
