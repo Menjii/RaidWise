@@ -29,14 +29,47 @@ function J.text(parent,x,y,w,size,c,align)
   return l
 end
 
+-- Keep opposite edges one physical pixel apart from the fill, even at fractional UI scales.
+local fills={}
+local lastInset
+function J.updateBorders(scale)
+  local height
+  if GetPhysicalScreenSize then
+    local _,pixels=GetPhysicalScreenSize()
+    height=pixels
+  end
+  local inset
+  if height and height>0 then
+    inset=UIParent:GetHeight()/height/scale
+  else
+    inset=1/(UIParent:GetEffectiveScale()*scale)
+  end
+  if inset==lastInset then return end
+  lastInset=inset
+  for _,fill in ipairs(fills) do
+    fill:ClearAllPoints()
+    fill:SetPoint("TOPLEFT",inset,-inset)
+    fill:SetPoint("BOTTOMRIGHT",-inset,inset)
+  end
+end
+
+local function bordered(parent,lineColor,fillColor)
+  local line=parent:CreateTexture(nil,"BACKGROUND",nil,1)
+  line:SetAllPoints(parent)
+  color(line,lineColor)
+  local fill=parent:CreateTexture(nil,"BACKGROUND",nil,2)
+  color(fill,fillColor)
+  fills[#fills+1]=fill
+  return line,fill
+end
+
 function J.button(parent,x,y,w,caption,action,style,number)
   local b=CreateFrame("Button",nil,parent)
   local list=style=="list"
   local h=list and 32 or 34
   b:SetPoint("TOPLEFT",x,-y)
   b:SetSize(w,h)
-  local line=J.box(b,0,0,w,h,bronze)
-  local fill=J.box(b,1,1,w-2,h-2,dark,"BACKGROUND",2)
+  local line,fill=bordered(b,bronze,dark)
   local bar=J.box(b,0,0,3,h,gold,"ARTWORK")
   local l=J.text(b,0,0,w-(list and 42 or 8),list and 13 or 14,ivory)
   b:SetFontString(l)
@@ -72,7 +105,8 @@ function J.button(parent,x,y,w,caption,action,style,number)
 end
 
 function J.decorate(root,f)
-  local leather=root:CreateTexture(nil,"BACKGROUND")
+  bordered(root,{.72,.53,.27},{.056,.067,.088})
+  local leather=root:CreateTexture(nil,"BACKGROUND",nil,3)
   leather:SetPoint("TOPLEFT",3,-3)
   leather:SetPoint("BOTTOMRIGHT",-3,3)
   J.art(leather,"Leather")

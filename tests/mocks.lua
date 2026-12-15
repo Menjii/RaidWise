@@ -16,6 +16,13 @@ return function(savedNotes)
     SetSize SetSpacing SetWidth SetFont SetTextColor SetShadowOffset SetFontString StartMoving StopMovingOrSizing
   ]], "%w+") do m[name] = function() end end
 
+  function env.GetPhysicalScreenSize() return 1280,ui.pixels or 720 end
+  function m:SetScale(scale) self.scale=scale end
+  function m:ClearAllPoints() self.points={} end
+  function m:SetPoint(key,x,y)
+    self.points=self.points or {}
+    self.points[key]={x,y}
+  end
   function env.CreateFrame(kind, name, parent)
     local obj = setmetatable({
       kind=kind, parent=parent, shown=true, enabled=true, text="", scripts={}, events={}
@@ -27,10 +34,14 @@ return function(savedNotes)
     return obj
   end
   function m:CreateFontString() return env.CreateFrame("Label",nil,self) end
-  function m:CreateTexture() return env.CreateFrame("Texture",nil,self) end
+  function m:CreateTexture(_,layer,_,level)
+    local t=env.CreateFrame("Texture",nil,self)
+    t.layer,t.level=layer,level
+    return t
+  end
   function m:SetTexture(path) self.path=path end
   function m:GetWidth() return 1280 end
-  function m:GetHeight() return 720 end
+  function m:GetHeight() return ui.height or 720 end
   function m:GetStringHeight() return #self.text/5 end
   function m:GetVerticalScroll() return self.offset or 0 end
   function m:SetVerticalScroll(v) self.offset=v end
