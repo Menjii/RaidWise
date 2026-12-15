@@ -13,13 +13,7 @@ end
 
 bosses[1]=a.chillhowl
 
-boss("Amethrax","Amethrax",259907,
-  "Pick a direction to move around the room. Make sure both tanks know the route.",
-  "Start near a wall. Leave the space in front of the boss to the active tank.",
-  {"Keep your back to the wall.","Reserve group healing for consecutive hits.","Follow the boss from behind.","Stay ahead of the group's movement without crossing the front."},
-  {{"Crystal Breaker","The frontal attack hits three times and knocks the tank back. Have the other tank take over after the sequence, keeping the boss pointed away."},
-   {"Crystal placement","As a large crystal appears, move along the wall in the agreed direction. Small steps preserve floor space."},
-   {"Geode Pulse","Prepare for two waves of raid damage. Heal between pulses and keep moving until everyone is clear of the crystal."}})
+bosses[2]=a.amethrax
 
 boss("Elder Tangleclaw","Elder Tangleclaw",259904,
   "Make sure everyone can switch targets quickly. Pick one player to call priorities.",

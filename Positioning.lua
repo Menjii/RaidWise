@@ -68,12 +68,18 @@ function addon.CreateMap(parent)
     art(air,"Guard",188+side*79,261,27)
   end
 
-  local frost={}
-  for i=1,3 do
-    frost[i]=CreateFrame("Frame",nil,map)
-    frost[i]:SetAllPoints()
+  local layers={}
+  for _,entry in ipairs(addon.raids[2].bosses) do
+    if entry.drawings then
+      local frames={}
+      for i=1,#entry.phases do
+        frames[i]=CreateFrame("Frame",nil,map)
+        frames[i]:SetAllPoints()
+      end
+      entry.drawings(art,caption,pin,frames)
+      layers[entry.mapKey]=frames
+    end
   end
-  addon.chillhowl.drawings(art,caption,pin,frost)
   local gold={.98,.79,.46}
   local title=J.text(map,393,10,212,17,gold)
   local roleLabels={}
@@ -89,19 +95,21 @@ function addon.CreateMap(parent)
   note:SetSpacing(3)
   J.text(map,393,350,210,12,{.77,.73,.68}):SetText("Example only. Not live positions.")
   function map:Draw(phase,role,guide)
-    local icy=guide.mapKey=="chillhowl"
-    den:SetShown(not icy)
-    for i,layer in ipairs(frost) do layer:SetShown(icy and i==phase) end
-    ground:SetShown(not icy and phase~=2)
-    air:SetShown(not icy and phase==2)
+    local onyxia=guide==addon.guide
+    den:SetShown(onyxia)
+    for id,frames in pairs(layers) do
+      for i,layer in ipairs(frames) do layer:SetShown(guide.mapKey==id and i==phase) end
+    end
+    ground:SetShown(onyxia and phase~=2)
+    air:SetShown(onyxia and phase==2)
     for _,pair in ipairs(rings) do pair[1]:SetShown(role==pair[2]) end
     for i,l in ipairs(roleLabels) do
       if i==role then l:SetTextColor(1,.86,.46) else l:SetTextColor(.96,.89,.73) end
     end
-    if icy then
+    if guide.mapText then
       local copy=guide.mapText[phase]
       title:SetText(copy[1])
-      key:SetText(copy[2])
+      key:SetText(role and guide.hintKey or copy[2])
       note:SetText(role and guide.roles[role][2] or copy[3])
       self:Show()
       return
