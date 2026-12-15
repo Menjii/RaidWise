@@ -1,4 +1,4 @@
-RaidWise 0.5.2-alpha | WoW Forever 1.60.1 | English
+RaidWise 0.5.3-alpha | WoW Forever 1.60.1 | English
 Copy RaidWise (including the Media folder) to _forever_/Interface/AddOns/ and restart the game.
 No dependencies. Type /raidwise outside combat.
 
@@ -14,7 +14,7 @@ For errors, use /console scriptErrors 1 and /reload. Save the first error and li
 
 Maps are illustrative and do not track the encounter. Phase thresholds are approximate.
 Barrow Deeps
-Choose a raid on the left, then one of eight encounters. Maps cover Onyxia, Chillhowl, Amethrax and Elder Tangleclaw.
+Choose a raid on the left, then one of eight encounters. Maps cover Onyxia, Chillhowl, Amethrax, Elder Tangleclaw and Khalith.
 The final three encounters offer ability previews and suggested responses pending raid verification.
 Personal Notes saves up to 3000 characters per encounter per character. Click Done to return.
 Use /reload after editing to check persistence. WoW writes saved variables on reload or logout.
@@ -62,3 +62,10 @@ Select Positioning for the opening spread. Show Full Tactic unlocks a sample pai
 and the 30% overlap. Numbers indicate priority among totems, not spawn order.
 The arena and locations are schematic. No live tracking.
 https://www.method.gg/wow-forever/raids/the-barrow-deeps/elder-tangleclaw
+
+Khalith and Arrax | 0.5.3-alpha
+Open Barrow Deeps > Khalith > Positioning. Select Show Full Tactic and Positioning
+to compare Setup, Fixate and Rescue. These views show situations, not timed phases.
+One ranged player illustrates Fixate. The target and path can change.
+The illustrated arena, distances and clockwise direction are examples only.
+https://www.method.gg/wow-forever/raids/the-barrow-deeps/khalith-the-dreadspinner

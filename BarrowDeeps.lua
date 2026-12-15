@@ -16,14 +16,7 @@ bosses[1]=a.chillhowl
 bosses[2]=a.amethrax
 
 bosses[3]=a.elder
-boss("Khalith the Dreadspinner","Khalith",259902,
-  "Assign slows and poison removal. Decide who calls target switches.",
-  "Leave an open loop around the group for anyone being chased.",
-  {"Mark a stable tanking spot.","Plan poison dispels and tank cooldowns.","Do not cut across the runner's path.","Keep a slow ready and watch both health bars."},
-  {{"Khalith and Arrax","Tank Broodweaver Arrax. The player chased by Khalith runs around the outside while others maintain slows. Watch for target changes."},
-   {"Dreadful Pierce","Rotate mitigation for each hit on the tank. During Ruinous Blight, remove poisons and cover raid damage."},
-   {"Cocoons and the finish","Free trapped teammates immediately. Balance damage across both enemies so they die close together."}})
-
+bosses[4]=a.khalith
 boss("Well of Sorrow","Well of Sorrow",259866,
   "Agree on three separate drop locations and a call for the final burn.",
   "Keep one player in melee range at all times. Leave space around the group.",
