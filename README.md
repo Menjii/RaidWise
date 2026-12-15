@@ -26,13 +26,23 @@ RaidWise closes when combat begins. It provides no live tracking, timers or aler
 
 **WoW Forever 1.60.1** · English · No dependencies
 
-1. Download the attached `RaidWise-<version>.zip` from [Releases](https://github.com/Menjii/RaidWise/releases) when available. Skip GitHub’s automatic source archives.
-2. Extract the `RaidWise` folder into `_forever_/Interface/AddOns/`. Check that the file path ends in `AddOns/RaidWise/RaidWise.toc`.
-3. Restart WoW, enable RaidWise in the AddOns menu and type `/raidwise` outside combat.
+### CurseForge App — Coming soon
 
-**Before the first release**, clone the repository or download the source ZIP and extract it. Rename the folder containing `RaidWise.toc` to `RaidWise`, then follow steps 2 and 3.
+Once RaidWise is published, we recommend installing it through the CurseForge App so you can manage updates there. Select your WoW Forever installation, search for **RaidWise** and click **Install**.
+
+### Manual installation from GitHub Releases
+
+When a release is available, download the **`RaidWise-<version>.zip`** asset from [GitHub Releases](https://github.com/Menjii/RaidWise/releases). Skip the automatically generated source archives.
+
+Extract the `RaidWise` folder into `_forever_/Interface/AddOns/`. Check that the file path ends in `AddOns/RaidWise/RaidWise.toc`.
+
+### From source for developers and testers
+
+To try unreleased changes, select the branch you want to test on GitHub and choose **Code → Download ZIP**. Extract the archive, rename the folder containing `RaidWise.toc` to `RaidWise` and place it in `_forever_/Interface/AddOns/`.
 
 ## First pull
+
+Restart WoW, enable RaidWise in the AddOns menu and type `/raidwise` outside combat.
 
 1. Choose a raid and boss. **Hints** opens in text view. Pick **Tank**, **Healer**, **Melee** or **Ranged**.
 2. Select **Starting Map** to highlight your role in gold. Stop here to keep the rest of the fight a surprise.
