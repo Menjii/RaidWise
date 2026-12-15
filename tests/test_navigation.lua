@@ -18,7 +18,7 @@ return function(ui)
   for i,g in ipairs(bosses) do
     if i>1 then click(g.short or g.title) end
     assert(ui.model.npc==g.npc and ui.find(g.title,"Label"))
-    assert((ui.find("Positioning")~=nil)==(i<=3) and ui.find("Pre-pull hints","Label"))
+    assert((ui.find("Positioning")~=nil)==(i<=4) and ui.find("Pre-pull hints","Label"))
     assert(#g.roles==4)
     for _,role in ipairs(g.roles) do
       if ui.find(role[1]).enabled then click(role[1]) end
