@@ -30,3 +30,13 @@ https://www.icy-veins.com/wow-forever/sonya-darkhallow-boss-guide
 Sources reviewed on 2026-12-15
 https://forevermeta.me/en/guides/wow-forever-onyxia-lair-guide
 https://raiddex.com/en/wow-forever/guides/onyxia-raid-guide
+
+Automated tests
+From the repository root with Lua 5.1 installed, run:
+  luac5.1 -p *.lua tests/*.lua
+  lua5.1 tests/run.lua
+Use luac and lua if those names point to 5.1 on your system.
+GitHub Actions runs both checks on pushes and pull requests.
+The harness reads RaidWise.toc and loads the addon in a fresh simulated UI for each suite.
+Notes tests simulate a reload in memory. Confirm real persistence, layout, creature models
+and client API compatibility in WoW. Do not include tests or .github in the addon ZIP.
