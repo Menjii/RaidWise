@@ -13,7 +13,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Lua 5.1
-        run: sudo apt-get update -qq && sudo apt-get install -y lua5.1
+        run: sudo apt-get -o Acquire::Retries=3 update -qq && sudo apt-get -o Acquire::Retries=3 install -y lua5.1
       - name: Check Lua syntax
         run: luac5.1 -p *.lua tests/*.lua
       - name: Run simulated WoW tests
