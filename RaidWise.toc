@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: |cffffce79RaidWise|r
 ## Notes: Onyxia and Barrow Deeps - Pre-pull guide. Type /raidwise
-## Version: 0.5.5-alpha
+## Version: 0.5.6-alpha
 ## IconTexture: Interface\Icons\INV_Misc_Book_09
 ## SavedVariablesPerCharacter: RaidWiseNotes
 Onyxia.lua
@@ -11,6 +11,7 @@ ElderTangleclaw.lua
 Khalith.lua
 WellOfSorrow.lua
 RavusDarlissa.lua
+Songwood.lua
 BarrowDeeps.lua
 Journal.lua
 Positioning.lua

@@ -20,13 +20,7 @@ bosses[4]=a.khalith
 bosses[5]=a.well
 bosses[6]=a.pair
 
-boss("Del'lynar Songwood","Del'lynar Songwood",259911,
-  "Agree on a rotation for intercepts. Call out when you cannot take another hit.",
-  "Leave room between players and avoid blocking each other's escape routes.",
-  {"Leave a clear approach to your position.","Plan healing after each intercept.","Know who takes the next hit.","Move away from others if marked."},
-  {{"Runic Tempest","A marked player pulses damage for 12 seconds. Keep more than five yards away from allies."},
-   {"Arcane Orb","The orb starts with four charges. Three different interceptors can reduce it to one before it hits the target. Avoid repeat hits during the 30-second vulnerability."},
-   {"Inexorable Advance","Stay more than ten yards from the boss and his images as they move. Wait for the mana pools to fade before crossing their path."}},true)
+bosses[7]=a.songwood
 
 boss("Sonya Darkhallow","Sonya Darkhallow",259912,
   "Plan healing coverage for sustained damage and agree on a direction to move.",
