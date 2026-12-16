@@ -15,6 +15,7 @@ local guide={
   phases={
     {name="Setup",range="Setup",rows={
       {"Example layout","Start slightly off center. The right side is open in this example. Pick your next position before the pull."},
+      {"Combat log notes","Deepening Shadows led the damage breakdown in the first public kill. Watch for Shadow Strike, Shadow Sphere and Mark of the Raven too."},
       {"Reading the maps","These tabs illustrate individual abilities. Their order and timing are unconfirmed."}}},
     {name="Knives",range="Fan of Knives",rows={
       {"Fan of Knives","Sonya throws knives around her for 4 seconds. Expect repeated Physical damage."},

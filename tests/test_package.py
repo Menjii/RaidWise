@@ -12,7 +12,7 @@ class Packaging(unittest.TestCase):
     def test_release(self):
         toc = (ROOT / "RaidWise.toc").read_text()
         readme = (ROOT / "README.txt").read_text()
-        expected = {"RaidWise/RaidWise.toc", "RaidWise/README.txt"}
+        expected = {"RaidWise/RaidWise.toc", "RaidWise/README.txt", "RaidWise/LICENSE"}
         expected.update("RaidWise/" + line for line in toc.splitlines() if line.endswith(".lua"))
         expected.update("RaidWise/Media/" + p.name for p in (ROOT / "Media").glob("*.tga"))
         with tempfile.TemporaryDirectory() as tmp:
@@ -20,6 +20,7 @@ class Packaging(unittest.TestCase):
                 path = build("v" + version, Path(tmp))
                 self.assertEqual(path.name, f"RaidWise-{version}.zip")
                 with ZipFile(path) as archive:
+                    self.assertEqual(archive.read("RaidWise/LICENSE"), (ROOT / "LICENSE").read_bytes())
                     self.assertCountEqual(archive.namelist(), expected)
                     self.assertIn("## Version: " + version, archive.read("RaidWise/RaidWise.toc").decode().splitlines())
                     self.assertTrue(archive.read("RaidWise/README.txt").decode().startswith(f"RaidWise {version} |"))

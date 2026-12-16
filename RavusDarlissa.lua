@@ -16,6 +16,7 @@ local guide={
   phases={
     {name="Shared HP",range="Eternal Bondage",rows={
       {"Eternal Bondage","Ravus and Darlissa share health. You do not need to balance two separate health bars."},
+      {"Combat log notes","Public kills also show Passion Nova and Ravish. Review these hits with your healers. The maps cover selected mechanics only."},
       {"Example layout","Try Ravus on the left and Darlissa on the right. The positions and raid composition are suggestions."}}},
     {name="Subjects",range="Subjects",rows={
       {"Count followers","Track Ravus Reverer and Darlissa Devotee separately. Count the effects on players, not where they stand."},

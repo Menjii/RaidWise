@@ -11,6 +11,13 @@ git push origin refs/tags/v0.6.0-beta
 
 Only push a version tag when ready to publish. The workflow must exist in the
 tagged commit. Branch pushes and pull requests only test the code and packaging.
+The release job fetches full history and verifies that the tag resolves to
+the checked-out commit and that the commit is reachable from origin/main.
+Older main commits qualify. After a squash merge, tag the new commit on main,
+not the original branch tip. A failed check blocks both publication jobs.
+This check applies to commits containing the updated workflow. It does not
+prevent tag creation or change older workflows.
+
 Existing tags are untouched. Use a new version for corrections.
 
 Use vX.Y.Z, vX.Y.Z-alpha or vX.Y.Z-beta. Numbered previews such as
@@ -46,3 +53,12 @@ The optional job downloads the GitHub release ZIP and submits that exact file
 as alpha, beta or release. A successful upload does not guarantee moderation
 approval. After an upload error, check the CurseForge files page for duplicates
 before retrying only the failed job. The GitHub release remains available.
+
+## Archive tests
+
+The lua job builds a temporary v0.0.0-alpha on branches and pull requests.
+A version tag uses the actual version. scripts/check_archive.py extracts the
+archive into a temporary directory, adds the test harness there and runs Lua
+against the extracted addon. No tests are added to the distributed ZIP.
+The release job rebuilds the tag and checks the SHA-256 from the lua job
+before publishing. If it differs, inspect the builders before retrying.

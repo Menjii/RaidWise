@@ -1,6 +1,9 @@
 RaidWise 0.5.8-alpha | WoW Forever 1.60.1 | English
 Copy RaidWise (including the Media folder) to _forever_/Interface/AddOns/ and restart the game.
-No dependencies. Type /raidwise outside combat.
+No dependencies.
+
+Outside combat, type /raidwise or click the owl icon next to your minimap to open the journal.
+Drag the owl to move it. Its position is saved per character.
 
 Guide controls
 Left pair: Hints or Full Tactic (Mechanics Preview for unverified encounters).
@@ -97,3 +100,12 @@ https://www.icy-veins.com/wow-forever/dellynar-songwood-boss-guide
 Sonya Darkhallow | 0.5.7-alpha
 Open Mechanics Preview for Knives, Ambush and Barrage. The arena, movement,
 targets and pool size are examples. The tabs do not imply a cast order.
+
+Mechanics Preview | Log review, 2026-12-16
+GuildOS summaries of public kills inform the combat log notes. Sampled damage
+does not establish an optimal strategy, cast order or exact player positions.
+https://guildos.me/forever/raids/barrow-deeps/ravus-and-darlissa?lang=en
+https://guildos.me/forever/raids/barrow-deeps/del-lynar-songwood?lang=en
+https://guildos.me/forever/raids/barrow-deeps/sonya-darkhollow?lang=en
+The last encounter is also listed as Sonya Darkhollow. RaidWise retains
+the original Darkhallow spelling for existing personal notes.

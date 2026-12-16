@@ -20,7 +20,8 @@ def build(tag, destination):
     if n != 1 or m != 1:
         raise ValueError("Expected one TOC version and a README version header")
 
-    files = {"RaidWise.toc": toc.encode(), "README.txt": readme.encode()}
+    files = {"RaidWise.toc": toc.encode(), "README.txt": readme.encode(),
+             "LICENSE": (ROOT / "LICENSE").read_bytes()}
     for line in toc.splitlines():
         name = line.strip()
         if not name or name.startswith("#"):

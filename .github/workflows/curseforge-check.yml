@@ -1,0 +1,53 @@
+name: Check CurseForge configuration
+on:
+  workflow_dispatch:
+  push:
+    branches: ['release/0.6.0-beta']
+    paths: ['.github/workflows/curseforge-check.yml']
+
+permissions: {}
+
+jobs:
+  lookup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      version: ${{ steps.lookup.outputs.version }}
+    steps:
+      - name: Check upload token is configured
+        env:
+          TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: test -n "$TOKEN"
+      - name: Look up WoW Forever 1.60.1 (read only)
+        id: lookup
+        shell: bash
+        env:
+          TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: |
+          versions=$(curl -fsS --max-time 30 --retry 2 -H "X-Api-Token: $TOKEN" \
+            https://wow.curseforge.com/api/game/versions)
+          id=$(jq -er '[.[] | select(.name == "1.60.1") | .id] | unique |
+            if length == 1 then .[0] else error("Expected one matching game version") end' <<< "$versions")
+          [[ "$id" =~ ^[1-9][0-9]*$ ]]
+          echo "version=$id" >> "$GITHUB_OUTPUT"
+          echo "WoW Forever 1.60.1 — CurseForge version ID: $id" >> "$GITHUB_STEP_SUMMARY"
+  verify:
+    needs: lookup
+    name: WoW 1.60.1 / ID ${{ needs.lookup.outputs.version }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Verify project ID for RaidWise
+        env:
+          PROJECT: ${{ vars.CURSEFORGE_PROJECT_ID }}
+        run: test "$PROJECT" = 1880238
+      - name: Check game version variable if set
+        env:
+          EXPECTED: ${{ needs.lookup.outputs.version }}
+          CONFIGURED: ${{ vars.CURSEFORGE_GAME_VERSION_ID }}
+        run: |
+          if [[ -z "$CONFIGURED" ]]; then
+            echo "::notice::Set CURSEFORGE_GAME_VERSION_ID to $EXPECTED."
+          else
+            test "$CONFIGURED" = "$EXPECTED"
+          fi
