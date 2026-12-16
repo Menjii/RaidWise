@@ -6,6 +6,8 @@ permissions:
 
 jobs:
   lua:
+    outputs:
+      digest: ${{ steps.package.outputs.digest }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -16,8 +18,15 @@ jobs:
         run: sudo apt-get -o Acquire::Retries=3 update -qq && sudo apt-get -o Acquire::Retries=3 install -y lua5.1
       - name: Check Lua syntax
         run: luac5.1 -p *.lua tests/*.lua
-      - name: Run simulated WoW tests
-        run: lua5.1 tests/run.lua
+      - name: Test the packaged addon in the simulated client
+        run: |
+          tag=v0.0.0-alpha
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then tag="$GITHUB_REF_NAME"; fi
+          python3 scripts/package.py "$tag"
+          archive="dist/RaidWise-${tag#v}.zip"
+          python3 scripts/check_archive.py "$archive"
+          echo "digest=$(sha256sum "$archive" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+        id: package
       - name: Test release packaging
         run: python3 -B tests/test_package.py
 
@@ -33,7 +42,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Build from the tested tag
-        run: python3 scripts/package.py "$GITHUB_REF_NAME"
+        env:
+          TESTED_SHA: ${{ needs.lua.outputs.digest }}
+        run: |
+          python3 scripts/package.py "$GITHUB_REF_NAME"
+          echo "$TESTED_SHA  dist/RaidWise-${GITHUB_REF_NAME#v}.zip" | sha256sum --check
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}

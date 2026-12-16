@@ -46,3 +46,12 @@ The optional job downloads the GitHub release ZIP and submits that exact file
 as alpha, beta or release. A successful upload does not guarantee moderation
 approval. After an upload error, check the CurseForge files page for duplicates
 before retrying only the failed job. The GitHub release remains available.
+
+## Archive tests
+
+The lua job builds a temporary v0.0.0-alpha on branches and pull requests.
+A version tag uses the actual version. scripts/check_archive.py extracts the
+archive into a temporary directory, adds the test harness there and runs Lua
+against the extracted addon. No tests are added to the distributed ZIP.
+The release job rebuilds the tag and checks the SHA-256 from the lua job
+before publishing. If it differs, inspect the builders before retrying.
