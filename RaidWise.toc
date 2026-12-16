@@ -3,7 +3,7 @@
 ## Notes: Onyxia and Barrow Deeps - Pre-pull guide. Type /raidwise
 ## Version: 0.5.8-alpha
 ## IconTexture: Interface\AddOns\RaidWise\Media\RaidWise.tga
-## SavedVariablesPerCharacter: RaidWiseNotes
+## SavedVariablesPerCharacter: RaidWiseNotes, RaidWiseMinimapAngle
 Onyxia.lua
 Chillhowl.lua
 Amethrax.lua
@@ -16,4 +16,5 @@ Sonya.lua
 BarrowDeeps.lua
 Journal.lua
 Positioning.lua
+Minimap.lua
 RaidWise.lua

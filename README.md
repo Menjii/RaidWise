@@ -42,7 +42,7 @@ To try unreleased changes, select the branch you want to test on GitHub and choo
 
 ## First pull
 
-Restart WoW, enable RaidWise in the AddOns menu and type `/raidwise` outside combat.
+Restart WoW, enable RaidWise in the AddOns menu and click the owl by the minimap or type `/raidwise` outside combat. Drag the owl around the minimap to move it. Each character remembers its own position.
 
 1. Choose a raid and boss. **Hints** opens in text view. Pick **Tank**, **Healer**, **Melee** or **Ranged**.
 2. Select **Starting Map** to highlight your role in gold. Stop here to keep the rest of the fight a surprise.

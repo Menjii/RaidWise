@@ -1,7 +1,9 @@
 -- Minimal WoW UI simulation. Only explicitly listed visual operations are ignored.
-return function(savedNotes)
+return function(savedNotes,savedAngle)
   local ui = {objects = {}, combat = false, addon = {}}
   local env = setmetatable({
+    RaidWiseMinimapAngle=savedAngle,
+    GetCursorPosition=function() return ui.mouseX,ui.mouseY end,
     UISpecialFrames = {}, SlashCmdList = {}, RaidWiseNotes = savedNotes,
     InCombatLockdown = function() return ui.combat end,
     GetInstanceInfo = function() return ui.zone, ui.kind, nil,nil,nil,nil,nil,ui.id end
@@ -9,6 +11,7 @@ return function(savedNotes)
   env._G = env
   local m = {}
   for name in string.gmatch([[
+    RegisterForClicks SetFrameLevel SetOwner AddLine
     ClearAllPoints ClearFocus ClearModel EnableMouse RegisterForDrag SetAllPoints
     SetAutoFocus SetBackdrop SetBackdropBorderColor SetBackdropColor SetClampedToScreen
     SetColorTexture SetCursorPosition SetFocus SetFontObject SetFrameStrata SetJustifyH
@@ -20,9 +23,9 @@ return function(savedNotes)
   function m:SetCursorPosition(pos) self.cursor=pos end
   function m:SetScale(scale) self.scale=scale end
   function m:ClearAllPoints() self.points={} end
-  function m:SetPoint(key,x,y)
+  function m:SetPoint(key,x,y,...)
     self.points=self.points or {}
-    self.points[key]={x,y}
+    self.points[key]={x,y,...}
   end
   function env.CreateFrame(kind, name, parent)
     local obj = setmetatable({
@@ -68,6 +71,14 @@ return function(savedNotes)
     self.scripts.OnModelLoaded(self)
   end
   env.UIParent=env.CreateFrame("Frame")
+  env.Minimap=env.CreateFrame("Frame",nil,env.UIParent)
+  function env.Minimap:GetFrameLevel() return 3 end
+  function env.Minimap:GetCenter() return 100,100 end
+  function env.Minimap:GetEffectiveScale() return 0.8 end
+  function env.Minimap:GetWidth() return 140 end
+  function env.Minimap:GetHeight() return 140 end
+  function env.Minimap:HookScript(k,v) self.scripts[k]=v end
+  env.GameTooltip=env.CreateFrame("Tooltip",nil,env.UIParent)
   for line in io.lines("RaidWise.toc") do
     local path=line:match("^%s*([^#]+%.lua)%s*$")
     if path then setfenv(assert(loadfile(path)),env)("RaidWise",ui.addon) end
@@ -95,6 +106,8 @@ return function(savedNotes)
     ui.editor.scripts.OnTextChanged(ui.editor,true)
   end
   ui.event("ADDON_LOADED","RaidWise")
+  ui.minimap=env.RaidWiseMinimapButton
+  function ui.savedAngle() return env.RaidWiseMinimapAngle end
   ui.notes=env.RaidWiseNotes
   ui.open()
   return ui

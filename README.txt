@@ -1,6 +1,7 @@
 RaidWise 0.5.8-alpha | WoW Forever 1.60.1 | English
 Copy RaidWise (including the Media folder) to _forever_/Interface/AddOns/ and restart the game.
-No dependencies. Type /raidwise outside combat.
+No dependencies. Click the minimap owl or type /raidwise outside combat.
+Drag the owl to move it. Its position is saved per character.
 
 Guide controls
 Left pair: Hints or Full Tactic (Mechanics Preview for unverified encounters).

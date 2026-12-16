@@ -221,19 +221,7 @@ local function detect()
   if r and r~=current then choose(r,1) end
   current=r
 end
-for _,event in ipairs({"ADDON_LOADED","PLAYER_ENTERING_WORLD","ZONE_CHANGED_NEW_AREA","PLAYER_REGEN_DISABLED","UI_SCALE_CHANGED","DISPLAY_SIZE_CHANGED"}) do
-  root:RegisterEvent(event)
-end
-root:SetScript("OnEvent",function(_,event,name)
-  if event=="ADDON_LOADED" then
-    if name=="RaidWise" then RaidWiseNotes=RaidWiseNotes or {} end
-  elseif event=="PLAYER_REGEN_DISABLED" then root:Hide()
-  elseif event=="UI_SCALE_CHANGED" or event=="DISPLAY_SIZE_CHANGED" then
-    if root:IsShown() then refresh() end
-  else detect() end
-end)
-SLASH_RAIDWISE1="/raidwise"
-SlashCmdList.RAIDWISE=function()
+local function toggleJournal()
   if root:IsShown() then root:Hide() return end
   if InCombatLockdown() then return end
   detect()
@@ -241,3 +229,20 @@ SlashCmdList.RAIDWISE=function()
   root:Show()
   refresh()
 end
+
+for _,event in ipairs({"ADDON_LOADED","PLAYER_ENTERING_WORLD","ZONE_CHANGED_NEW_AREA","PLAYER_REGEN_DISABLED","UI_SCALE_CHANGED","DISPLAY_SIZE_CHANGED"}) do
+  root:RegisterEvent(event)
+end
+root:SetScript("OnEvent",function(_,event,name)
+  if event=="ADDON_LOADED" then
+    if name=="RaidWise" then
+      RaidWiseNotes=RaidWiseNotes or {}
+      addon.CreateMinimapButton(toggleJournal)
+    end
+  elseif event=="PLAYER_REGEN_DISABLED" then root:Hide()
+  elseif event=="UI_SCALE_CHANGED" or event=="DISPLAY_SIZE_CHANGED" then
+    if root:IsShown() then refresh() end
+  else detect() end
+end)
+SLASH_RAIDWISE1="/raidwise"
+SlashCmdList.RAIDWISE=toggleJournal
