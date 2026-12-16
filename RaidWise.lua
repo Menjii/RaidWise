@@ -74,10 +74,11 @@ local heading=J.text(f,112,21,420,12,{.97,.78,.47})
 local title=J.text(f,112,39,438,23)
 local mode=J.text(f,112,72,360,13)
 local foot=J.text(f,18,515,226,12)
-local map=addon.CreateMap(f)
+local map
 local scroll=CreateFrame("ScrollFrame",nil,f,"UIPanelScrollFrameTemplate")
 scroll:SetPoint("TOPLEFT",44,-198)
 scroll:SetSize(530,267)
+scroll:Hide()
 local editor=CreateFrame("EditBox",nil,scroll)
 editor:SetSize(526,267)
 editor:SetMultiLine(true)
@@ -171,14 +172,18 @@ refresh=function()
   local compact=writing or #data==1
   local showMap=viewingMap and not writing
   local y=layout(raid,rows,compact,not full and not writing,showMap)
+  local openingNotes=writing and not scroll:IsShown()
   scroll:SetShown(writing)
-  if writing then
+  if openingNotes then
     editor:SetText(RaidWiseNotes[g.title] or "")
     editor:SetCursorPosition(0)
     scroll:SetVerticalScroll(0)
     editor:SetFocus()
-  else editor:ClearFocus() end
-  if showMap then map:Draw(full and phase or 1,not full and role,g) else map:Hide() end
+  elseif not writing then editor:ClearFocus() end
+  if showMap then
+    map=map or addon.CreateMap(f)
+    map:Draw(full and phase or 1,not full and role,g)
+  elseif map then map:Hide() end
   anchor(notesButton,-225,y)
   foot:SetShown(writing)
   done:SetShown(writing)

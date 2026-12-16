@@ -17,6 +17,7 @@ return function(savedNotes)
   ]], "%w+") do m[name] = function() end end
 
   function env.GetPhysicalScreenSize() return 1280,ui.pixels or 720 end
+  function m:SetCursorPosition(pos) self.cursor=pos end
   function m:SetScale(scale) self.scale=scale end
   function m:ClearAllPoints() self.points={} end
   function m:SetPoint(key,x,y)

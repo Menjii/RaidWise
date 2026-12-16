@@ -34,14 +34,6 @@ function addon.CreateMap(parent)
     l:SetText(s)
     return l
   end
-  local den=CreateFrame("Frame",nil,map)
-  den:SetAllPoints()
-  art(den,"Den",188,188,376,"BACKGROUND")
-  caption(den,118,348,140,"ENTRANCE",12)
-  local ground=CreateFrame("Frame",nil,map)
-  local air=CreateFrame("Frame",nil,map)
-  ground:SetAllPoints()
-  air:SetAllPoints()
   local rings={}
   local function pin(frame,id,x,y,size)
     local ring=art(frame,"Focus",x,y,size+12,"BORDER")
@@ -49,35 +41,67 @@ function addon.CreateMap(parent)
     art(frame,roles[id],x,y,size)
   end
 
-  art(ground,"Sweep",188,188,376,"BACKGROUND")
-  art(ground,"Drake",188,148,136,"BORDER")
-  caption(ground,142,213,92,"ONYXIA",12)
-  pin(ground,1,188,51,30)
-  art(air,"Breath",188,188,376,"BACKGROUND")
-  caption(air,123,50,130,"ONYXIA",12)
-  caption(air,120,204,136,"Deep Breath",12)
-  for _,side in ipairs({-1,1}) do
-    pin(ground,3,188+side*64,155,30)
-    pin(ground,4,188+side*120,115,30)
-    pin(ground,4,188+side*128,192,30)
-    pin(ground,2,188+side*75,236,30)
-    pin(air,4,188+side*88,85,30)
-    pin(air,2,188+side*121,138,30)
-    pin(air,3,188+side*86,229,30)
-    pin(air,1,188+side*76,292,30)
-    art(air,"Guard",188+side*79,261,27)
+  -- Build only the encounter being viewed. Reuse its frames on later visits.
+  local function createOnyxia()
+    local den=CreateFrame("Frame",nil,map)
+    den:SetAllPoints()
+    art(den,"Den",188,188,376,"BACKGROUND")
+    caption(den,118,348,140,"ENTRANCE",12)
+    local ground=CreateFrame("Frame",nil,map)
+    local air=CreateFrame("Frame",nil,map)
+    ground:SetAllPoints()
+    air:SetAllPoints()
+    art(ground,"Sweep",188,188,376,"BACKGROUND")
+    art(ground,"Drake",188,148,136,"BORDER")
+    caption(ground,142,213,92,"ONYXIA",12)
+    pin(ground,1,188,51,30)
+    art(air,"Breath",188,188,376,"BACKGROUND")
+    caption(air,123,50,130,"ONYXIA",12)
+    caption(air,120,204,136,"Deep Breath",12)
+    for _,side in ipairs({-1,1}) do
+      pin(ground,3,188+side*64,155,30)
+      pin(ground,4,188+side*120,115,30)
+      pin(ground,4,188+side*128,192,30)
+      pin(ground,2,188+side*75,236,30)
+      pin(air,4,188+side*88,85,30)
+      pin(air,2,188+side*121,138,30)
+      pin(air,3,188+side*86,229,30)
+      pin(air,1,188+side*76,292,30)
+      art(air,"Guard",188+side*79,261,27)
+    end
+    return {den,ground,air}
   end
 
-  local layers={}
-  for _,entry in ipairs(addon.raids[2].bosses) do
-    if entry.drawings then
-      local frames={}
-      for i=1,#entry.phases do
-        frames[i]=CreateFrame("Frame",nil,map)
-        frames[i]:SetAllPoints()
+  local cache={}
+  local active
+  local function showPhase(guide,phase)
+    if active~=guide then
+      if active then
+        for _,frame in ipairs(cache[active]) do frame:Hide() end
       end
-      entry.drawings(art,caption,pin,frames)
-      layers[entry.mapKey]=frames
+      active=guide
+    end
+    local frames=cache[guide]
+    if not frames then
+      if guide==addon.guide then
+        frames=createOnyxia()
+      else
+        frames={}
+        for i=1,#guide.phases do
+          frames[i]=CreateFrame("Frame",nil,map)
+          frames[i]:SetAllPoints()
+        end
+        guide.drawings(art,caption,pin,frames)
+      end
+      cache[guide]=frames
+    end
+    if guide==addon.guide then
+      local den,ground,air=unpack(frames)
+      den:Show()
+      ground:SetShown(phase~=2)
+      air:SetShown(phase==2)
+    else
+      for i,frame in ipairs(frames) do frame:SetShown(i==phase) end
     end
   end
   local gold={.98,.79,.46}
@@ -95,13 +119,7 @@ function addon.CreateMap(parent)
   note:SetSpacing(3)
   J.text(map,393,350,210,12,{.77,.73,.68}):SetText("Example only. Not live positions.")
   function map:Draw(phase,role,guide)
-    local onyxia=guide==addon.guide
-    den:SetShown(onyxia)
-    for id,frames in pairs(layers) do
-      for i,layer in ipairs(frames) do layer:SetShown(guide.mapKey==id and i==phase) end
-    end
-    ground:SetShown(onyxia and phase~=2)
-    air:SetShown(onyxia and phase==2)
+    showPhase(guide,phase)
     for _,pair in ipairs(rings) do pair[1]:SetShown(role==pair[2]) end
     for i,l in ipairs(roleLabels) do
       if i==role then l:SetTextColor(1,.86,.46) else l:SetTextColor(.96,.89,.73) end
