@@ -75,3 +75,7 @@ python3 -B tests/test_package.py
 ```
 
 [Encounter references and in-game checks](README.txt) · [Release guide](RELEASING.md)
+
+## License
+
+Copyright © 2026 Menjii. [All rights reserved](LICENSE). RaidWise is free to download and use.
