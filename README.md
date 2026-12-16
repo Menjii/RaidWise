@@ -13,6 +13,8 @@
   <a href="https://github.com/Menjii/RaidWise/issues">Report an issue</a>
 </p>
 
+Outside combat, type `/raidwise` or click the **owl icon next to your minimap** to open the journal.
+
 Want to discover the fight yourself? Pick your role and check where to stand.
 When you want more detail, open the tactics for a phase and follow the movement on the map.
 RaidWise closes when combat begins. It provides no live tracking, timers or alerts.
@@ -42,7 +44,9 @@ To try unreleased changes, select the branch you want to test on GitHub and choo
 
 ## First pull
 
-Restart WoW, enable RaidWise in the AddOns menu and click the owl by the minimap or type `/raidwise` outside combat. Drag the owl around the minimap to move it. Each character remembers its own position.
+Restart WoW and enable RaidWise in the AddOns menu. Outside combat, type `/raidwise` or click the **owl icon next to your minimap** to open the journal.
+
+Drag the owl around the minimap to reposition it. RaidWise saves its position for each character.
 
 1. Choose a raid and boss. **Hints** opens in text view. Pick **Tank**, **Healer**, **Melee** or **Ranged**.
 2. Select **Starting Map** to highlight your role in gold. Stop here to keep the rest of the fight a surprise.
