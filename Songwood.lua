@@ -15,6 +15,7 @@ local guide={
   phases={
     {name="Setup",range="Setup",rows={
       {"Example formation","The map illustrates one possible formation. The tabs describe individual abilities, not a confirmed sequence."},
+      {"Combat log notes","Arcane Orb caused the most recorded raid damage in the sampled kills. Review the intercept order and backups before pulling."},
       {"Time Stop","The spell stuns all players for 12 seconds. Its timing and the role of Open Portal are unconfirmed."}}},
     {name="Tempest",range="Runic Tempest",rows={
       {"Runic Tempest","The marked player damages nearby allies for 12 seconds. Keep more than 5 yards between the carrier and everyone else."},

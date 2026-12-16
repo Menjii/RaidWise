@@ -97,3 +97,12 @@ https://www.icy-veins.com/wow-forever/dellynar-songwood-boss-guide
 Sonya Darkhallow | 0.5.7-alpha
 Open Mechanics Preview for Knives, Ambush and Barrage. The arena, movement,
 targets and pool size are examples. The tabs do not imply a cast order.
+
+Mechanics Preview | Log review, 2026-12-16
+GuildOS summaries of public kills inform the combat log notes. Sampled damage
+does not establish an optimal strategy, cast order or exact player positions.
+https://guildos.me/forever/raids/barrow-deeps/ravus-and-darlissa?lang=en
+https://guildos.me/forever/raids/barrow-deeps/del-lynar-songwood?lang=en
+https://guildos.me/forever/raids/barrow-deeps/sonya-darkhollow?lang=en
+The last encounter is also listed as Sonya Darkhollow. RaidWise retains
+the original Darkhallow spelling for existing personal notes.
