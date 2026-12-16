@@ -1,5 +1,13 @@
 return function(ui,create)
   local button=assert(ui.minimap)
+  local textures=0
+  for _,obj in ipairs(ui.objects) do
+    if obj.parent==button and obj.kind=="Texture" then
+      textures=textures+1
+      assert(obj.path=="Interface/AddOns/RaidWise/Media/MinimapOwl.tga")
+    end
+  end
+  assert(textures==1)
   local function click() button.scripts.OnClick(button,"LeftButton") end
   button.scripts.OnEnter(button)
   button.scripts.OnLeave(button)

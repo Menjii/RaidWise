@@ -14,7 +14,7 @@ return function(savedNotes,savedAngle)
     RegisterForClicks SetFrameLevel SetOwner AddLine
     ClearAllPoints ClearFocus ClearModel EnableMouse RegisterForDrag SetAllPoints
     SetAutoFocus SetBackdrop SetBackdropBorderColor SetBackdropColor SetClampedToScreen
-    SetColorTexture SetCursorPosition SetFocus SetFontObject SetFrameStrata SetJustifyH
+    SetColorTexture SetVertexColor SetCursorPosition SetFocus SetFontObject SetFrameStrata SetJustifyH
     SetMaxLetters SetMovable SetMultiLine SetPoint SetPortraitZoom SetScale SetScrollChild
     SetSize SetSpacing SetWidth SetFont SetTextColor SetShadowOffset SetFontString StartMoving StopMovingOrSizing
   ]], "%w+") do m[name] = function() end end
