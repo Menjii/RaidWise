@@ -12,14 +12,35 @@ return function(ui)
   ui.zone,ui.kind="Hyjal Summit","raid"
   ui.event("PLAYER_ENTERING_WORLD")
   local bosses=ui.addon.raids[3].bosses
-  assert(#bosses==13 and not ui.model:visible())
+  assert(#bosses==13 and ui.model:visible() and ui.model.npc==249790)
+  local function visibleArt(name)
+    local count=0
+    for _,obj in ipairs(ui.objects) do
+      if obj.path=="Interface/AddOns/RaidWise/Media/"..name..".tga" and obj:visible() then
+        count=count+1
+      end
+    end
+    return count
+  end
+  assert(not bosses[1].preview and #bosses[1].phases==4)
+  ui.click("Starting Map")
+  checkMap()
+  ui.click("Full Tactic")
+  for i,art in ipairs({{"WildSlash",1},{"Sapling",7},{"RootBind",2},{"PowerPulse",3}}) do
+    if i>1 then ui.click(bosses[1].phases[i].name) end
+    assert(visibleArt("GuardianGrove")==1 and visibleArt(art[1])==art[2])
+    checkMap()
+  end
+  ui.click("Time-Lost Battalion")
+  assert(not ui.model:visible())
   local icon
   for _,obj in ipairs(ui.objects) do
-    if obj.path=="Interface/AddOns/RaidWise/Media/Peak1.tga" and obj:visible() then icon=obj end
+    if obj.path=="Interface/AddOns/RaidWise/Media/Peak2.tga" and obj:visible() then icon=obj end
   end
   assert(icon and icon.layer=="ARTWORK" and (icon.level or 0)>1,"Portrait must appear above its backing")
-  for i,g in ipairs(bosses) do
-    if i==9 then ui.click(">") elseif i>1 then ui.click(g.short or g.title) end
+  for i=2,#bosses do
+    local g=bosses[i]
+    if i==9 then ui.click(">") elseif i>2 then ui.click(g.short or g.title) end
     assert(ui.find(g.title,"Label") and g.preview and #g.roles==4)
     ui.click("Starting Map")
     checkMap()

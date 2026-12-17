@@ -1,5 +1,5 @@
 local _,addon=...
-local guides={}
+local guides={addon.bandalar}
 addon.hyjal=guides
 
 -- Coordinates describe a schematic arena, not world positions.
@@ -78,15 +78,6 @@ local function add(title,short,plan,tank,heal,melee,ranged,ability,key,response,
     end
   end
 end
-
-add("Bandalar, Summit Guardian","Bandalar",
-  "Face the boss away. Leave open ground on both sides for marked players.",
-  "Point Wild Slash away. Have the spare tank gather the Treants before cleave starts.",
-  "Spread ten yards apart and dispel Roots quickly.",
-  "Stay behind Bandalar. Reserve a clear route out of melee.",
-  "Leave ten yards between players. Wait for the tank to secure the Treants.",
-  "Heaven's Wrath","Red / Marked melee",
-  "The marked player has five seconds to get more than ten yards from allies. Let them leave alone.",nil,{{3,57,102}})
 
 add("Time-Lost Battalion","Time-Lost Battalion",
   "Keep a lane open for reinforcements. Agree which tank takes the next boss.",

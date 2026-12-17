@@ -13,6 +13,7 @@ WellOfSorrow.lua
 RavusDarlissa.lua
 Songwood.lua
 Sonya.lua
+Bandalar.lua
 Hyjal.lua
 BarrowDeeps.lua
 Journal.lua

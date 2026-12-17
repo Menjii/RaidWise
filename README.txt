@@ -112,7 +112,7 @@ the original Darkhallow spelling for existing personal notes.
 
 Hyjal Summit (20 players)
 Use > beside ENCOUNTERS for 09-13 and < to return. Numbers are for navigation.
-All 13 guides are previews. The shared arena and role markers illustrate
+Bandalar has a Full Tactic with four views of one phase. The other 12 guides are previews. The shared arena and role markers illustrate
 example assignments. Distances and terrain are schematic.
 References
 https://guildos.me/forever/raids/hyjal-summit?lang=en

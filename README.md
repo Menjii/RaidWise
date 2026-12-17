@@ -63,10 +63,11 @@ Drag the window to move it. Press Escape to close it.
 | Onyxia’s Lair | Full Tactic | Onyxia |
 | Barrow Deeps | Full Tactic | Chillhowl, Amethrax, Elder Tangleclaw, Khalith the Dreadspinner, Well of Sorrow |
 | Barrow Deeps | Mechanics Preview | Ravus and Darlissa, Del'lynar Songwood, Sonya Darkhallow |
-| Hyjal Summit (20 players) | Mechanics Preview | All 13 encounters, from Bandalar to Nythus |
+| Hyjal Summit (20 players) | Full Tactic | Bandalar, Summit Guardian |
+| Hyjal Summit (20 players) | Mechanics Preview | 12 encounters from Time-Lost Battalion to Nythus |
 
 Use **>** beside Encounters to reach entries 09–13 and **<** to return.
-Hyjal diagrams share a schematic arena. Each shows one possible lineup and one selected mechanic.
+Bandalar has a dedicated arena with Setup, Treants, Roots and Wrath tabs. The remaining Hyjal previews share a schematic arena. Each shows one possible lineup and one selected mechanic.
 The numbers are journal entries, not a required kill order.
 
 All maps show example positions. **Mechanics Preview** illustrates individual abilities.
