@@ -1,5 +1,5 @@
 local _,addon=...
-local guides={addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris,addon.minderel}
+local guides={addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris,addon.minderel,addon.council}
 addon.hyjal=guides
 
 -- Coordinates describe a schematic arena, not world positions.
@@ -28,55 +28,32 @@ local function add(title,short,plan,tank,heal,melee,ranged,ability,key,response,
       local function mark(x,y)
         art(f,"PowerPulse",x,y,54,"BORDER")
       end
-      if layout=="council" then
-        for i,p in ipairs({{100,90},{276,90},{100,260},{276,260}}) do
-          local x,y=unpack(p)
-          enemy(x,y)
-          if step==2 and i==1 then mark(x,y) end
-          player(1,x,y-35)
-          player(3,x,y+34)
-          player(2,x+45,y)
-          player(4,x-43,y)
-          player(4,x-43,y+37)
-          caption(f,x-56,y+51,112,({"Mave","Baelin","Starsong","Sendariel"})[i])
+      local shift=layout=="flank" and -86 or 0
+      enemy(188+shift,109)
+      local slots={{188+shift,65},{244+shift,97}}
+      for i=1,6 do
+        local x=layout=="flank" and 148+(i-1)%3*33 or 138+(i-1)%3*50
+        slots[i+2]={x,146+math.floor((i-1)/3)*33}
+      end
+      for i=1,12 do
+        local gap=layout=="stack" and 32 or 69
+        local x=188+((i-1)%4-1.5)*gap
+        if layout=="flank" then x=259+((i-1)%4-1.5)*43 end
+        slots[i+8]={x,215+math.floor((i-1)/4)*(layout=="stack" and 32 or 48)}
+      end
+      if step==2 then
+        for _,p in ipairs(targets) do
+          local index,x,y=unpack(p)
+          if index>0 then slots[index]={x,y} end
+          mark(x,y)
         end
-      else
-        local shift=layout=="flank" and -86 or 0
-        enemy(188+shift,109)
-        local slots={{188+shift,65},{244+shift,97}}
-        for i=1,6 do
-          local x=layout=="flank" and 148+(i-1)%3*33 or 138+(i-1)%3*50
-          slots[i+2]={x,146+math.floor((i-1)/3)*33}
-        end
-        for i=1,12 do
-          local gap=layout=="stack" and 32 or 69
-          local x=188+((i-1)%4-1.5)*gap
-          if layout=="flank" then x=259+((i-1)%4-1.5)*43 end
-          slots[i+8]={x,215+math.floor((i-1)/4)*(layout=="stack" and 32 or 48)}
-        end
-        if step==2 then
-          for _,p in ipairs(targets) do
-            local index,x,y=unpack(p)
-            if index>0 then slots[index]={x,y} end
-            mark(x,y)
-          end
-        end
-        for i,p in ipairs(slots) do
-          player(i<=2 and 1 or i<=8 and 3 or i<=12 and 2 or 4,p[1],p[2])
-        end
+      end
+      for i,p in ipairs(slots) do
+        player(i<=2 and 1 or i<=8 and 3 or i<=12 and 2 or 4,p[1],p[2])
       end
     end
   end
 end
-
-add("Council of Thorns",nil,
-  "Give each enemy a tank. Assign interrupts on Mave and plan a pillar for Baelin.",
-  "Use a pillar for Baelin's roar. Move Starsong out of pools and collect Sendariel's Treants.",
-  "Keep Baelin's tank topped for Maul. Dispel Moonfire on Starsong's tank.",
-  "Rotate interrupts on Mave. Call for a backup if yours is unavailable.",
-  "Cover missed interrupts and help kill Treants once secured.",
-  "Tranquility","Red / Interrupt Mave",
-  "Stop Mave's Tranquility immediately. Keep the other enemies separated while the interrupt team works.","council")
 
 add("The Wild King",nil,
   "Give the active tank a clear side. Spread out for Chain Lightning.",

@@ -63,11 +63,11 @@ Drag the window to move it. Press Escape to close it.
 | Onyxia’s Lair | Full Tactic | Onyxia |
 | Barrow Deeps | Full Tactic | Chillhowl, Amethrax, Elder Tangleclaw, Khalith the Dreadspinner, Well of Sorrow |
 | Barrow Deeps | Mechanics Preview | Ravus and Darlissa, Del'lynar Songwood, Sonya Darkhallow |
-| Hyjal Summit (20 players) | Full Tactic | Bandalar, Summit Guardian · Time-Lost Battalion · Old Gloomlurker · Kathris the Haunted · Elder Minderel |
-| Hyjal Summit (20 players) | Mechanics Preview | 8 encounters from Council of Thorns to Nythus |
+| Hyjal Summit (20 players) | Full Tactic | Bandalar, Summit Guardian · Time-Lost Battalion · Old Gloomlurker · Kathris the Haunted · Elder Minderel · Council of Thorns |
+| Hyjal Summit (20 players) | Mechanics Preview | 7 encounters from The Wild King to Nythus |
 
 Use **>** beside Encounters to reach entries 09–13 and **<** to return.
-Bandalar has a dedicated arena with Setup, Treants, Roots and Wrath tabs. Time-Lost Battalion covers the two rounds, Vaelorian, Basaltus and Astraea. Old Gloomlurker covers the swap, search groups and Horror separation. Kathris shows Soul Rip assignments at 30%, 20% and 10%. Elder Minderel covers the rescue, add priority, Cyclone and dispels. The remaining Hyjal previews share a schematic arena. Each shows one possible lineup and one selected mechanic.
+Bandalar has a dedicated arena with Setup, Treants, Roots and Wrath tabs. Time-Lost Battalion covers the two rounds, Vaelorian, Basaltus and Astraea. Old Gloomlurker covers the swap, search groups and Horror separation. Kathris shows Soul Rip assignments at 30%, 20% and 10%. Elder Minderel covers the rescue, add priority, Cyclone and dispels. Council of Thorns uses one tab per boss for simultaneous assignments. The remaining Hyjal previews share a schematic arena. Each shows one possible lineup and one selected mechanic.
 The numbers are journal entries, not a required kill order.
 
 All maps show example positions. **Mechanics Preview** illustrates individual abilities.

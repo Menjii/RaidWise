@@ -18,6 +18,7 @@ Battalion.lua
 Gloomlurker.lua
 Kathris.lua
 Minderel.lua
+Council.lua
 Hyjal.lua
 BarrowDeeps.lua
 Journal.lua

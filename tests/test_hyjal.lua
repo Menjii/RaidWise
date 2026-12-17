@@ -107,7 +107,23 @@ return function(ui)
     end
     checkMap()
   end
-  for i=6,#bosses do
+  ui.click("Council of Thorns")
+  assert(ui.model.npc==250085 and not bosses[6].preview and #bosses[6].phases==4)
+  ui.click("Starting Map")
+  checkMap()
+  ui.click("Full Tactic")
+  for i,npc in ipairs({250085,263143,250083,250082}) do
+    if i>1 then ui.click(bosses[6].phases[i].name) end
+    assert(ui.model.npc==npc and ui.model:visible())
+    assert(visibleArt("ThornCourt")==1 and visibleArt("ThornPillar")==1)
+    assert(visibleArt("Tank")==5 and visibleArt("Healer")==5)
+    assert(visibleArt("ShadowPool")== (i==3 and 1 or 0))
+    assert(visibleArt("Sapling")== (i==4 and 3 or 0))
+    checkMap()
+  end
+  ui.click("Hints")
+  assert(ui.model.npc==250085)
+  for i=7,#bosses do
     local g=bosses[i]
     if i==9 then ui.click(">") else ui.click(g.short or g.title) end
     assert(ui.find(g.title,"Label") and g.preview and #g.roles==4)
