@@ -32,29 +32,40 @@ return function(ui)
     checkMap()
   end
   ui.click("Time-Lost Battalion")
-  assert(not ui.model:visible())
+  assert(ui.model:visible() and ui.model.npc==250081)
   local icon
   for _,obj in ipairs(ui.objects) do
-    if obj.path=="Interface/AddOns/RaidWise/Media/Peak2.tga" and obj:visible() then icon=obj end
+    if obj.path=="Interface/AddOns/RaidWise/Media/Peak2.tga" then icon=obj end
   end
   assert(icon and icon.layer=="OVERLAY" and icon.points.TOPLEFT[1]==icon.parent,
     "The icon must sit above the backing and anchor directly to the journal")
   assert(not bosses[2].preview and #bosses[2].phases==4)
   ui.click("Starting Map")
   ui.click("Full Tactic")
+  local models={250081,250081,250080,261790}
   local headers={"Peak2","FelMask","StoneFist","AstralStar"}
   for i,art in ipairs({{"FelMask",1},{"PowerPulse",4},{"BoulderLane",1},{"PowerPulse",1}}) do
     if i>1 then ui.click(bosses[2].phases[i].name) end
-    assert(icon:visible() and icon.path=="Interface/AddOns/RaidWise/Media/"..headers[i]..".tga")
+    assert(ui.model:visible() and ui.model.npc==models[i])
+    assert(not icon:visible() and icon.path=="Interface/AddOns/RaidWise/Media/"..headers[i]..".tga")
     assert(visibleArt("TimeCourt")==1 and visibleArt(art[1])==art[2])
     checkMap()
   end
   ui.click("Hints")
-  assert(icon:visible() and icon.path:match("/Peak2%.tga$"))
+  assert(not icon:visible() and ui.model.npc==250081)
   ui.click("Bandalar")
   assert(not icon:visible() and ui.model:visible())
+  local load=ui.model.SetCreature
+  ui.model.SetCreature=function() return false end
   ui.click("Time-Lost Battalion")
   assert(icon:visible() and not ui.model:visible())
+  ui.model.SetCreature=function() end
+  ui.click("Full Tactic")
+  ui.click("Basaltus")
+  assert(icon:visible() and icon.path:match("/StoneFist%.tga$"))
+  ui.model.scripts.OnModelLoaded(ui.model)
+  assert(not icon:visible())
+  ui.model.SetCreature=load
   for i=3,#bosses do
     local g=bosses[i]
     if i==9 then ui.click(">") else ui.click(g.short or g.title) end

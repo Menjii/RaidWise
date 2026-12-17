@@ -1,6 +1,7 @@
 local _,addon=...
+local vaelorian=250081
 local guide={
-  title="Time-Lost Battalion",icon="Peak2",raid="HYJAL SUMMIT   /   20 PLAYERS",
+  title="Time-Lost Battalion",npc=vaelorian,icon="Peak2",raid="HYJAL SUMMIT   /   20 PLAYERS",
   hasMap=true,hintKey="Keep ten yards apart",
   hints={
     {"Before the pull","Assign two tanks, magic dispels and curse removal. Agree who calls each target change."},
@@ -21,11 +22,11 @@ local guide={
       {"Chaos Brand","The branded tank keeps moving for eight seconds. Leave fire along the edge, away from the raid."},
       {"Fel Kindling","Four players burn nearby allies. Dispel all four promptly and stay at least ten yards apart."},
       {"Metamorphosis","Stay spread for ten seconds of Chaotic Attack. Threat resets when Vaelorian changes back. Taunt immediately."}}},
-    {name="Basaltus",icon="StoneFist",range="Boulder Toss",rows={
+    {name="Basaltus",npc=250080,icon="StoneFist",range="Boulder Toss",rows={
       {"Curse of the Mountain","A curse pins one player in place. Mages and druids should remove it immediately so the target can dodge."},
       {"Boulder Toss","Check which way Basaltus faces. Step sideways out of the path. The diagram shows one possible direction."},
       {"Avalanche Wave","Expect a raid-wide knock-up. Check your footing as you land and keep watching for the next throw."}}},
-    {name="Astraea",icon="AstralStar",range="Arcane Bloom",rows={
+    {name="Astraea",npc=261790,icon="AstralStar",range="Arcane Bloom",rows={
       {"Arcane Bloom","Move clear of allies before calling for a dispel. The explosion hits nearby players and launches the target even if the debuff expires naturally."},
       {"Prismatic Aegis","Break the shield quickly. Dodge arcane orbs and heal the raid through repeated pulses until the shield falls."},
       {"Phasic Rend","Watch the tank's stacking damage. Prepare for a raid-wide hit when the debuff ends."}}}

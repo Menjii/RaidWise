@@ -62,23 +62,38 @@ local fallback=f:CreateTexture(nil,"OVERLAY")
 fallback:SetPoint("TOPLEFT",f,"TOPLEFT",29,-25)
 fallback:SetSize(60,60)
 fallback:SetTexture("Interface/Icons/INV_Misc_MonsterHead_01")
+local shownNpc,shownIcon
 local function zoom(self)
-  if g.icon then return end
+  if not shownNpc then return end
   if self.SetPortraitZoom then self:SetPortraitZoom(1) end
   fallback:Hide()
 end
 portrait:SetScript("OnModelLoaded",zoom)
-local shownNpc
 local function setPortrait()
-  local icon=full and g.phases[phase].icon or g.icon
-  if shownNpc==(icon or g.npc) then return end
-  shownNpc=icon or g.npc
-  portrait:SetShown(not g.icon)
+  local tab=full and g.phases[phase]
+  local npc=tab and tab.npc or g.npc
+  local icon=tab and tab.icon or g.icon
+  if icon~=shownIcon then
+    shownIcon=icon
+    if icon then J.art(fallback,icon)
+    else fallback:SetTexture("Interface/Icons/INV_Misc_MonsterHead_01") end
+  end
+  -- Keep the current animation when only the fallback symbol changes.
+  if npc and shownNpc==npc then return end
+  shownNpc=nil
   portrait:ClearModel()
+  portrait:Hide()
   fallback:Show()
-  if icon then J.art(fallback,icon); return end
-  fallback:SetTexture("Interface/Icons/INV_Misc_MonsterHead_01")
-  if portrait.SetCreature then pcall(portrait.SetCreature,portrait,g.npc) end
+  if npc and portrait.SetCreature then
+    shownNpc=npc
+    portrait:Show()
+    local ok,loaded=pcall(portrait.SetCreature,portrait,npc)
+    if not ok or loaded==false then
+      shownNpc=nil
+      portrait:Hide()
+      fallback:Show()
+    end
+  end
 end
 local heading=J.text(f,112,21,420,12,{.97,.78,.47})
 local title=J.text(f,112,39,438,23)
