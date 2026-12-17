@@ -13,6 +13,11 @@ return function(ui)
   ui.event("PLAYER_ENTERING_WORLD")
   local bosses=ui.addon.raids[3].bosses
   assert(#bosses==13 and not ui.model:visible())
+  local icon
+  for _,obj in ipairs(ui.objects) do
+    if obj.path=="Interface/AddOns/RaidWise/Media/Peak1.tga" and obj:visible() then icon=obj end
+  end
+  assert(icon and icon.layer=="ARTWORK" and (icon.level or 0)>1,"Portrait must appear above its backing")
   for i,g in ipairs(bosses) do
     if i==9 then ui.click(">") elseif i>1 then ui.click(g.short or g.title) end
     assert(ui.find(g.title,"Label") and g.preview and #g.roles==4)
