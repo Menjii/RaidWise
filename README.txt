@@ -109,3 +109,23 @@ https://guildos.me/forever/raids/barrow-deeps/del-lynar-songwood?lang=en
 https://guildos.me/forever/raids/barrow-deeps/sonya-darkhollow?lang=en
 The last encounter is also listed as Sonya Darkhollow. RaidWise retains
 the original Darkhallow spelling for existing personal notes.
+
+Hyjal Summit (20 players)
+Use > beside ENCOUNTERS for 09-13 and < to return. Numbers are for navigation.
+All 13 guides are previews. The shared arena and role markers illustrate
+example assignments. Distances and terrain are schematic.
+References
+https://guildos.me/forever/raids/hyjal-summit?lang=en
+https://www.method.gg/wow-forever/raids/hyjal-summit/bandalar
+https://www.method.gg/wow-forever/raids/hyjal-summit/time-lost-battalion
+https://www.method.gg/wow-forever/raids/hyjal-summit/old-gloomlurker
+https://www.method.gg/wow-forever/raids/hyjal-summit/kathris-the-haunted
+https://www.method.gg/wow-forever/raids/hyjal-summit/elder-minderel
+https://www.method.gg/wow-forever/raids/hyjal-summit/council-of-thorns
+https://infinitysims.org/raid-guides/hyjal-summit/the-wild-king/
+https://www.method.gg/wow-forever/raids/hyjal-summit/ancient-of-decay
+https://www.method.gg/wow-forever/raids/hyjal-summit/sylvestris-dusksong
+https://www.method.gg/wow-forever/raids/hyjal-summit/gharalis-the-abyssal
+https://www.method.gg/wow-forever/raids/hyjal-summit/anara-chillwind
+https://www.method.gg/wow-forever/raids/hyjal-summit/tracker-stillwind
+https://www.method.gg/wow-forever/raids/hyjal-summit/nythus-the-dreambound

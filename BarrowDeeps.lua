@@ -5,5 +5,6 @@ a.raids={
   {name="Onyxia's Lair",bosses={ony}},
   {name="Barrow Deeps",bosses={
     a.chillhowl,a.amethrax,a.elder,a.khalith,a.well,a.pair,a.songwood,a.sonya
-  }}
+  }},
+  {name="Hyjal Summit",bosses=a.hyjal}
 }

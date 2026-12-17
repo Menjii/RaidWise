@@ -76,7 +76,9 @@ function J.button(parent,x,y,w,caption,action,style,number)
   l:ClearAllPoints()
   if list then
     l:SetPoint("LEFT",35,0)
-    J.text(b,9,9,24,12,gold):SetText(string.format("%02d",number))
+    local index=J.text(b,9,9,24,12,gold)
+    function b:SetNumber(n) index:SetText(string.format("%02d",n)) end
+    b:SetNumber(number)
   else
     l:SetPoint("CENTER")
     l:SetJustifyH("CENTER")
@@ -115,7 +117,7 @@ function J.decorate(root,f)
   J.text(f,-226,19,208,23,gold,"CENTER"):SetText("RaidWise")
   J.text(f,-226,48,208,11,ivory,"CENTER"):SetText("R A I D   J O U R N A L")
   J.box(f,-221,72,194,1,bronze)
-  J.text(f,-217,177,200,12,gold):SetText("ENCOUNTERS")
+  J.text(f,-217,215,112,12,gold):SetText("ENCOUNTERS")
   local banner=J.box(f,12,10,626,90,dark)
   J.box(f,22,18,74,74,gold,"BORDER")
   J.box(f,24,20,70,70,dark,"ARTWORK")
@@ -129,7 +131,7 @@ function J.decorate(root,f)
   end
   local rule=J.box(f,44,355,552,1,{.40,.24,.10,.46},"BORDER")
   return function(raid,rows,compact,hints,map)
-    J.art(banner,raid==1 and "Lair" or "Deeps")
+    J.art(banner,raid==1 and "Lair" or raid==3 and "SummitSky" or "Deeps")
     local top=compact and 108 or 150
     local y=top+22
     rule:SetShown(hints and not map)

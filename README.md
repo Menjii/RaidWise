@@ -4,7 +4,7 @@
 <h1 align="center">RaidWise</h1>
 <p align="center">
   A pre-pull raid journal for WoW Forever<br>
-  <strong>2 raids · 9 encounters · 4 roles</strong>
+  <strong>3 raids · 22 encounters · 4 roles</strong>
 </p>
 <p align="center">
   <a href="#installation">Installation</a> ·
@@ -28,9 +28,9 @@ RaidWise closes when combat begins. It provides no live tracking, timers or aler
 
 **WoW Forever 1.60.1** · English · No dependencies
 
-### CurseForge App — Coming soon
+### CurseForge App
 
-Once RaidWise is published, we recommend installing it through the CurseForge App so you can manage updates there. Select your WoW Forever installation, search for **RaidWise** and click **Install**.
+We recommend installing it through the CurseForge App so you can manage updates there. Select your WoW Forever installation, search for **RaidWise** and click **Install**.
 
 ### Manual installation from GitHub Releases
 
@@ -63,6 +63,11 @@ Drag the window to move it. Press Escape to close it.
 | Onyxia’s Lair | Full Tactic | Onyxia |
 | Barrow Deeps | Full Tactic | Chillhowl, Amethrax, Elder Tangleclaw, Khalith the Dreadspinner, Well of Sorrow |
 | Barrow Deeps | Mechanics Preview | Ravus and Darlissa, Del'lynar Songwood, Sonya Darkhallow |
+| Hyjal Summit (20 players) | Mechanics Preview | All 13 encounters, from Bandalar to Nythus |
+
+Use **>** beside Encounters to reach entries 09–13 and **<** to return.
+Hyjal diagrams share a schematic arena. Each shows one possible lineup and one selected mechanic.
+The numbers are journal entries, not a required kill order.
 
 All maps show example positions. **Mechanics Preview** illustrates individual abilities.
 The suggested responses and cast order still need raid verification.
