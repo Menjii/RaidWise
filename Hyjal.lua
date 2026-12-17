@@ -1,5 +1,5 @@
 local _,addon=...
-local guides={addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris,addon.minderel,addon.council,addon.wildking,addon.decay}
+local guides={addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris,addon.minderel,addon.council,addon.wildking,addon.decay,addon.dusksong}
 addon.hyjal=guides
 
 -- Coordinates describe a schematic arena, not world positions.
@@ -54,15 +54,6 @@ local function add(title,short,plan,tank,heal,melee,ranged,ability,key,response,
     end
   end
 end
-
-add("Sylvestris Dusksong","Sylvestris",
-  "Choose a pillar for the tanks. Spread the raid with room to dodge.",
-  "Stand with your back to a pillar. Swap during the Charged Shot cast.",
-  "Prepare for the tank change and keep the farthest players in range.",
-  "Keep escape lanes clear when Rain of Arrows lands.",
-  "Stay at least eleven yards apart for Ricochet. Move out of Rain of Arrows.",
-  "Charged Shot","Red / Incoming tank",
-  "The spare tank taunts while the shot is casting. Set up at the pillar before the cast starts.",nil,{{2,230,60}})
 
 add("Gharalis the Abyssal","Gharalis",
   "Pull near water. Keep the route into the water clear on one side.",

@@ -154,9 +154,26 @@ return function(ui)
     assert(visibleArt("DecayStep")== (i==3 and 2 or 0))
     checkMap()
   end
-  for i=9,#bosses do
+  ui.click(">")
+  assert(ui.find("Sylvestris Dusksong","Label") and not bosses[9].preview)
+  ui.click("Starting Map")
+  assert(visibleArt("ArrowRain")==0 and visibleArt("StormFang")==0)
+  checkMap()
+  ui.click("Full Tactic")
+  for i,npc in ipairs({257638,250071,257638}) do
+    if i>1 then ui.click(bosses[9].phases[i].name) end
+    assert(ui.model.npc==npc and ui.model:visible())
+    assert(visibleArt("DuskTerrace")==1 and visibleArt("ThornPillar")==1)
+    assert(visibleArt("ArrowRain")== (i==2 and 0 or 1))
+    assert(visibleArt("StormFang")== (i==1 and 0 or 1))
+    assert(visibleArt("Enfeeble")== (i==2 and 8 or 0))
+    checkMap()
+  end
+  ui.click("Hints")
+  assert(visibleArt("ArrowRain")==0 and visibleArt("StormFang")==0)
+  for i=10,#bosses do
     local g=bosses[i]
-    if i==9 then ui.click(">") else ui.click(g.short or g.title) end
+    ui.click(g.short or g.title)
     assert(ui.find(g.title,"Label") and g.preview and #g.roles==4)
     ui.click("Starting Map")
     checkMap()
