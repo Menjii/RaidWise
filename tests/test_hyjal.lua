@@ -38,9 +38,17 @@ return function(ui)
     if obj.path=="Interface/AddOns/RaidWise/Media/Peak2.tga" and obj:visible() then icon=obj end
   end
   assert(icon and icon.layer=="ARTWORK" and (icon.level or 0)>1,"Portrait must appear above its backing")
-  for i=2,#bosses do
+  assert(not bosses[2].preview and #bosses[2].phases==4)
+  ui.click("Starting Map")
+  ui.click("Full Tactic")
+  for i,art in ipairs({{"FelMask",1},{"PowerPulse",4},{"BoulderLane",1},{"PowerPulse",1}}) do
+    if i>1 then ui.click(bosses[2].phases[i].name) end
+    assert(visibleArt("TimeCourt")==1 and visibleArt(art[1])==art[2])
+    checkMap()
+  end
+  for i=3,#bosses do
     local g=bosses[i]
-    if i==9 then ui.click(">") elseif i>2 then ui.click(g.short or g.title) end
+    if i==9 then ui.click(">") else ui.click(g.short or g.title) end
     assert(ui.find(g.title,"Label") and g.preview and #g.roles==4)
     ui.click("Starting Map")
     checkMap()

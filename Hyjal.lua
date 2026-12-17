@@ -1,5 +1,5 @@
 local _,addon=...
-local guides={addon.bandalar}
+local guides={addon.bandalar,addon.battalion}
 addon.hyjal=guides
 
 -- Coordinates describe a schematic arena, not world positions.
@@ -78,16 +78,6 @@ local function add(title,short,plan,tank,heal,melee,ranged,ability,key,response,
     end
   end
 end
-
-add("Time-Lost Battalion","Time-Lost Battalion",
-  "Keep a lane open for reinforcements. Agree which tank takes the next boss.",
-  "Gather adds near the active boss. The spare tank takes the next boss.",
-  "Assign dispels for all four Fel Kindling targets.",
-  "Cleave adds once the tank has control. Dodge Boulder Toss.",
-  "Focus adds and leave ten yards between players for Chaotic Attack.",
-  "Fel Kindling","Red / Dispel targets",
-  "Split four dispels between healers. These targets are examples. Check actual debuffs before casting.",nil,
-  {{13,65,257},{16,311,257},{18,143,312},{19,233,312}})
 
 add("Old Gloomlurker",nil,
   "Start in the middle. Assign two healers to the tanks and two to the search team.",

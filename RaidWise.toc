@@ -14,6 +14,7 @@ RavusDarlissa.lua
 Songwood.lua
 Sonya.lua
 Bandalar.lua
+Battalion.lua
 Hyjal.lua
 BarrowDeeps.lua
 Journal.lua
