@@ -1,5 +1,5 @@
 local _,addon=...
-local guides={addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris,addon.minderel,addon.council,addon.wildking,addon.decay,addon.dusksong}
+local guides={addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris,addon.minderel,addon.council,addon.wildking,addon.decay,addon.dusksong,addon.gharalis}
 addon.hyjal=guides
 
 -- Coordinates describe a schematic arena, not world positions.
@@ -54,16 +54,6 @@ local function add(title,short,plan,tank,heal,melee,ranged,ability,key,response,
     end
   end
 end
-
-add("Gharalis the Abyssal","Gharalis",
-  "Pull near water. Keep the route into the water clear on one side.",
-  "Swap after every Viscous Bite or when the tank gets Miasma.",
-  "Keep players in range on the way to the water. Cover the tank swap.",
-  "Dodge Rotting Spit. Switch to Kathris when Gharalis dies.",
-  "Burn Kathris during her 30-second window. Repeat until she reaches 40%.",
-  "Miasma","Red / Water side",
-  "Enter the water with Miasma. The left edge represents water here. Check the actual shoreline before pulling.",nil,
-  {{13,46,151}})
 
 add("Anara Chillwind",nil,
   "Group behind Anara on the outer ring, right of the bridge. Move together for Starfall.",

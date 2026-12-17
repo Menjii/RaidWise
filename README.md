@@ -63,11 +63,11 @@ Drag the window to move it. Press Escape to close it.
 | Onyxia’s Lair | Full Tactic | Onyxia |
 | Barrow Deeps | Full Tactic | Chillhowl, Amethrax, Elder Tangleclaw, Khalith the Dreadspinner, Well of Sorrow |
 | Barrow Deeps | Mechanics Preview | Ravus and Darlissa, Del'lynar Songwood, Sonya Darkhallow |
-| Hyjal Summit (20 players) | Full Tactic | Bandalar, Summit Guardian · Time-Lost Battalion · Old Gloomlurker · Kathris the Haunted · Elder Minderel · Council of Thorns · The Wild King · Ancient of Decay · Sylvestris Dusksong |
-| Hyjal Summit (20 players) | Mechanics Preview | 4 encounters from Gharalis to Nythus |
+| Hyjal Summit (20 players) | Full Tactic | Bandalar, Summit Guardian · Time-Lost Battalion · Old Gloomlurker · Kathris the Haunted · Elder Minderel · Council of Thorns · The Wild King · Ancient of Decay · Sylvestris Dusksong · Gharalis the Abyssal |
+| Hyjal Summit (20 players) | Mechanics Preview | 3 encounters from Anara Chillwind to Nythus |
 
 Use **>** beside Encounters to reach entries 09–13 and **<** to return.
-Bandalar has a dedicated arena with Setup, Treants, Roots and Wrath tabs. Time-Lost Battalion covers the two rounds, Vaelorian, Basaltus and Astraea. Old Gloomlurker covers the swap, search groups and Horror separation. Kathris shows Soul Rip assignments at 30%, 20% and 10%. Elder Minderel covers the rescue, add priority, Cyclone and dispels. Council of Thorns uses one tab per boss for simultaneous assignments. The Wild King has a separate pull map because the opening form is random. Ancient of Decay shows how to keep dispel patches out of the movement path. Sylvestris Dusksong covers Charged Shot, Ruination and the shared-health phase. The remaining Hyjal previews share a schematic arena. Each shows one possible lineup and one selected mechanic.
+Bandalar has a dedicated arena with Setup, Treants, Roots and Wrath tabs. Time-Lost Battalion covers the two rounds, Vaelorian, Basaltus and Astraea. Old Gloomlurker covers the swap, search groups and Horror separation. Kathris shows Soul Rip assignments at 30%, 20% and 10%. Elder Minderel covers the rescue, add priority, Cyclone and dispels. Council of Thorns uses one tab per boss for simultaneous assignments. The Wild King has a separate pull map because the opening form is random. Ancient of Decay shows how to keep dispel patches out of the movement path. Sylvestris Dusksong covers Charged Shot, Ruination and the shared-health phase. Gharalis shows water access, pool placement and the switch to Kathris. The remaining Hyjal previews share a schematic arena. Each shows one possible lineup and one selected mechanic.
 The numbers are journal entries, not a required kill order.
 
 All maps show example positions. **Mechanics Preview** illustrates individual abilities.

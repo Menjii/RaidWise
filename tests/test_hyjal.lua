@@ -175,7 +175,24 @@ return function(ui)
   ui.click("Hints")
   assert(visibleArt("ArrowRain")==0 and visibleArt("StormFang")==0)
   assert(visibleArt("Peak9")==2 and visibleArt("ThornPillar")==2)
-  for i=10,#bosses do
+  ui.click("Gharalis")
+  assert(not bosses[10].preview and #bosses[10].phases==4)
+  ui.click("Starting Map")
+  assert(visibleArt("ThornPillar")==0 and visibleArt("ShoreWave")==3)
+  checkMap()
+  ui.click("Full Tactic")
+  for i,phase in ipairs(bosses[10].phases) do
+    if i>1 then ui.click(phase.name) end
+    assert(ui.model.npc==(i==4 and 250077 or 250075) and ui.model:visible())
+    assert(visibleArt("AbyssShore")==1 and visibleArt("ShoreWave")== (i==4 and 0 or 3))
+    assert(visibleArt("SporeMark")== (i==2 and 4 or 0))
+    assert(visibleArt("ShadowPool")== (i==3 and 4 or 0))
+    assert(visibleArt("Peak4")== (i==4 and 2 or 0))
+    checkMap()
+  end
+  ui.click("Hints")
+  assert(ui.model.npc==250075 and visibleArt("Peak4")==0)
+  for i=11,#bosses do
     local g=bosses[i]
     ui.click(g.short or g.title)
     assert(ui.find(g.title,"Label") and g.preview and #g.roles==4)

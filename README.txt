@@ -112,7 +112,7 @@ the original Darkhallow spelling for existing personal notes.
 
 Hyjal Summit (20 players)
 Use > beside ENCOUNTERS for 09-13 and < to return. Numbers are for navigation.
-Bandalar has a Full Tactic with four views of one phase. Time-Lost Battalion covers both rounds and all three bosses. Old Gloomlurker includes example search parties and marker calls. Kathris shows three Soul Rip waves. Elder Minderel covers both phases and dispel assignments. Council of Thorns shows four simultaneous tank assignments. The Wild King has a separate pull map and four form tabs. Ancient of Decay covers dispel placement and group movement. Sylvestris Dusksong includes all three phases. The other 4 guides are previews. The shared arena and role markers illustrate
+Bandalar has a Full Tactic with four views of one phase. Time-Lost Battalion covers both rounds and all three bosses. Old Gloomlurker includes example search parties and marker calls. Kathris shows three Soul Rip waves. Elder Minderel covers both phases and dispel assignments. Council of Thorns shows four simultaneous tank assignments. The Wild King has a separate pull map and four form tabs. Ancient of Decay covers dispel placement and group movement. Sylvestris Dusksong includes all three phases. Gharalis covers the shoreline and Kathris burst window. The other 3 guides are previews. The shared arena and role markers illustrate
 example assignments. Distances and terrain are schematic.
 References
 https://guildos.me/forever/raids/hyjal-summit?lang=en

@@ -22,6 +22,7 @@ Council.lua
 WildKing.lua
 Decay.lua
 Dusksong.lua
+Gharalis.lua
 Hyjal.lua
 BarrowDeeps.lua
 Journal.lua
