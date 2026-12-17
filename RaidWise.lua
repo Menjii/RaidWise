@@ -40,9 +40,13 @@ for i,r in ipairs(addon.raids) do
   raids[i]=button(-225,46+i*41,206,r.name,function() choose(n,1) end)
 end
 
-for i=1,8 do
+local pageSize=8
+local function offset() return math.floor((boss-1)/pageSize)*pageSize end
+local prev=button(-93,204,34,"<",function() choose(raid,offset()-pageSize+1) end)
+local nextPage=button(-55,204,34,">",function() choose(raid,offset()+pageSize+1) end)
+for i=1,pageSize do
   local n=i
-  encounters[i]=button(-225,199+(i-1)*35,206,"",function() choose(raid,n) end,"list",n)
+  encounters[i]=button(-225,240+(i-1)*33,206,"",function() choose(raid,offset()+n) end,"list",n)
 end
 local notesButton=button(-225,507,206,"Personal Notes",function()
   writing=not writing
@@ -53,22 +57,43 @@ end)
 local portrait=CreateFrame("PlayerModel",nil,f)
 portrait:SetPoint("TOPLEFT",25,-21)
 portrait:SetSize(68,68)
-local fallback=f:CreateTexture(nil,"ARTWORK")
-fallback:SetPoint("CENTER",portrait,"CENTER")
-fallback:SetSize(46,46)
+-- Keep the icon independent of the hidden model and above the ARTWORK backing.
+local fallback=f:CreateTexture(nil,"OVERLAY")
+fallback:SetPoint("TOPLEFT",f,"TOPLEFT",29,-25)
+fallback:SetSize(60,60)
 fallback:SetTexture("Interface/Icons/INV_Misc_MonsterHead_01")
+local shownNpc,shownIcon
 local function zoom(self)
+  if not shownNpc then return end
   if self.SetPortraitZoom then self:SetPortraitZoom(1) end
   fallback:Hide()
 end
 portrait:SetScript("OnModelLoaded",zoom)
-local shownNpc
 local function setPortrait()
-  if shownNpc==g.npc then return end
-  shownNpc=g.npc
+  local tab=full and g.phases[phase]
+  local npc=tab and tab.npc or g.npc
+  local icon=tab and tab.icon or g.icon
+  if icon~=shownIcon then
+    shownIcon=icon
+    if icon then J.art(fallback,icon)
+    else fallback:SetTexture("Interface/Icons/INV_Misc_MonsterHead_01") end
+  end
+  -- Keep the current animation when only the fallback symbol changes.
+  if npc and shownNpc==npc then return end
+  shownNpc=nil
   portrait:ClearModel()
+  portrait:Hide()
   fallback:Show()
-  if portrait.SetCreature then pcall(portrait.SetCreature,portrait,g.npc) end
+  if npc and portrait.SetCreature then
+    shownNpc=npc
+    portrait:Show()
+    local ok,loaded=pcall(portrait.SetCreature,portrait,npc)
+    if not ok or loaded==false then
+      shownNpc=nil
+      portrait:Hide()
+      fallback:Show()
+    end
+  end
 end
 local heading=J.text(f,112,21,420,12,{.97,.78,.47})
 local title=J.text(f,112,39,438,23)
@@ -136,12 +161,17 @@ refresh=function()
   heading:SetText(g.raid)
   title:SetText(g.title)
   for i,b in ipairs(raids) do b:Select(i==raid) end
+  local start=offset()
+  local bosses=addon.raids[raid].bosses
+  prev:SetShown(start>0)
+  nextPage:SetShown(start+pageSize<#bosses)
   for i,b in ipairs(encounters) do
-    local entry=addon.raids[raid].bosses[i]
+    local entry=bosses[start+i]
     b:SetShown(entry~=nil)
     if entry then
       b:SetText(entry.short or entry.title)
-      b:Select(i==boss)
+      b:SetNumber(start+i)
+      b:Select(start+i==boss)
     end
   end
   notesButton:SetText(writing and "Back to Guide" or "Personal Notes")
@@ -216,14 +246,14 @@ local function detect()
   local r
   if kind=="raid" then
     if id==249 or name=="Onyxia's Lair" then r=1
-    elseif name=="Barrow Deeps" or name=="The Barrow Deeps" then r=2 end
+    elseif name=="Barrow Deeps" or name=="The Barrow Deeps" then r=2
+    elseif name=="Hyjal Summit" or name=="The Hyjal Summit" then r=3 end
   end
   if r and r~=current then choose(r,1) end
   current=r
 end
 local function toggleJournal()
   if root:IsShown() then root:Hide() return end
-  if InCombatLockdown() then return end
   detect()
   reset()
   root:Show()

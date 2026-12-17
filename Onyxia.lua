@@ -1,5 +1,13 @@
 local _, addon = ...
+local groundLegend={
+  {"Drake","Onyxia"},{"OnyFront","Frontal cone"},{"OnyTail","Tail sweep"}
+}
 addon.guide = {
+  mapLegend={
+    groundLegend,
+    {{"OnyLane","Deep Breath"},{"OnyDodge","Dodge sideways"},{"Guard","Lair Guard"}},
+    groundLegend
+  },
   title="Onyxia", raid="ONYXIA'S LAIR   /   40 PLAYERS",
   hints={
     {"Before you enter", "Bring your Drakefire Amulet and prepare fire protection. Ask which side of the room your group will use."},

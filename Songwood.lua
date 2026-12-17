@@ -30,11 +30,18 @@ local guide={
       {"Astral Presence","Images are immune to damage. Look for the real boss before resuming attacks."}}}
   }
 }
+guide.mapLegend={
+  {{"Songwood","Del'lynar"}},
+  {{"Songwood","Del'lynar"},{"PowerPulse","Tempest (5 yd)"}},
+  {{"Songwood","Del'lynar"},{"Focus","Intercept order"}},
+  {{"Songwood","Del'lynar"},{"EchoMage","Mirror image"},{"PowerPulse","Blast (10 yd)"},{"ManaPool","Mana pool"}}
+}
+
 guide.mapText={
   {"Example spread","Prepare backups","Plan an intercept rotation. These examples show individual abilities in no fixed order."},
   {"Runic Tempest","Red / 5 yards","Keep more than 5 yards from the marked player for 12 seconds. Any role may need room."},
   {"Arcane Orb","Gold / Interceptors","Three different players reduce 4 charges to 1. Avoid repeat hits for 30 seconds. The tank is the example target."},
-  {"Inexorable Advance","Purple / Mana pools","Avoid blasts within 10 yards of the boss and images. Wait 6 seconds for pools to fade."}
+  {"Inexorable Advance","Purple / Mana pools","Stay over 10 yards away. Wait 6 seconds for pools to fade."}
 }
 function guide.drawings(art,caption,pin,layers)
   local spread={{1,188,51},{3,151,117},{3,225,117},{3,188,146},{2,90,183},{2,286,183},

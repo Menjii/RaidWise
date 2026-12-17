@@ -28,6 +28,13 @@ local guide={
       {"Preserve space","Keep the pool behind the group. Check that everyone has a clear path before moving again. No fixed pool duration is assumed."}}}
   }
 }
+guide.mapLegend={
+  {{"Warden","Sonya Darkhallow"}},
+  {{"Warden","Sonya Darkhallow"},{"KnifeFan","Fan of Knives"}},
+  {{"LegendAmbush","Ambush target"},{"LegendMove","Escape route"}},
+  {{"Warden","Sonya Darkhallow"},{"ShadowPool","Shadow pool"}}
+}
+
 guide.mapText={
   {"Opening spread","Plan the next move","Keep the right side open in this example. Choose a backup route."},
   {"Fan of Knives","Blades / Physical damage","Heal through 4 seconds of knives and watch for damage every 3 seconds afterward. Blades do not show range."},

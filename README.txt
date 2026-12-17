@@ -2,7 +2,9 @@ RaidWise 0.5.8-alpha | WoW Forever 1.60.1 | English
 Copy RaidWise (including the Media folder) to _forever_/Interface/AddOns/ and restart the game.
 No dependencies.
 
-Outside combat, type /raidwise or click the owl icon next to your minimap to open the journal.
+Type /raidwise or click the owl icon next to your minimap to open the journal.
+The journal closes at the start of combat. Use either shortcut to reopen it during the fight.
+All 22 encounters include maps with legends. Positions are illustrative.
 Drag the owl to move it. Its position is saved per character.
 
 Guide controls
@@ -18,12 +20,12 @@ Test in town
    The gold ring follows the selected role. The cave is an illustrated schematic.
 3. Choose Full Tactic. Switch between the three phases and open each map.
 4. Hints hides spoilers. Escape closes the guide. Reopening starts with hints.
-5. Drag the window and check text at your UI scale. Entering combat closes the guide.
+5. Drag the window and check text at your UI scale. Entering combat closes the guide. Reopen it during combat with /raidwise or the owl icon.
 For errors, use /console scriptErrors 1 and /reload. Save the first error and line number.
 
 Maps are illustrative and do not track the encounter. Phase thresholds are approximate.
 Barrow Deeps
-Choose a raid on the left. Map coverage includes Onyxia and all eight Barrow Deeps encounters.
+Choose Barrow Deeps on the left. All eight encounters have maps with legends.
 The final three encounters offer ability previews and suggested responses pending raid verification.
 Personal Notes saves up to 3000 characters per encounter per character. Click Done to return.
 Use /reload after editing to check persistence. WoW writes saved variables on reload or logout.
@@ -109,3 +111,23 @@ https://guildos.me/forever/raids/barrow-deeps/del-lynar-songwood?lang=en
 https://guildos.me/forever/raids/barrow-deeps/sonya-darkhollow?lang=en
 The last encounter is also listed as Sonya Darkhollow. RaidWise retains
 the original Darkhallow spelling for existing personal notes.
+
+Hyjal Summit (20 players)
+Use > beside ENCOUNTERS for 09-13 and < to return. Numbers are for navigation.
+Bandalar has a Full Tactic with four views of one phase. Time-Lost Battalion covers both rounds and all three bosses. Old Gloomlurker includes example search parties and marker calls. Kathris shows three Soul Rip waves. Elder Minderel covers both phases and dispel assignments. Council of Thorns shows four simultaneous tank assignments. The Wild King has a separate pull map and four form tabs. Ancient of Decay covers dispel placement and group movement. Sylvestris Dusksong includes all three phases. Gharalis covers the shoreline and Kathris burst window. Anara covers both mark types and movement around the well. Tracker Stillwind covers fire, frost traps and wind shifts. Nythus covers lightning, brambles and Dreamless Waking. All 13 encounters have Full Tactic guides. The maps illustrate
+example assignments. Distances and terrain are schematic.
+References
+https://guildos.me/forever/raids/hyjal-summit?lang=en
+https://www.method.gg/wow-forever/raids/hyjal-summit/bandalar
+https://www.method.gg/wow-forever/raids/hyjal-summit/time-lost-battalion
+https://www.method.gg/wow-forever/raids/hyjal-summit/old-gloomlurker
+https://www.method.gg/wow-forever/raids/hyjal-summit/kathris-the-haunted
+https://www.method.gg/wow-forever/raids/hyjal-summit/elder-minderel
+https://www.method.gg/wow-forever/raids/hyjal-summit/council-of-thorns
+https://infinitysims.org/raid-guides/hyjal-summit/the-wild-king/
+https://www.method.gg/wow-forever/raids/hyjal-summit/ancient-of-decay
+https://www.method.gg/wow-forever/raids/hyjal-summit/sylvestris-dusksong
+https://www.method.gg/wow-forever/raids/hyjal-summit/gharalis-the-abyssal
+https://www.method.gg/wow-forever/raids/hyjal-summit/anara-chillwind
+https://www.method.gg/wow-forever/raids/hyjal-summit/tracker-stillwind
+https://www.method.gg/wow-forever/raids/hyjal-summit/nythus-the-dreambound

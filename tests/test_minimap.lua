@@ -15,6 +15,8 @@ return function(ui,create)
   assert(not ui.root:IsShown())
   ui.combat=true
   click()
+  assert(ui.root:IsShown())
+  click()
   assert(not ui.root:IsShown())
   ui.combat=false
   ui.zone,ui.kind="Barrow Deeps","raid"

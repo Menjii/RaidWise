@@ -73,6 +73,15 @@ function addon.CreateMap(parent)
   end
 
   local cache={}
+  local dividerY=151
+  local legendY,legendStep=dividerY+17,24
+  local function addLegend(frame,entries)
+    for j,entry in ipairs(entries) do
+      local y=legendY+(j-1)*legendStep
+      art(frame,entry[1],407,y,20)
+      J.text(frame,427,y-6,175,13,{.98,.79,.46}):SetText(entry[2])
+    end
+  end
   local active
   local function showPhase(guide,phase)
     if active~=guide then
@@ -85,13 +94,20 @@ function addon.CreateMap(parent)
     if not frames then
       if guide==addon.guide then
         frames=createOnyxia()
+        -- Ground and landing share the same drawing and legend.
+        addLegend(frames[2],guide.mapLegend[1])
+        addLegend(frames[3],guide.mapLegend[2])
       else
         frames={}
-        for i=1,#guide.phases do
+        for i=1,math.max(#guide.phases,guide.startingMap or 1) do
           frames[i]=CreateFrame("Frame",nil,map)
           frames[i]:SetAllPoints()
         end
         guide.drawings(art,caption,pin,frames)
+        -- Legend entries share their phase frame's visibility and lifetime.
+        for index,entries in pairs(guide.mapLegend or {}) do
+          addLegend(frames[index],entries)
+        end
       end
       cache[guide]=frames
     end
@@ -108,32 +124,36 @@ function addon.CreateMap(parent)
   local title=J.text(map,393,10,212,17,gold)
   local roleLabels={}
   for i,name in ipairs(labels) do
-    local y=55+(i-1)*35
-    pin(map,i,407,y,24)
-    roleLabels[i]=J.text(map,430,y-7,172,14)
+    local y=49+(i-1)*26
+    pin(map,i,407,y,20)
+    roleLabels[i]=J.text(map,427,y-6,175,12)
     roleLabels[i]:SetText(name)
   end
-  J.box(map,393,183,203,1,{.51,.37,.22})
-  local key=J.text(map,393,199,210,13,gold)
-  local note=J.text(map,393,228,209,14)
+  J.box(map,393,dividerY,203,1,{.51,.37,.22})
+  local key=J.text(map,393,dividerY+16,210,13,gold)
+  local note=J.text(map,393,dividerY+45,209,14)
   note:SetSpacing(3)
   J.text(map,393,350,210,12,{.77,.73,.68}):SetText("Example only. Not live positions.")
   function map:Draw(phase,role,guide)
+    if role and guide.startingMap then phase=guide.startingMap end
     showPhase(guide,phase)
     for _,pair in ipairs(rings) do pair[1]:SetShown(role==pair[2]) end
     for i,l in ipairs(roleLabels) do
       if i==role then l:SetTextColor(1,.86,.46) else l:SetTextColor(.96,.89,.73) end
     end
+    local legend=guide.mapLegend and guide.mapLegend[phase]
+    key:SetShown(not legend)
+    note:ClearAllPoints()
+    note:SetPoint("TOPLEFT",393,-(legend and legendY+legendStep*#legend or dividerY+45))
     if guide.mapText then
       local copy=guide.mapText[phase]
       title:SetText(copy[1])
-      key:SetText(role and guide.hintKey or copy[2])
+      if not legend then key:SetText(role and guide.hintKey or copy[2]) end
       note:SetText(role and guide.roles[role][2] or copy[3])
       self:Show()
       return
     end
     title:SetText(phases[phase])
-    key:SetText(phase==2 and "Red lane / Guard skulls" or "Red zones / Head and tail")
     note:SetText(advice[role] or notes[phase])
     self:Show()
   end

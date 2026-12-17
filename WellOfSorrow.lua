@@ -31,6 +31,13 @@ local guide={
       {"Final push","Beat the four-minute enrage. Keep Power only if healers can sustain it through the kill. Maintain melee coverage throughout."}}}
   }
 }
+guide.mapLegend={
+  {{"LegendWell","Well of Sorrow"}},
+  {{"LegendWell","Well of Sorrow"},{"PowerPulse","Pulse (8 yd)"}},
+  {{"LegendWell","Well of Sorrow"},{"CorruptTear","Corrupted Tear"}},
+  {{"LegendWell","Well of Sorrow"},{"PowerPulse","Pulse (8 yd)"},{"CleansePool","Single-use pool"}}
+}
+
 guide.mapText={
   {"Opening spread","Stay in melee","Keep one player at the rim to prevent Violent Swell. Prepare for tank hits and raid damage."},
   {"Power targets","Red / 8-yard pulse","Three example targets. Stay more than 8 yards from every ally while empowered."},

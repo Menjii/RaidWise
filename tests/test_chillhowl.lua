@@ -7,7 +7,7 @@ return function(ui)
         if name then counts[name]=(counts[name] or 0)+1 end
       end
     end
-    assert(counts.Frosthall==1 and counts.FrostBeast==1 and not counts.Den)
+    assert(counts.Frosthall==1 and counts.FrostBeast==2 and not counts.Den)
     assert(counts.Tank==3 and counts.Healer==3 and counts.Melee==4 and counts.Ranged==4)
     assert((counts.Focus or 0)==expected)
     assert(counts.Smash==(view==2 and 1 or nil))

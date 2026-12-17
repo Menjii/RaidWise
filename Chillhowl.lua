@@ -43,6 +43,12 @@ function guide.drawings(art,caption,pin,layers)
     for _,p in ipairs(pins[i]) do pin(frame,p[1],p[2],p[3],26) end
   end
 end
+guide.mapLegend={
+  {{"FrostBeast","Chillhowl"}},
+  {{"FrostBeast","Chillhowl"},{"LegendDanger","Smash (20 yd)"},{"LegendMove","Run out"}},
+  {{"FrostBeast","Chillhowl"},{"LegendIce","Frozen ground"},{"LegendMove","Reposition"}}
+}
+
 guide.mapText={
   {"Opening spread","Keep 5+ yards apart","Start near the wall. Spread across the open floor and leave clear lanes for the group to run out."},
   {"Furious Smash","Red circle / 20 yards","Follow an open lane away from the boss. Get beyond 20 yards before Squall ends. Wait for impact."},
