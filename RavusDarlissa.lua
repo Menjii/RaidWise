@@ -27,9 +27,15 @@ local guide={
       {"Love Crazed","Contact triggers Love Crazed. Starting farther apart may buy time. The way to cancel the effect is unconfirmed."}}}
   }
 }
+guide.mapLegend={
+  {{"Ravus","Ravus"},{"Darlissa","Darlissa"}},
+  {{"Ravus","Reverers"},{"Darlissa","Devotees"}},
+  {{"Ravus","Ravus"},{"Darlissa","Darlissa"},{"LegendBond","Linked players"}}
+}
+
 guide.mapText={
   {"Shared health","Eternal Bondage","Both bosses share one health pool. Left and right are example assignments."},
-  {"Subject counts","Enrage at 7","Example counts only. Ravus is one follower from enrage. Check player effects, not positions."},
+  {"Subject counts","Enrage at 7","Either boss enrages at 7 followers. Count effects, not positions. Ravus has 6 here."},
   {"Primal Attraction","Pink / Example pair","Linked players walk toward each other. Contact triggers Love Crazed. The break method is unknown."}
 }
 function guide.drawings(art,caption,pin,layers)

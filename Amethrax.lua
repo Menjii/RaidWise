@@ -31,6 +31,13 @@ local guide={
       {"Repeat","Recheck tank assignments and prepare for two more Geode Pulses. Repeat the cycle until the boss falls."}}}
   }
 }
+guide.mapLegend={
+  {{"Amethrax","Amethrax"}},
+  {{"Amethrax","Amethrax"},{"Unstable","Unstable Amethyst"},{"LegendMove","Move together"}},
+  {{"Amethrax","Amethrax"},{"Unstable","Unstable Amethyst"},{"LegendMove","Incoming tank"}},
+  {{"Amethrax","Amethrax"},{"Unstable","Unstable Amethyst"},{"LegendMove","Next position"}}
+}
+
 guide.mapText={
   {"Opening positions","Two Geode Pulses","Start against the wall. Heal the group between pulses and prepare to move after the second."},
   {"First relocation","Red / Unstable Amethyst","Leave the crystal together. Follow the arrow along the wall, then face the boss away from the group."},

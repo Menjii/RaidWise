@@ -8,10 +8,10 @@ return function(ui)
         if name then counts[name]=(counts[name] or 0)+1 end
       end
     end
-    assert(counts.Grove==1 and counts.Elder==1 and not counts.Geode)
+    assert(counts.Grove==1 and counts.Elder==(n==4 and 1 or 2) and not counts.Geode)
     assert(counts.Tank==2 and counts.Healer==3 and counts.Melee==4 and counts.Ranged==5)
     for i,name in ipairs({"Fire","Wind","Water","Earth"}) do
-      assert(counts["Totem"..name]==(i<=n and 1 or nil))
+      assert(counts["Totem"..name]==(i<=n and 2 or nil))
       assert((ui.find(i..". "..name,"Label")~=nil)==(i<=n))
     end
   end

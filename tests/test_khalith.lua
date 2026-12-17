@@ -7,10 +7,10 @@ return function(ui)
         if name then counts[name]=(counts[name] or 0)+1 end
       end
     end
-    assert(counts.WebbedHall==1 and counts.Arrax==1 and counts.Khalith==1)
+    assert(counts.WebbedHall==1 and counts.Arrax==2 and counts.Khalith==2)
     assert(not counts.Grove and not counts.Den)
     assert(counts.KiteLoop==(view==2 and 1 or nil))
-    assert(counts.SilkTrap==(view==3 and 1 or nil))
+    assert(counts.SilkTrap==(view==3 and 2 or nil))
     assert(counts.Ranged==(view==3 and 4 or 5))
   end
   local click=ui.click

@@ -28,10 +28,16 @@ local guide={
       {"Survive the overlap","Use raid healing for Fire and tank defensives for Wind. Collect the adds while DPS focus the totems. Keep your spacing until the boss falls."}}}
   }
 }
+guide.mapLegend={
+  {{"Elder","Elder Tangleclaw"}},
+  {{"Elder","Elder Tangleclaw"},{"TotemFire","Fire totem"},{"TotemWind","Wind totem"}},
+  {{"TotemFire","Fire totem"},{"TotemWind","Wind totem"},{"TotemWater","Water totem"},{"TotemEarth","Earth totem"}}
+}
+
 guide.mapText={
   {"Opening spread","Chain Lightning","Keep 5+ yards between players. Preserve gaps when switching targets. Example group: one tank, two healers and seven DPS."},
   {"Example pair","Fire first, then Wind","Two random totems appear. Attack them directly. Heal through Fire pulses and protect the tank against Wind."},
-  {"Resurgence at 30%","Numbers / Totem priority","Focus Fire, Wind, Water, then Earth. Free trapped healers immediately. Totem locations are illustrative."}
+  {"Resurgence at 30%","Numbers / Totem priority","Follow the numbered order. Free trapped healers first. Spots may vary."}
 }
 local players={{1,188,119},{2,55,187},{2,321,187},{3,141,175},{3,235,175},{3,188,229},{4,145,67},{4,231,67},{4,145,302},{4,231,302}}
 local totems={{"Fire",81,104},{"Wind",295,104},{"Water",295,252},{"Earth",81,252}}

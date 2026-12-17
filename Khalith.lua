@@ -28,9 +28,15 @@ local guide={
       {"Finish together","The surviving boss powers up when the other dies. Compare health bars and switch damage to the healthier boss. Aim to finish both together."}}}
   }
 }
+guide.mapLegend={
+  {{"Arrax","Arrax"},{"Khalith","Khalith"}},
+  {{"Arrax","Arrax"},{"Khalith","Khalith"},{"LegendLoop","Kite route"},{"Focus","Fixate target"}},
+  {{"Arrax","Arrax"},{"Khalith","Khalith"},{"SilkTrap","Trapped player"}}
+}
+
 guide.mapText={
   {"Opening positions","Green Arrax / Pink Khalith","Hold Arrax in the middle. Keep a lane open between melee and the outer group. Balance damage across both bosses."},
-  {"Fixate","Gold ring / Example runner","Run around Arrax ahead of Khalith. The bow marks one possible target. Keep slows active and watch for a target change."},
+  {"Fixate","Gold ring / Example runner","Circle Arrax. Slow Khalith and watch for a new target."},
   {"Coiled Gallows","White silk / Trapped player","Only if caught: break the cocoon immediately. Keep Arrax in place, cover the next runner and finish both bosses together."}
 }
 local group={{1,188,135},{3,144,195},{3,232,195},{3,188,235},
