@@ -73,6 +73,8 @@ function addon.CreateMap(parent)
   end
 
   local cache={}
+  local dividerY=168
+  local legendY,legendStep=dividerY+17,24
   local active
   local function showPhase(guide,phase)
     if active~=guide then
@@ -96,7 +98,7 @@ function addon.CreateMap(parent)
         for index,entries in pairs(guide.mapLegend or {}) do
           local frame=frames[index]
           for j,entry in ipairs(entries) do
-            local y=198+(j-1)*23
+            local y=legendY+(j-1)*legendStep
             art(frame,entry[1],407,y,21)
             J.text(frame,430,y-7,172,13,{.98,.79,.46}):SetText(entry[2])
           end
@@ -117,14 +119,14 @@ function addon.CreateMap(parent)
   local title=J.text(map,393,10,212,17,gold)
   local roleLabels={}
   for i,name in ipairs(labels) do
-    local y=55+(i-1)*35
+    local y=53+(i-1)*31
     pin(map,i,407,y,24)
-    roleLabels[i]=J.text(map,430,y-7,172,14)
+    roleLabels[i]=J.text(map,430,y-6,172,13)
     roleLabels[i]:SetText(name)
   end
-  J.box(map,393,183,203,1,{.51,.37,.22})
-  local key=J.text(map,393,199,210,13,gold)
-  local note=J.text(map,393,228,209,14)
+  J.box(map,393,dividerY,203,1,{.51,.37,.22})
+  local key=J.text(map,393,dividerY+16,210,13,gold)
+  local note=J.text(map,393,dividerY+45,209,14)
   note:SetSpacing(3)
   J.text(map,393,350,210,12,{.77,.73,.68}):SetText("Example only. Not live positions.")
   function map:Draw(phase,role,guide)
@@ -137,7 +139,7 @@ function addon.CreateMap(parent)
     local legend=guide.mapLegend and guide.mapLegend[phase]
     key:SetShown(not legend)
     note:ClearAllPoints()
-    note:SetPoint("TOPLEFT",393,legend and -(194+23*#legend) or -228)
+    note:SetPoint("TOPLEFT",393,-(legend and legendY+legendStep*#legend or dividerY+45))
     if guide.mapText then
       local copy=guide.mapText[phase]
       title:SetText(copy[1])
