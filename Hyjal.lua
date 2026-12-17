@@ -1,5 +1,5 @@
 local _,addon=...
-local guides={addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris}
+local guides={addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris,addon.minderel}
 addon.hyjal=guides
 
 -- Coordinates describe a schematic arena, not world positions.
@@ -40,16 +40,6 @@ local function add(title,short,plan,tank,heal,melee,ranged,ability,key,response,
           player(4,x-43,y+37)
           caption(f,x-56,y+51,112,({"Mave","Baelin","Starsong","Sendariel"})[i])
         end
-      elseif layout=="split" then
-        for _,x in ipairs({96,280}) do
-          enemy(x,113)
-          player(1,x,73)
-          for dx=-36,36,36 do player(3,x+dx,155) end
-          for dx=-27,27,54 do player(2,x+dx,207) end
-          for dx=-54,54,36 do player(4,x+dx,267) end
-        end
-        if step==2 then mark(188,214) end
-        caption(f,143,169,90,"Ala'ro")
       else
         local shift=layout=="flank" and -86 or 0
         enemy(188+shift,109)
@@ -78,15 +68,6 @@ local function add(title,short,plan,tank,heal,melee,ranged,ability,key,response,
     end
   end
 end
-
-add("Elder Minderel",nil,
-  "Split between Sylandris and Aelandra. Assign healers to restore Ala'ro.",
-  "Separate the Huntresses. Swap on Faerie Fire in the second phase.",
-  "Heal Ala'ro to full to break immunity. Keep both tanks covered.",
-  "Watch for Lunar Rage at half health and be ready to switch.",
-  "Cover both sides. Kill Druids of the Talon draining Ala'ro.",
-  "Restore Ala'ro","Red / Healing priority",
-  "Bring Ala'ro to full health. Stop the drain quickly so healers can finish the job.","split")
 
 add("Council of Thorns",nil,
   "Give each enemy a tank. Assign interrupts on Mave and plan a pillar for Baelin.",

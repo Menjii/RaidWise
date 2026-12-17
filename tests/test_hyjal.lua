@@ -91,7 +91,23 @@ return function(ui)
     assert(visibleArt("SoulPath")== (i==1 and 0 or 1))
     checkMap()
   end
-  for i=5,#bosses do
+  ui.click("Elder Minderel")
+  assert(ui.model:visible() and ui.model.npc==253861 and not icon:visible())
+  assert(not bosses[5].preview and #bosses[5].phases==4)
+  ui.click("Starting Map")
+  checkMap()
+  ui.click("Full Tactic")
+  for i,phase in ipairs(bosses[5].phases) do
+    if i>1 then ui.click(phase.name) end
+    assert(visibleArt("TwinGrove")==1 and visibleArt("Alaro")== (i<=2 and 1 or 0))
+    assert(visibleArt("HuntressMoon")== (i<=2 and 2 or 0))
+    assert(visibleArt("GaleRoute")== (i==3 and 1 or 0))
+    for _,effect in ipairs({"Bloom","Wither","Enfeeble"}) do
+      assert(visibleArt(effect)== (i==4 and 4 or 0))
+    end
+    checkMap()
+  end
+  for i=6,#bosses do
     local g=bosses[i]
     if i==9 then ui.click(">") else ui.click(g.short or g.title) end
     assert(ui.find(g.title,"Label") and g.preview and #g.roles==4)
