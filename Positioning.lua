@@ -73,8 +73,15 @@ function addon.CreateMap(parent)
   end
 
   local cache={}
-  local dividerY=168
+  local dividerY=151
   local legendY,legendStep=dividerY+17,24
+  local function addLegend(frame,entries)
+    for j,entry in ipairs(entries) do
+      local y=legendY+(j-1)*legendStep
+      art(frame,entry[1],407,y,20)
+      J.text(frame,427,y-6,175,13,{.98,.79,.46}):SetText(entry[2])
+    end
+  end
   local active
   local function showPhase(guide,phase)
     if active~=guide then
@@ -87,6 +94,9 @@ function addon.CreateMap(parent)
     if not frames then
       if guide==addon.guide then
         frames=createOnyxia()
+        -- Ground and landing share the same drawing and legend.
+        addLegend(frames[2],guide.mapLegend[1])
+        addLegend(frames[3],guide.mapLegend[2])
       else
         frames={}
         for i=1,math.max(#guide.phases,guide.startingMap or 1) do
@@ -96,12 +106,7 @@ function addon.CreateMap(parent)
         guide.drawings(art,caption,pin,frames)
         -- Legend entries share their phase frame's visibility and lifetime.
         for index,entries in pairs(guide.mapLegend or {}) do
-          local frame=frames[index]
-          for j,entry in ipairs(entries) do
-            local y=legendY+(j-1)*legendStep
-            art(frame,entry[1],407,y,21)
-            J.text(frame,430,y-7,172,13,{.98,.79,.46}):SetText(entry[2])
-          end
+          addLegend(frames[index],entries)
         end
       end
       cache[guide]=frames
@@ -119,9 +124,9 @@ function addon.CreateMap(parent)
   local title=J.text(map,393,10,212,17,gold)
   local roleLabels={}
   for i,name in ipairs(labels) do
-    local y=53+(i-1)*31
-    pin(map,i,407,y,24)
-    roleLabels[i]=J.text(map,430,y-6,172,13)
+    local y=49+(i-1)*26
+    pin(map,i,407,y,20)
+    roleLabels[i]=J.text(map,427,y-6,175,12)
     roleLabels[i]:SetText(name)
   end
   J.box(map,393,dividerY,203,1,{.51,.37,.22})
@@ -149,7 +154,6 @@ function addon.CreateMap(parent)
       return
     end
     title:SetText(phases[phase])
-    key:SetText(phase==2 and "Red lane / Guard skulls" or "Red zones / Head and tail")
     note:SetText(advice[role] or notes[phase])
     self:Show()
   end
