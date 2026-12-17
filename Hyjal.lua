@@ -1,66 +1,7 @@
 local _,addon=...
-local guides={addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris,addon.minderel,addon.council,addon.wildking,addon.decay,addon.dusksong,addon.gharalis,addon.anara,addon.stillwind}
-addon.hyjal=guides
-
--- Coordinates describe a schematic arena, not world positions.
-local function add(title,short,plan,tank,heal,melee,ranged,ability,key,response,layout,targets)
-  local g={
-    title=title,short=short,icon="Peak"..(#guides+1),preview=true,hasMap=true,
-    raid="HYJAL SUMMIT   /   20 PLAYERS",hintKey="Example assignment",
-    hints={{"Before the pull",plan},{"Positioning","Check the starting map with your group. Agree on a safe route before moving."}},
-    roles={{"Tank",tank},{"Healer",heal},{"Melee",melee},{"Ranged",ranged}},
-    phases={
-      {name="Setup",range="Setup",rows={{"Raid plan",plan},{"Tanks",tank},{"Healing",heal}}},
-      {name=ability,range=ability,rows={{ability,response},{"Melee",melee},{"Ranged",ranged}}}
-    },
-    mapText={{"Starting positions","Gold / Encounter",plan},{ability,key,response}}
-  }
-  guides[#guides+1]=g
-  function g.drawings(art,caption,pin,layers)
-    for step,f in ipairs(layers) do
-      art(f,"Summit",188,188,376,"BACKGROUND")
-      local function player(role,x,y)
-        pin(f,role,x,y,21)
-      end
-      local function enemy(x,y)
-        art(f,g.icon,x,y,38)
-      end
-      local function mark(x,y)
-        art(f,"PowerPulse",x,y,54,"BORDER")
-      end
-      local shift=layout=="flank" and -86 or 0
-      enemy(188+shift,109)
-      local slots={{188+shift,65},{244+shift,97}}
-      for i=1,6 do
-        local x=layout=="flank" and 148+(i-1)%3*33 or 138+(i-1)%3*50
-        slots[i+2]={x,146+math.floor((i-1)/3)*33}
-      end
-      for i=1,12 do
-        local gap=69
-        local x=188+((i-1)%4-1.5)*gap
-        if layout=="flank" then x=259+((i-1)%4-1.5)*43 end
-        slots[i+8]={x,215+math.floor((i-1)/4)*48}
-      end
-      if step==2 then
-        for _,p in ipairs(targets) do
-          local index,x,y=unpack(p)
-          if index>0 then slots[index]={x,y} end
-          mark(x,y)
-        end
-      end
-      for i,p in ipairs(slots) do
-        player(i<=2 and 1 or i<=8 and 3 or i<=12 and 2 or 4,p[1],p[2])
-      end
-    end
-  end
-end
-
-add("Nythus the Dreambound","Nythus",
-  "Tank on the left. Keep the raid right and assign two ranged players to bait lightning.",
-  "Face the breath away. Swap after one or two Breaths of Decay.",
-  "Cover both lightning baits and plan heavy healing for Rootbound Agony.",
-  "Break your own Crushing Brambles first, then help nearby players.",
-  "Two assigned players bait in the middle. Everyone else stays right.",
-  "Emerald Lightning","Red / Ranged baits",
-  "Keep the two bait players apart in the middle. Healers cover both while the rest stay out of their lanes.","flank",
-  {{13,144,253},{17,144,315}})
+-- Journal order, independent of the route taken through the raid.
+addon.hyjal={
+  addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris,
+  addon.minderel,addon.council,addon.wildking,addon.decay,
+  addon.dusksong,addon.gharalis,addon.anara,addon.stillwind,addon.nythus
+}

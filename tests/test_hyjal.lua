@@ -228,18 +228,27 @@ return function(ui)
   end
   ui.click("Hints")
   assert(visibleArt("GaleBird")==0 and ui.find("Opening circle","Label"))
-  for i=13,#bosses do
-    local g=bosses[i]
-    ui.click(g.short or g.title)
-    assert(ui.find(g.title,"Label") and g.preview and #g.roles==4)
-    ui.click("Starting Map")
-    checkMap()
-    assert(visibleArt("ThornPillar")==0 and ui.find(g.hintKey,"Label"))
-    ui.click("Mechanics Preview")
-    ui.click(g.phases[2].name)
-    assert(ui.find(g.mapText[2][3],"Label"))
+  for i=1,13 do
+    local g=assert(bosses[i])
+    assert(not g.preview and g.npc and #g.roles==4 and #g.phases>0, g.title)
+  end
+  ui.click("Nythus")
+  assert(ui.model.npc==250078 and ui.model:visible())
+  ui.click("Starting Map")
+  checkMap()
+  ui.click("Full Tactic")
+  for i,phase in ipairs(bosses[13].phases) do
+    if i>1 then ui.click(phase.name) end
+    assert(visibleArt("DreamSanctum")==1 and visibleArt("HighCrag")==0)
+    assert(visibleArt("DecayBreath")== (i==1 and 2 or 0))
+    assert(visibleArt("BaitRing")== (i<=2 and 3 or 0))
+    assert(visibleArt("DreamBolt")== (i==2 and 2 or 0))
+    assert(visibleArt("RootBind")== (i==3 and 6 or 0))
+    assert(visibleArt("DreamBurst")== (i==4 and 2 or 0))
     checkMap()
   end
+  ui.click("Hints")
+  assert(visibleArt("DreamBurst")==0 and visibleArt("BaitRing")==3)
   assert(not ui.find(">"))
   ui.click("Personal Notes")
   ui.typeNote("Bait lightning")

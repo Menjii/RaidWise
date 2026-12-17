@@ -25,6 +25,7 @@ Dusksong.lua
 Gharalis.lua
 Anara.lua
 Stillwind.lua
+Nythus.lua
 Hyjal.lua
 BarrowDeeps.lua
 Journal.lua
