@@ -2,7 +2,9 @@ RaidWise 0.5.8-alpha | WoW Forever 1.60.1 | English
 Copy RaidWise (including the Media folder) to _forever_/Interface/AddOns/ and restart the game.
 No dependencies.
 
-Outside combat, type /raidwise or click the owl icon next to your minimap to open the journal.
+Type /raidwise or click the owl icon next to your minimap to open the journal.
+The journal closes at the start of combat. Use either shortcut to reopen it during the fight.
+All 22 encounters include maps with legends. Positions are illustrative.
 Drag the owl to move it. Its position is saved per character.
 
 Guide controls
@@ -18,12 +20,12 @@ Test in town
    The gold ring follows the selected role. The cave is an illustrated schematic.
 3. Choose Full Tactic. Switch between the three phases and open each map.
 4. Hints hides spoilers. Escape closes the guide. Reopening starts with hints.
-5. Drag the window and check text at your UI scale. Entering combat closes the guide.
+5. Drag the window and check text at your UI scale. Entering combat closes the guide. Reopen it during combat with /raidwise or the owl icon.
 For errors, use /console scriptErrors 1 and /reload. Save the first error and line number.
 
 Maps are illustrative and do not track the encounter. Phase thresholds are approximate.
 Barrow Deeps
-Choose a raid on the left. Map coverage includes Onyxia and all eight Barrow Deeps encounters.
+Choose Barrow Deeps on the left. All eight encounters have maps with legends.
 The final three encounters offer ability previews and suggested responses pending raid verification.
 Personal Notes saves up to 3000 characters per encounter per character. Click Done to return.
 Use /reload after editing to check persistence. WoW writes saved variables on reload or logout.

@@ -3,26 +3,40 @@
 </p>
 <h1 align="center">RaidWise</h1>
 <p align="center">
-  A pre-pull raid journal for WoW Forever<br>
+  A visual raid journal for WoW Forever<br>
   <strong>3 raids · 22 encounters · 4 roles</strong>
 </p>
 <p align="center">
+  <a href="#screenshots">Screenshots</a> ·
   <a href="#installation">Installation</a> ·
   <a href="#first-pull">First pull</a> ·
   <a href="#encounters">Encounters</a> ·
   <a href="https://github.com/Menjii/RaidWise/issues">Report an issue</a>
 </p>
 
-Outside combat, type `/raidwise` or click the **owl icon next to your minimap** to open the journal.
+<p align="center">
+  <a href="docs/images/Bandalar-treants.png"><img src="docs/images/Bandalar-treants.png" alt="RaidWise showing Bandalar’s Treants phase in Hyjal Summit, with seven Treants grouped on the right flank"></a>
+</p>
 
-Want to discover the fight yourself? Pick your role and check where to stand.
-When you want more detail, open the tactics for a phase and follow the movement on the map.
-RaidWise closes when combat begins. It provides no live tracking, timers or alerts.
+**How much of the fight do you want to know?** Pick your role and check your starting position. If you want to discover the mechanics as you play, stop there. Open **Full Tactic** when you want to see what happens next.
 
-| Starting Map · Onyxia | Phase Map · Khalith |
+Type `/raidwise` or click the **owl beside your minimap**. The journal closes at the start of combat to clear your view. You can reopen it during the fight with either shortcut.
+
+## Screenshots
+
+Click any screenshot to see the full journal window.
+
+| Onyxia’s Lair · Onyxia | Barrow Deeps · Khalith |
 |:---:|:---:|
-| [![Onyxia with ranged positions highlighted in gold](docs/images/Onyxia-ground.png)](docs/images/Onyxia-ground.png) | [![Example Fixate route around Arrax](docs/images/Khalith-fixate.png)](docs/images/Khalith-fixate.png) |
-| Select Ranged to highlight the outer flanks. | Follow the arrows to see an example escape route. |
+| [![Ranged positions highlighted in gold on both flanks](docs/images/Onyxia-ground.png)](docs/images/Onyxia-ground.png) | [![A dashed loop shows the Fixate route around Arrax](docs/images/Khalith-fixate.png)](docs/images/Khalith-fixate.png) |
+| **Starting Map** · Select Ranged to highlight your starting positions. | **Fixate** · Follow the gold arrows to plan a route around Arrax. |
+
+| Hyjal Summit · Elder Minderel | Barrow Deeps · Amethrax |
+|:---:|:---:|
+| [![Diamonds, squares and circles distinguish three dispel types](docs/images/Minderel-dispels.png)](docs/images/Minderel-dispels.png) | [![Geode Pulse instructions with setup, healing and movement tips](docs/images/Amethrax-pulses.png)](docs/images/Amethrax-pulses.png) |
+| **Dispels** · Match each shape to poison, disease or curse. | **Text** · Review both Geode Pulses and prepare for the next move. |
+
+Maps show example positions. RaidWise has no live player tracking, timers or combat alerts.
 
 ## Installation
 
@@ -34,7 +48,7 @@ We recommend installing it through the CurseForge App so you can manage updates 
 
 ### Manual installation from GitHub Releases
 
-When a release is available, download the **`RaidWise-<version>.zip`** asset from [GitHub Releases](https://github.com/Menjii/RaidWise/releases). Skip the automatically generated source archives.
+Download the **`RaidWise-<version>.zip`** asset from [GitHub Releases](https://github.com/Menjii/RaidWise/releases). Skip the automatically generated source archives.
 
 Extract the `RaidWise` folder into `_forever_/Interface/AddOns/`. Check that the file path ends in `AddOns/RaidWise/RaidWise.toc`.
 
@@ -44,7 +58,7 @@ To try unreleased changes, select the branch you want to test on GitHub and choo
 
 ## First pull
 
-Restart WoW and enable RaidWise in the AddOns menu. Outside combat, type `/raidwise` or click the **owl icon next to your minimap** to open the journal.
+Restart WoW and enable RaidWise in the AddOns menu. Type `/raidwise` or click the **owl icon next to your minimap** to open the journal.
 
 Drag the owl around the minimap to reposition it. RaidWise saves its position for each character.
 
@@ -65,12 +79,9 @@ Drag the window to move it. Press Escape to close it.
 | Barrow Deeps | Mechanics Preview | Ravus and Darlissa, Del'lynar Songwood, Sonya Darkhallow |
 | Hyjal Summit (20 players) | Full Tactic | Bandalar, Summit Guardian · Time-Lost Battalion · Old Gloomlurker · Kathris the Haunted · Elder Minderel · Council of Thorns · The Wild King · Ancient of Decay · Sylvestris Dusksong · Gharalis the Abyssal · Anara Chillwind · Tracker Stillwind · Nythus the Dreambound |
 
-Use **>** beside Encounters to reach entries 09–13 and **<** to return.
-Bandalar has a dedicated arena with Setup, Treants, Roots and Wrath tabs. Time-Lost Battalion covers the two rounds, Vaelorian, Basaltus and Astraea. Old Gloomlurker covers the swap, search groups and Horror separation. Kathris shows Soul Rip assignments at 30%, 20% and 10%. Elder Minderel covers the rescue, add priority, Cyclone and dispels. Council of Thorns uses one tab per boss for simultaneous assignments. The Wild King has a separate pull map because the opening form is random. Ancient of Decay shows how to keep dispel patches out of the movement path. Sylvestris Dusksong covers Charged Shot, Ruination and the shared-health phase. Gharalis shows water access, pool placement and the switch to Kathris. Anara covers the two mark types, Starfall movement and Singularity. Tracker Stillwind shows the volley, frost traps and two example wind directions. Nythus covers lightning assignments, bramble rescues and the damage window.
-The numbers are journal entries, not a required kill order.
+In Hyjal Summit, use **>** beside Encounters to reach entries 09–13 and **<** to return. You can tackle encounters in any order.
 
-All maps show example positions. **Mechanics Preview** illustrates individual abilities.
-The suggested responses and cast order still need raid verification.
+**Mechanics Preview** covers individual abilities. The suggested responses and cast order for those three encounters still need raid verification.
 
 ## Feedback and development
 

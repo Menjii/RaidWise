@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: |cffffce79RaidWise|r
-## Notes: Onyxia, Barrow Deeps and Hyjal Summit. Outside combat, type /raidwise or click the owl icon next to your minimap.
+## Notes: Onyxia, Barrow Deeps and Hyjal Summit. Type /raidwise or click the owl icon next to your minimap.
 ## Version: 0.5.8-alpha
 ## IconTexture: Interface\AddOns\RaidWise\Media\RaidWise.tga
 ## SavedVariablesPerCharacter: RaidWiseNotes, RaidWiseMinimapAngle

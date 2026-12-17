@@ -254,7 +254,6 @@ local function detect()
 end
 local function toggleJournal()
   if root:IsShown() then root:Hide() return end
-  if InCombatLockdown() then return end
   detect()
   reset()
   root:Show()
