@@ -210,7 +210,25 @@ return function(ui)
   end
   ui.click("Hints")
   assert(visibleArt("GravityWell")==0 and ui.find("Opening positions","Label"))
-  for i=12,#bosses do
+  ui.click("Stillwind")
+  assert(ui.model.npc==250074 and not bosses[12].preview and #bosses[12].phases==4)
+  ui.click("Starting Map")
+  assert(visibleArt("ShotFan")==0 and visibleArt("MoonTerrace")==0)
+  checkMap()
+  ui.click("Full Tactic")
+  for i,phase in ipairs(bosses[12].phases) do
+    if i>1 then ui.click(phase.name) end
+    assert(visibleArt("HighCrag")==1)
+    assert(visibleArt("ShotFan")== (i==1 and 2 or 0))
+    assert(visibleArt("FreezeTrap")== (i==2 and 3 or 0))
+    assert(visibleArt("GaleBird")== (i>=3 and 2 or 0))
+    assert(visibleArt("RunWest")== (i==3 and 2 or 0))
+    assert(visibleArt("RunSouth")== (i==4 and 2 or 0))
+    checkMap()
+  end
+  ui.click("Hints")
+  assert(visibleArt("GaleBird")==0 and ui.find("Opening circle","Label"))
+  for i=13,#bosses do
     local g=bosses[i]
     ui.click(g.short or g.title)
     assert(ui.find(g.title,"Label") and g.preview and #g.roles==4)

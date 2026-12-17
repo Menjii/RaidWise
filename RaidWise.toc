@@ -24,6 +24,7 @@ Decay.lua
 Dusksong.lua
 Gharalis.lua
 Anara.lua
+Stillwind.lua
 Hyjal.lua
 BarrowDeeps.lua
 Journal.lua

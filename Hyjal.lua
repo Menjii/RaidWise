@@ -1,5 +1,5 @@
 local _,addon=...
-local guides={addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris,addon.minderel,addon.council,addon.wildking,addon.decay,addon.dusksong,addon.gharalis,addon.anara}
+local guides={addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris,addon.minderel,addon.council,addon.wildking,addon.decay,addon.dusksong,addon.gharalis,addon.anara,addon.stillwind}
 addon.hyjal=guides
 
 -- Coordinates describe a schematic arena, not world positions.
@@ -54,15 +54,6 @@ local function add(title,short,plan,tank,heal,melee,ranged,ability,key,response,
     end
   end
 end
-
-add("Tracker Stillwind","Stillwind",
-  "Face the boss away. Assign someone to watch the edge for the wind source.",
-  "Swap on Pierce Armor and use mitigation for Burning Blade.",
-  "Spot heal Serrated Barb and prepare for Burning Blade damage.",
-  "Avoid Freezing Arrow traps. Leave room to run into the wind.",
-  "Dodge Multi-Shot and check the edge for the bird as the wind changes.",
-  "Howling Wind","Red / Example source",
-  "Run toward the bird at the edge. Adjust as the wind shifts. The source can appear on another side.",nil,{{0,48,136}})
 
 add("Nythus the Dreambound","Nythus",
   "Tank on the left. Keep the raid right and assign two ranged players to bait lightning.",
