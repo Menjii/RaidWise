@@ -140,7 +140,21 @@ return function(ui)
   end
   ui.click("Hints")
   assert(ui.find("Opening positions","Label") and visibleArt("ShadowPool")==0)
-  for i=8,#bosses do
+  ui.click("Ancient of Decay")
+  assert(ui.model.npc==250076 and not bosses[8].preview and #bosses[8].phases==4)
+  ui.click("Starting Map")
+  checkMap()
+  ui.click("Full Tactic")
+  for i,patches in ipairs({0,0,2,4}) do
+    if i>1 then ui.click(bosses[8].phases[i].name) end
+    assert(visibleArt("RotHollow")==1 and visibleArt("WildSlash")==1)
+    assert(visibleArt("SporePatch")==patches)
+    assert(visibleArt("SporeMark")== (i==2 and 2 or 0))
+    assert(visibleArt("BurstCap")== (i==3 and 2 or 0))
+    assert(visibleArt("DecayStep")== (i==3 and 2 or 0))
+    checkMap()
+  end
+  for i=9,#bosses do
     local g=bosses[i]
     if i==9 then ui.click(">") else ui.click(g.short or g.title) end
     assert(ui.find(g.title,"Label") and g.preview and #g.roles==4)

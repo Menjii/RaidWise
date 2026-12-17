@@ -1,5 +1,5 @@
 local _,addon=...
-local guides={addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris,addon.minderel,addon.council,addon.wildking}
+local guides={addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris,addon.minderel,addon.council,addon.wildking,addon.decay}
 addon.hyjal=guides
 
 -- Coordinates describe a schematic arena, not world positions.
@@ -54,16 +54,6 @@ local function add(title,short,plan,tank,heal,melee,ranged,ability,key,response,
     end
   end
 end
-
-add("Ancient of Decay",nil,
-  "Choose an outside drop area and a direction for the raid to move together.",
-  "Swap at one or two Rotting Breaths. Prepare for Putrid Strike.",
-  "Wait for Mycosis targets to reach the outside before dispelling.",
-  "Move with the tank during Putrefaction. Avoid exploding mushrooms.",
-  "Leave the drop area clear. Keep away from mushrooms to avoid reinfection.",
-  "Mycosis","Red / Outside dispels",
-  "Both targets leave the group before a dispel. Avoid the mushrooms left behind and move together for Putrefaction.",nil,
-  {{13,55,115},{16,320,115}})
 
 add("Sylvestris Dusksong","Sylvestris",
   "Choose a pillar for the tanks. Spread the raid with room to dodge.",
