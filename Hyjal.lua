@@ -1,5 +1,5 @@
 local _,addon=...
-local guides={addon.bandalar,addon.battalion}
+local guides={addon.bandalar,addon.battalion,addon.gloomlurker}
 addon.hyjal=guides
 
 -- Coordinates describe a schematic arena, not world positions.
@@ -78,15 +78,6 @@ local function add(title,short,plan,tank,heal,melee,ranged,ability,key,response,
     end
   end
 end
-
-add("Old Gloomlurker",nil,
-  "Start in the middle. Assign two healers to the tanks and two to the search team.",
-  "Swap after each Mournful Blow. Keep the boss away from the Horror.",
-  "Stay with your assigned group. Prepare for raid damage from Wail.",
-  "Join the search team and switch to the Horror when it appears.",
-  "Call the Horror's location and focus it immediately.",
-  "Beseech the Mists","Red / Example Horror",
-  "Find and kill the Mist-Forgotten Horror. Keep it away from the boss to prevent healing from Renewing Fog.",nil,{{0,188,345}})
 
 add("Kathris the Haunted","Kathris",
   "Set an interrupt order for Shriek. Pick a distant spot to gather ghosts.",

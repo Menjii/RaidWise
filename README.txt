@@ -112,7 +112,7 @@ the original Darkhallow spelling for existing personal notes.
 
 Hyjal Summit (20 players)
 Use > beside ENCOUNTERS for 09-13 and < to return. Numbers are for navigation.
-Bandalar has a Full Tactic with four views of one phase. Time-Lost Battalion covers both rounds and all three bosses. The other 11 guides are previews. The shared arena and role markers illustrate
+Bandalar has a Full Tactic with four views of one phase. Time-Lost Battalion covers both rounds and all three bosses. Old Gloomlurker includes example search parties and marker calls. The other 10 guides are previews. The shared arena and role markers illustrate
 example assignments. Distances and terrain are schematic.
 References
 https://guildos.me/forever/raids/hyjal-summit?lang=en
