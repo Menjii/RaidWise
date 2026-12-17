@@ -30,11 +30,17 @@ local guide={
       {"Melee move out","Take separate exits. Avoid the front and check for ranged players before stopping. Return after the damage lands."},
       {"Ranged and healers","Hold position if already clear. Top up marked players and check for stragglers before the next wave."}}}
   },
+  mapLegend={
+    {{"Peak1","Bandalar"},{"WildSlash","Wild Slash"}},
+    {{"Peak1","Bandalar"},{"WildSlash","Wild Slash"},{"Sapling","Treant"}},
+    {{"Peak1","Bandalar"},{"WildSlash","Wild Slash"},{"RootBind","Rooted player"}},
+    {{"Peak1","Bandalar"},{"WildSlash","Wild Slash"},{"PowerPulse","Wrath target"},{"EscapeWest","Run left"}}
+  },
   mapText={
     {"Opening spread","Red cone / Wild Slash","Main tank alone in front. Spread healers and ranged across the lower half. Keep both sides open."},
     {"Force of Nature","Green / Seven Treants","Intercept the adds and gather them on a flank. Switch from Bandalar once the tank has threat."},
     {"Entangling Roots","Gold / Example roots","Dispel immediately. Check both melee and ranged before Wrath. Keep the exits clear."},
-    {"Heaven's Wrath","Red / Three targets","The marked melee runs left. The other two hold if clear. Get over ten yards from allies within five seconds."}
+    {"Heaven's Wrath","Red / Three targets","Marked melee runs left. All targets get over 10 yards from allies within 5 seconds."}
   }
 }
 function guide.drawings(art,caption,pin,layers)

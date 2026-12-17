@@ -30,6 +30,13 @@ local guide={
       {"Keep swapping","Taunt on Dire Laceration. Protect against fear and cure Malignancy while healers sustain the raid through Dreamfall."},
       {"Assimilation","Leave pools immediately. They drain health and heal Valdrus. Check the next safe spot before moving so lightning cannot jump."}}}
   },
+  mapLegend={
+    {{"Peak7","Valdrus"},{"SilkenWeb","Silken Tomb"}},
+    {{"Peak7","Valdrus"},{"TankGap","Tank spacing"}},
+    {{"Peak7","Valdrus"},{"WildSpirit","Wild Spirit"}},
+    {{"Peak7","Valdrus"},{"TankGap","Tank spacing"},{"ShadowPool","Assimilation"}},
+    {{"Peak7","Valdrus"}}
+  },
   mapText={
     {"Silken Tomb","White / Five webs","Close in around the boss. Break all five webs quickly, then clear poison and check the next form."},
     {"Thunder Lizard","Blue / Tank spacing","Spread for lightning. Stay ten yards from the active tank and move away from the charge target."},

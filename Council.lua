@@ -30,11 +30,17 @@ local guide={
       {"Hurricane","Leave the storm immediately. It slows movement and hits every two seconds. Stay within healing range as you move."},
       {"Barkskin","The protected target takes 75% less damage for 30 seconds. Switch to unprotected Treants or another boss. Avoid standing in the healing reduction aura when possible."}}}
   },
+  mapLegend={
+    {{"ThornPillar","Pillar"},{"Focus","Selected boss"},{"HuntressMoon","Mave"}},
+    {{"ThornPillar","Pillar"},{"Focus","Selected boss"},{"BearPaw","Baelin"}},
+    {{"ThornPillar","Pillar"},{"Focus","Selected boss"},{"AstralStar","Starsong"},{"ShadowPool","Moonfire pool"}},
+    {{"ThornPillar","Pillar"},{"Focus","Selected boss"},{"Peak1","Sendariel"},{"Sapling","Treant"}}
+  },
   mapText={
     {"Mave Whisperwind","Gold / Interrupt","Stop every Tranquility. Keep the other bosses outside Mave's aura. Assign a backup before pulling."},
     {"Baelin Ashleaf","Stone / Example pillar","Block sight to the other bosses. Keep a healer in sight on Baelin's side of the pillar."},
-    {"Lady Starsong","Violet / Moonfire pool","Dispel Moonfire and step out of the pool. Stay in the same corner and keep the tank in healing range."},
-    {"Elder Sendariel","Green / Treants","Collect the Treants for cleave. Leave Hurricane and switch off any target protected by Barkskin."}
+    {"Lady Starsong","Violet / Moonfire pool","Dispel Moonfire. Leave the pool and stay in healing range of the tank."},
+    {"Elder Sendariel","Green / Treants","Cleave Treants. Leave Hurricane. Switch away from Barkskin targets."}
   }
 }
 function guide.drawings(art,caption,pin,layers)

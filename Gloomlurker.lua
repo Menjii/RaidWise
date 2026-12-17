@@ -30,10 +30,16 @@ local guide={
       {"Kill the Horror first","Writhing Agony hits the whole raid every two seconds until the Horror dies. Save healing for overlaps with Gruesome Wail."},
       {"Regroup","Return to the center with your healers. Check who has threat before the next Mournful Blow."}}}
   },
+  mapLegend={
+    {{"Peak3","Old Gloomlurker"},{"MistPost","Raid marker"}},
+    {{"Peak3","Old Gloomlurker"},{"MistPost","Raid marker"},{"MistPush","Knockback"}},
+    {{"Peak3","Old Gloomlurker"},{"MistPost","Raid marker"}},
+    {{"Peak3","Old Gloomlurker"},{"MistPost","Raid marker"},{"MistHorror","Horror"}}
+  },
   mapText={
     {"Opening positions","Gold / Example markers","Start in the center. Agree on numbers before the pull. The mist hides units at 23 yards or more."},
     {"Mournful Blow","Arrow / Knockback","The displaced tank loses threat. The tank beside the boss taunts immediately."},
-    {"Search parties","Two healers stay","Each search group takes one healer here. Check the perimeter and call the nearest marker."},
+    {"Search parties","Two healers stay","Leave two healers behind. Send one per group. Check the perimeter and call the nearest marker."},
     {"Horror at 2","Purple / Example spawn","DPS converge at 2 with two healers. Tanks move the boss toward 4 to stop the Horror healing."}
   }
 }

@@ -31,6 +31,12 @@ local guide={
       {"Prismatic Aegis","Break the shield quickly. Dodge arcane orbs and heal the raid through repeated pulses until the shield falls."},
       {"Phasic Rend","Watch the tank's stacking damage. Prepare for a raid-wide hit when the debuff ends."}}}
   },
+  mapLegend={
+    {{"FelMask","Vaelorian"}},
+    {{"FelMask","Vaelorian"},{"PowerPulse","Fel Kindling"}},
+    {{"StoneFist","Basaltus"},{"BoulderLane","Boulder path"}},
+    {{"AstralStar","Astraea"},{"PowerPulse","Arcane Bloom"}}
+  },
   mapText={
     {"Opening spread","Green / Vaelorian","The spare tank covers the southwest. On the first round, pick up the next boss at 50% and switch DPS at 40%."},
     {"Fel Kindling","Red / Four dispels","Dispel marked players immediately. Keep ten yards apart through Chaotic Attack."},

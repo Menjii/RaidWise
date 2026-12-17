@@ -30,11 +30,17 @@ local guide={
       {"Match the effect","Bloom is a poison. Wither is a disease. Enfeeble is a curse. Remove Enfeeble before its damage lands after ten seconds."},
       {"Moonfire","Heal all seven targets with direct heals and healing over time. Moonfire cannot be dispelled."}}}
   },
+  mapLegend={
+    {{"Alaro","Ala'ro (heal)"},{"HuntressMoon","Huntress"}},
+    {{"Alaro","Ala'ro (heal)"},{"HuntressMoon","Huntress"}},
+    {{"Peak5","Elder Minderel"},{"GaleRoute","Cyclone path"}},
+    {{"Peak5","Elder Minderel"},{"Bloom","Poison"},{"Wither","Disease"},{"Enfeeble","Curse"}}
+  },
   mapText={
     {"Rescue Ala'ro","Blue heart / Heal to full","Attack Sylandris first. At half health, leave Lunar Rage and switch sides. Keep the two Huntresses apart."},
     {"Add priority","Numbers / Kill order","Kite and kill the bear first. Ranged cover both Talon spawns. Gather Sentinels for cleave."},
     {"Cyclone","Gold / Out and back","Dodge across the lane during the cast. Wait for the return before stepping back in."},
-    {"Prismatic Affliction","Example targets","Green diamond / Poison\nOrange square / Disease\nPurple ring / Curse\n\nHelp with dispels. Heal Moonfire separately."}
+    {"Prismatic Affliction","Example targets","Dispel by type. Heal Moonfire separately."}
   }
 }
 function guide.drawings(art,caption,pin,layers)

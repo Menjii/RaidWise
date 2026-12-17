@@ -30,10 +30,16 @@ local guide={
       {"Keep the same facing","The active tank moves first. Melee follow behind the boss. Ranged and healers rebuild their stack with the dispel area in reach."},
       {"Preserve the route","Pick fresh drop spots on the same side. Keep clear ground on the opposite side for the next Putrefaction."}}}
   },
+  mapLegend={
+    {{"WildSlash","Rotting Breath"},{"Peak8","Ancient of Decay"}},
+    {{"WildSlash","Rotting Breath"},{"Peak8","Ancient of Decay"},{"SporeMark","Mycosis target"}},
+    {{"WildSlash","Rotting Breath"},{"SporePatch","Spore patch"},{"BurstCap","Explosion"},{"DecayStep","Move right"}},
+    {{"WildSlash","Rotting Breath"},{"Peak8","Ancient of Decay"},{"SporePatch","Spore patch"}}
+  },
   mapText={
     {"Opening stacks","Red / Rotting Breath","Only the active tank stands in the cone. Melee group behind the boss. Ranged and healers share a second stack."},
     {"Two targets","Green rings / Mycosis","Both marked players move left. Wait until each is clear of the group before dispelling. Keep the right side open."},
-    {"Putrefaction","Orange / Explosions","Take small steps right together. Orange hazards disappear after exploding. Green patches remain dangerous."},
+    {"Putrefaction","Orange / Explosions","Step right together. Orange clears after the blast. Avoid green patches."},
     {"New position","Green / Old patches","Shift the boss right as space runs out. Reform both stacks. Keep dropping left and moving right."}
   }
 }

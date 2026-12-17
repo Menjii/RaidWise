@@ -13,22 +13,23 @@ return function(ui)
   ui.event("PLAYER_ENTERING_WORLD")
   local bosses=ui.addon.raids[3].bosses
   assert(#bosses==13 and ui.model:visible() and ui.model.npc==249790)
-  local function visibleArt(name)
+  local function visibleArt(name,mapOnly)
     local count=0
     for _,obj in ipairs(ui.objects) do
       if obj.path=="Interface/AddOns/RaidWise/Media/"..name..".tga" and obj:visible() then
-        count=count+1
+        if not mapOnly or obj.points.TOPLEFT[1]<376 then count=count+1 end
       end
     end
     return count
   end
+  local function mapArt(name) return visibleArt(name,true) end
   assert(not bosses[1].preview and #bosses[1].phases==4)
   ui.click("Starting Map")
   checkMap()
   ui.click("Full Tactic")
   for i,art in ipairs({{"WildSlash",1},{"Sapling",7},{"RootBind",2},{"PowerPulse",3}}) do
     if i>1 then ui.click(bosses[1].phases[i].name) end
-    assert(visibleArt("GuardianGrove")==1 and visibleArt(art[1])==art[2])
+    assert(mapArt("GuardianGrove")==1 and mapArt(art[1])==art[2])
     checkMap()
   end
   ui.click("Time-Lost Battalion")
@@ -48,7 +49,7 @@ return function(ui)
     if i>1 then ui.click(bosses[2].phases[i].name) end
     assert(ui.model:visible() and ui.model.npc==models[i])
     assert(not icon:visible() and icon.path=="Interface/AddOns/RaidWise/Media/"..headers[i]..".tga")
-    assert(visibleArt("TimeCourt")==1 and visibleArt(art[1])==art[2])
+    assert(mapArt("TimeCourt")==1 and mapArt(art[1])==art[2])
     checkMap()
   end
   ui.click("Hints")
@@ -74,9 +75,9 @@ return function(ui)
   ui.click("Full Tactic")
   for i,phase in ipairs(bosses[3].phases) do
     if i>1 then ui.click(phase.name) end
-    assert(visibleArt("MistFen")==1 and visibleArt("MistPost")==4)
-    assert(visibleArt("MistPush")== (i==2 and 1 or 0))
-    assert(visibleArt("MistHorror")== (i==4 and 1 or 0))
+    assert(mapArt("MistFen")==1 and mapArt("MistPost")==4)
+    assert(mapArt("MistPush")== (i==2 and 1 or 0))
+    assert(mapArt("MistHorror")== (i==4 and 1 or 0))
     checkMap()
   end
   ui.click("Kathris")
@@ -87,8 +88,8 @@ return function(ui)
   ui.click("Full Tactic")
   for i,count in ipairs({0,5,8,10}) do
     if i>1 then ui.click(bosses[4].phases[i].name) end
-    assert(visibleArt("HauntedCourt")==1 and visibleArt("SoulRip")==count)
-    assert(visibleArt("SoulPath")== (i==1 and 0 or 1))
+    assert(mapArt("HauntedCourt")==1 and mapArt("SoulRip")==count)
+    assert(mapArt("SoulPath")== (i==1 and 0 or 1))
     checkMap()
   end
   ui.click("Elder Minderel")
@@ -99,11 +100,11 @@ return function(ui)
   ui.click("Full Tactic")
   for i,phase in ipairs(bosses[5].phases) do
     if i>1 then ui.click(phase.name) end
-    assert(visibleArt("TwinGrove")==1 and visibleArt("Alaro")== (i<=2 and 1 or 0))
-    assert(visibleArt("HuntressMoon")== (i<=2 and 2 or 0))
-    assert(visibleArt("GaleRoute")== (i==3 and 1 or 0))
+    assert(mapArt("TwinGrove")==1 and mapArt("Alaro")== (i<=2 and 1 or 0))
+    assert(mapArt("HuntressMoon")== (i<=2 and 2 or 0))
+    assert(mapArt("GaleRoute")== (i==3 and 1 or 0))
     for _,effect in ipairs({"Bloom","Wither","Enfeeble"}) do
-      assert(visibleArt(effect)== (i==4 and 4 or 0))
+      assert(mapArt(effect)== (i==4 and 4 or 0))
     end
     checkMap()
   end
@@ -115,10 +116,10 @@ return function(ui)
   for i,npc in ipairs({250085,263143,250083,250082}) do
     if i>1 then ui.click(bosses[6].phases[i].name) end
     assert(ui.model.npc==npc and ui.model:visible())
-    assert(visibleArt("ThornCourt")==1 and visibleArt("ThornPillar")==1)
+    assert(mapArt("ThornCourt")==1 and mapArt("ThornPillar")==1)
     assert(visibleArt("Tank")==5 and visibleArt("Healer")==5)
-    assert(visibleArt("ShadowPool")== (i==3 and 1 or 0))
-    assert(visibleArt("Sapling")== (i==4 and 3 or 0))
+    assert(mapArt("ShadowPool")== (i==3 and 1 or 0))
+    assert(mapArt("Sapling")== (i==4 and 3 or 0))
     checkMap()
   end
   ui.click("Hints")
@@ -126,20 +127,20 @@ return function(ui)
   ui.click("The Wild King")
   assert(ui.model.npc==250079 and not bosses[7].preview and #bosses[7].phases==4)
   ui.click("Starting Map")
-  assert(ui.find("Opening positions","Label") and visibleArt("SilkenWeb")==0)
+  assert(ui.find("Opening positions","Label") and mapArt("SilkenWeb")==0)
   checkMap()
   ui.click("Full Tactic")
   for i,phase in ipairs(bosses[7].phases) do
     if i>1 then ui.click(phase.name) end
-    assert(visibleArt("Rootspire")==1)
-    assert(visibleArt("SilkenWeb")== (i==1 and 5 or 0))
-    assert(visibleArt("TankGap")== ((i==2 or i==4) and 1 or 0))
-    assert(visibleArt("WildSpirit")== (i==3 and 1 or 0))
-    assert(visibleArt("ShadowPool")== (i==4 and 2 or 0))
+    assert(mapArt("Rootspire")==1)
+    assert(mapArt("SilkenWeb")== (i==1 and 5 or 0))
+    assert(mapArt("TankGap")== ((i==2 or i==4) and 1 or 0))
+    assert(mapArt("WildSpirit")== (i==3 and 1 or 0))
+    assert(mapArt("ShadowPool")== (i==4 and 2 or 0))
     checkMap()
   end
   ui.click("Hints")
-  assert(ui.find("Opening positions","Label") and visibleArt("ShadowPool")==0)
+  assert(ui.find("Opening positions","Label") and mapArt("ShadowPool")==0)
   ui.click("Ancient of Decay")
   assert(ui.model.npc==250076 and not bosses[8].preview and #bosses[8].phases==4)
   ui.click("Starting Map")
@@ -147,11 +148,11 @@ return function(ui)
   ui.click("Full Tactic")
   for i,patches in ipairs({0,0,2,4}) do
     if i>1 then ui.click(bosses[8].phases[i].name) end
-    assert(visibleArt("RotHollow")==1 and visibleArt("WildSlash")==1)
-    assert(visibleArt("SporePatch")==patches)
-    assert(visibleArt("SporeMark")== (i==2 and 2 or 0))
-    assert(visibleArt("BurstCap")== (i==3 and 2 or 0))
-    assert(visibleArt("DecayStep")== (i==3 and 2 or 0))
+    assert(mapArt("RotHollow")==1 and mapArt("WildSlash")==1)
+    assert(mapArt("SporePatch")==patches)
+    assert(mapArt("SporeMark")== (i==2 and 2 or 0))
+    assert(mapArt("BurstCap")== (i==3 and 2 or 0))
+    assert(mapArt("DecayStep")== (i==3 and 2 or 0))
     checkMap()
   end
   ui.click(">")

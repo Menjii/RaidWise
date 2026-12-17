@@ -30,6 +30,12 @@ local guide={
       {"Clear the wave","Move out of the pools. Use remaining stuns and burst damage on the ghosts. Kill stragglers before turning back to Kathris."},
       {"Optional boss burn","Only on the raid leader's call, focus Kathris instead. Still drop far away and stun the ghosts to buy time."}}}
   },
+  mapLegend={
+    {{"Peak4","Kathris"}},
+    {{"Peak4","Kathris"},{"SoulRip","Soul Rip target"},{"SoulPath","Run out"}},
+    {{"Peak4","Kathris"},{"SoulRip","Soul Rip target"},{"SoulPath","Run out"}},
+    {{"Peak4","Kathris"},{"SoulRip","Soul Rip target"},{"SoulPath","Run out"}}
+  },
   mapText={
     {"Opening positions","Gold / Kathris","Keep the lower side open for runners. Assign a backup interrupt and split curse removal."},
     {"Five runners","Violet / Soul Rip","Run far from the center. Leave gaps. The arrow shows where ghosts travel after five seconds."},
