@@ -1,5 +1,5 @@
 local _,addon=...
-local guides={addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris,addon.minderel,addon.council}
+local guides={addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris,addon.minderel,addon.council,addon.wildking}
 addon.hyjal=guides
 
 -- Coordinates describe a schematic arena, not world positions.
@@ -54,16 +54,6 @@ local function add(title,short,plan,tank,heal,melee,ranged,ability,key,response,
     end
   end
 end
-
-add("The Wild King",nil,
-  "Give the active tank a clear side. Spread out for Chain Lightning.",
-  "Swap on Dire Laceration. Leave the active tank alone during Wild Form.",
-  "Plan sustained healing for Dreamfall. Move away from spirits.",
-  "Leave the active tank plenty of space during Thunder Lizard.",
-  "Keep gaps between players. Avoid Assimilation pools and approaching spirits.",
-  "Thunder Lizard","Red / Isolated tank",
-  "Melee and the spare tank stay more than ten yards from the active tank. Keep the tank in healing range.",nil,
-  {{1,188,52},{2,288,142}})
 
 add("Ancient of Decay",nil,
   "Choose an outside drop area and a direction for the raid to move together.",

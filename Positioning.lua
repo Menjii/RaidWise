@@ -87,7 +87,7 @@ function addon.CreateMap(parent)
         frames=createOnyxia()
       else
         frames={}
-        for i=1,#guide.phases do
+        for i=1,math.max(#guide.phases,guide.startingMap or 1) do
           frames[i]=CreateFrame("Frame",nil,map)
           frames[i]:SetAllPoints()
         end
@@ -119,6 +119,7 @@ function addon.CreateMap(parent)
   note:SetSpacing(3)
   J.text(map,393,350,210,12,{.77,.73,.68}):SetText("Example only. Not live positions.")
   function map:Draw(phase,role,guide)
+    if role and guide.startingMap then phase=guide.startingMap end
     showPhase(guide,phase)
     for _,pair in ipairs(rings) do pair[1]:SetShown(role==pair[2]) end
     for i,l in ipairs(roleLabels) do

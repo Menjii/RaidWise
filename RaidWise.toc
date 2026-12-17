@@ -19,6 +19,7 @@ Gloomlurker.lua
 Kathris.lua
 Minderel.lua
 Council.lua
+WildKing.lua
 Hyjal.lua
 BarrowDeeps.lua
 Journal.lua

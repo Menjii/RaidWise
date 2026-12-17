@@ -123,7 +123,24 @@ return function(ui)
   end
   ui.click("Hints")
   assert(ui.model.npc==250085)
-  for i=7,#bosses do
+  ui.click("The Wild King")
+  assert(ui.model.npc==250079 and not bosses[7].preview and #bosses[7].phases==4)
+  ui.click("Starting Map")
+  assert(ui.find("Opening positions","Label") and visibleArt("SilkenWeb")==0)
+  checkMap()
+  ui.click("Full Tactic")
+  for i,phase in ipairs(bosses[7].phases) do
+    if i>1 then ui.click(phase.name) end
+    assert(visibleArt("Rootspire")==1)
+    assert(visibleArt("SilkenWeb")== (i==1 and 5 or 0))
+    assert(visibleArt("TankGap")== ((i==2 or i==4) and 1 or 0))
+    assert(visibleArt("WildSpirit")== (i==3 and 1 or 0))
+    assert(visibleArt("ShadowPool")== (i==4 and 2 or 0))
+    checkMap()
+  end
+  ui.click("Hints")
+  assert(ui.find("Opening positions","Label") and visibleArt("ShadowPool")==0)
+  for i=8,#bosses do
     local g=bosses[i]
     if i==9 then ui.click(">") else ui.click(g.short or g.title) end
     assert(ui.find(g.title,"Label") and g.preview and #g.roles==4)
