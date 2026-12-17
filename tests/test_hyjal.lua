@@ -79,7 +79,19 @@ return function(ui)
     assert(visibleArt("MistHorror")== (i==4 and 1 or 0))
     checkMap()
   end
-  for i=4,#bosses do
+  ui.click("Kathris")
+  assert(ui.model:visible() and ui.model.npc==250077 and not icon:visible())
+  assert(not bosses[4].preview and #bosses[4].phases==4)
+  ui.click("Starting Map")
+  checkMap()
+  ui.click("Full Tactic")
+  for i,count in ipairs({0,5,8,10}) do
+    if i>1 then ui.click(bosses[4].phases[i].name) end
+    assert(visibleArt("HauntedCourt")==1 and visibleArt("SoulRip")==count)
+    assert(visibleArt("SoulPath")== (i==1 and 0 or 1))
+    checkMap()
+  end
+  for i=5,#bosses do
     local g=bosses[i]
     if i==9 then ui.click(">") else ui.click(g.short or g.title) end
     assert(ui.find(g.title,"Label") and g.preview and #g.roles==4)

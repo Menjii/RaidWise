@@ -1,5 +1,5 @@
 local _,addon=...
-local guides={addon.bandalar,addon.battalion,addon.gloomlurker}
+local guides={addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris}
 addon.hyjal=guides
 
 -- Coordinates describe a schematic arena, not world positions.
@@ -78,16 +78,6 @@ local function add(title,short,plan,tank,heal,melee,ranged,ability,key,response,
     end
   end
 end
-
-add("Kathris the Haunted","Kathris",
-  "Set an interrupt order for Shriek. Pick a distant spot to gather ghosts.",
-  "Swap on Shrouding Bolt. Call the next interrupt.",
-  "Keep departing targets in range and cover the tank swap.",
-  "Interrupt Shriek. Watch for fear near the boss during Soul Tether.",
-  "Stun and kill ghosts together before returning to the boss.",
-  "Soul Rip","Red / Example runners",
-  "Run far from the raid in the same direction. Leave a gap between runners and drop ghosts close enough to stun together.",nil,
-  {{13,51,83},{14,65,142}})
 
 add("Elder Minderel",nil,
   "Split between Sylandris and Aelandra. Assign healers to restore Ala'ro.",

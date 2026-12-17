@@ -16,6 +16,7 @@ Sonya.lua
 Bandalar.lua
 Battalion.lua
 Gloomlurker.lua
+Kathris.lua
 Hyjal.lua
 BarrowDeeps.lua
 Journal.lua
