@@ -192,7 +192,25 @@ return function(ui)
   end
   ui.click("Hints")
   assert(ui.model.npc==250075 and visibleArt("Peak4")==0)
-  for i=11,#bosses do
+  ui.click("Anara Chillwind")
+  assert(ui.model.npc==249787 and not bosses[11].preview and #bosses[11].phases==4)
+  ui.click("Starting Map")
+  assert(visibleArt("LunarRing")==0 and visibleArt("ShoreWave")==0)
+  checkMap()
+  ui.click("Full Tactic")
+  for i,phase in ipairs(bosses[11].phases) do
+    if i>1 then ui.click(phase.name) end
+    assert(visibleArt("MoonTerrace")==1 and ui.find("BRIDGE","Label"))
+    assert(visibleArt("LunarRing")== (i==1 and 7 or 0))
+    assert(visibleArt("MoonBurst")== ((i==2 or i==3) and 7 or 0))
+    assert(visibleArt("StarStep")== (i==2 and 2 or 0))
+    assert(visibleArt("Enfeeble")== (i==3 and 7 or 0))
+    assert(visibleArt("GravityWell")== (i==4 and 2 or 0))
+    checkMap()
+  end
+  ui.click("Hints")
+  assert(visibleArt("GravityWell")==0 and ui.find("Opening positions","Label"))
+  for i=12,#bosses do
     local g=bosses[i]
     ui.click(g.short or g.title)
     assert(ui.find(g.title,"Label") and g.preview and #g.roles==4)

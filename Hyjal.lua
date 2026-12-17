@@ -1,5 +1,5 @@
 local _,addon=...
-local guides={addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris,addon.minderel,addon.council,addon.wildking,addon.decay,addon.dusksong,addon.gharalis}
+local guides={addon.bandalar,addon.battalion,addon.gloomlurker,addon.kathris,addon.minderel,addon.council,addon.wildking,addon.decay,addon.dusksong,addon.gharalis,addon.anara}
 addon.hyjal=guides
 
 -- Coordinates describe a schematic arena, not world positions.
@@ -36,10 +36,10 @@ local function add(title,short,plan,tank,heal,melee,ranged,ability,key,response,
         slots[i+2]={x,146+math.floor((i-1)/3)*33}
       end
       for i=1,12 do
-        local gap=layout=="stack" and 32 or 69
+        local gap=69
         local x=188+((i-1)%4-1.5)*gap
         if layout=="flank" then x=259+((i-1)%4-1.5)*43 end
-        slots[i+8]={x,215+math.floor((i-1)/4)*(layout=="stack" and 32 or 48)}
+        slots[i+8]={x,215+math.floor((i-1)/4)*48}
       end
       if step==2 then
         for _,p in ipairs(targets) do
@@ -54,16 +54,6 @@ local function add(title,short,plan,tank,heal,melee,ranged,ability,key,response,
     end
   end
 end
-
-add("Anara Chillwind",nil,
-  "Group behind Anara on the outer ring, right of the bridge. Move together for Starfall.",
-  "Swap on Lunar or Umbral Fire. Cross to the opposite side for the dispel.",
-  "Wait for marked players to leave before dispelling. Track the outgoing tank.",
-  "Stay behind Anara and follow the group through Starfall.",
-  "Keep the route to the bridge open. Take Singularity far away.",
-  "Lunar Mark","Red / Toward bridge",
-  "Move behind the group toward the bridge before the dispel. The bottom of this diagram represents the bridge.","stack",
-  {{18,188,338}})
 
 add("Tracker Stillwind","Stillwind",
   "Face the boss away. Assign someone to watch the edge for the wind source.",
