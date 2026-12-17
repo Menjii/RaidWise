@@ -163,20 +163,25 @@ return function(ui)
   for i,npc in ipairs({257638,250071,257638}) do
     if i>1 then ui.click(bosses[9].phases[i].name) end
     assert(ui.model.npc==npc and ui.model:visible())
-    assert(visibleArt("DuskTerrace")==1 and visibleArt("ThornPillar")==1)
-    assert(visibleArt("ArrowRain")== (i==2 and 0 or 1))
-    assert(visibleArt("StormFang")== (i==1 and 0 or 1))
-    assert(visibleArt("Enfeeble")== (i==2 and 8 or 0))
+    -- Each visible symbol also appears once in the legend.
+    assert(visibleArt("DuskTerrace")==1 and visibleArt("ThornPillar")==2)
+    assert(ui.find("Pillar","Label"))
+    assert((ui.find("Ruination (curse)","Label")~=nil)==(i==2))
+    assert(visibleArt("ArrowRain")== (i==2 and 0 or 2))
+    assert(visibleArt("StormFang")== (i==1 and 0 or 2))
+    assert(visibleArt("Enfeeble")== (i==2 and 9 or 0))
     checkMap()
   end
   ui.click("Hints")
   assert(visibleArt("ArrowRain")==0 and visibleArt("StormFang")==0)
+  assert(visibleArt("Peak9")==2 and visibleArt("ThornPillar")==2)
   for i=10,#bosses do
     local g=bosses[i]
     ui.click(g.short or g.title)
     assert(ui.find(g.title,"Label") and g.preview and #g.roles==4)
     ui.click("Starting Map")
     checkMap()
+    assert(visibleArt("ThornPillar")==0 and ui.find(g.hintKey,"Label"))
     ui.click("Mechanics Preview")
     ui.click(g.phases[2].name)
     assert(ui.find(g.mapText[2][3],"Label"))

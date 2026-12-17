@@ -92,6 +92,15 @@ function addon.CreateMap(parent)
           frames[i]:SetAllPoints()
         end
         guide.drawings(art,caption,pin,frames)
+        -- Legend entries share their phase frame's visibility and lifetime.
+        for index,entries in pairs(guide.mapLegend or {}) do
+          local frame=frames[index]
+          for j,entry in ipairs(entries) do
+            local y=198+(j-1)*23
+            art(frame,entry[1],407,y,21)
+            J.text(frame,430,y-7,172,13,{.98,.79,.46}):SetText(entry[2])
+          end
+        end
       end
       cache[guide]=frames
     end
@@ -125,10 +134,14 @@ function addon.CreateMap(parent)
     for i,l in ipairs(roleLabels) do
       if i==role then l:SetTextColor(1,.86,.46) else l:SetTextColor(.96,.89,.73) end
     end
+    local legend=guide.mapLegend and guide.mapLegend[phase]
+    key:SetShown(not legend)
+    note:ClearAllPoints()
+    note:SetPoint("TOPLEFT",393,legend and -(194+23*#legend) or -228)
     if guide.mapText then
       local copy=guide.mapText[phase]
       title:SetText(copy[1])
-      key:SetText(role and guide.hintKey or copy[2])
+      if not legend then key:SetText(role and guide.hintKey or copy[2]) end
       note:SetText(role and guide.roles[role][2] or copy[3])
       self:Show()
       return

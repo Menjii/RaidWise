@@ -1,4 +1,8 @@
 local _,addon=...
+local pillar={"ThornPillar","Pillar"}
+local archer={"Peak9","Sylvestris"}
+local beast={"StormFang","Stormwraith"}
+local rain={"ArrowRain","Rain of Arrows"}
 local guide={
   title="Sylvestris Dusksong",short="Sylvestris",npc=257638,icon="Peak9",
   raid="HYJAL SUMMIT   /   20 PLAYERS",hasMap=true,startingMap=4,hintKey="Use the whole room",
@@ -26,11 +30,17 @@ local guide={
       {"Lightning Aura","Stormwraith pulses damage within ten yards. Sustain melee and tanks. Keep removing Ruination from all eight targets."},
       {"Overlapping attacks","Rain of Arrows, Ricochet and Storm Leap can overlap. Step into open ground and keep your distance even while dodging."}}}
   },
+  mapLegend={
+    {pillar,archer,rain},
+    {pillar,beast,{"Enfeeble","Ruination (curse)"}},
+    {pillar,archer,beast,rain},
+    {pillar,archer}
+  },
   mapText={
-    {"Charged Shot","Red / Rain of Arrows","Taunt during the cast with the pillar behind you. Leave the red zone without crowding another player."},
-    {"Ruination","Purple / Eight curses","Remove all eight curses within ten seconds. Keep enough space to limit Storm Leap damage."},
-    {"Shared health","Bow and bolt / Cleave","Tank the pair together. Stay spread when dodging arrows. Keep healing melee through Lightning Aura."},
-    {"Opening spread","Stone / Example pillar","Keep the tank near the pillar and leave open space between groups."}
+    {"Charged Shot",nil,"Taunt during the cast with your back to the pillar. Dodge arrows and stay spread."},
+    {"Ruination",nil,"Remove all eight curses within ten seconds. Stay spread for Storm Leap."},
+    {"Shared health",nil,"Keep both bosses together. Dodge arrows without stacking."},
+    {"Opening spread",nil,"Keep the tank near the pillar and leave open space between groups."}
   }
 }
 function guide.drawings(art,caption,pin,layers)
