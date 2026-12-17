@@ -57,10 +57,10 @@ end)
 local portrait=CreateFrame("PlayerModel",nil,f)
 portrait:SetPoint("TOPLEFT",25,-21)
 portrait:SetSize(68,68)
--- The portrait backing uses ARTWORK sublevel 1.
-local fallback=f:CreateTexture(nil,"ARTWORK",nil,2)
-fallback:SetPoint("CENTER",portrait,"CENTER")
-fallback:SetSize(46,46)
+-- Keep the icon independent of the hidden model and above the ARTWORK backing.
+local fallback=f:CreateTexture(nil,"OVERLAY")
+fallback:SetPoint("TOPLEFT",f,"TOPLEFT",29,-25)
+fallback:SetSize(60,60)
 fallback:SetTexture("Interface/Icons/INV_Misc_MonsterHead_01")
 local function zoom(self)
   if g.icon then return end
@@ -70,12 +70,13 @@ end
 portrait:SetScript("OnModelLoaded",zoom)
 local shownNpc
 local function setPortrait()
-  if shownNpc==(g.icon or g.npc) then return end
-  shownNpc=g.icon or g.npc
+  local icon=full and g.phases[phase].icon or g.icon
+  if shownNpc==(icon or g.npc) then return end
+  shownNpc=icon or g.npc
   portrait:SetShown(not g.icon)
   portrait:ClearModel()
   fallback:Show()
-  if g.icon then J.art(fallback,g.icon); return end
+  if icon then J.art(fallback,icon); return end
   fallback:SetTexture("Interface/Icons/INV_Misc_MonsterHead_01")
   if portrait.SetCreature then pcall(portrait.SetCreature,portrait,g.npc) end
 end
