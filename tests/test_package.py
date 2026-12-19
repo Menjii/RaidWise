@@ -13,6 +13,7 @@ class Packaging(unittest.TestCase):
         toc = (ROOT / "RaidWise.toc").read_text()
         readme = (ROOT / "README.txt").read_text()
         expected = {"RaidWise/RaidWise.toc", "RaidWise/README.txt", "RaidWise/LICENSE"}
+        expected.update({"RaidWise/Media/PTSerif.ttf", "RaidWise/Media/PTSerif-OFL.txt"})
         expected.update("RaidWise/" + line for line in toc.splitlines() if line.endswith(".lua"))
         expected.update("RaidWise/Media/" + p.name for p in (ROOT / "Media").glob("*.tga"))
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,4 +1,5 @@
 local _, addon = ...
+local L=addon.L
 local root=CreateFrame("Frame","RaidWiseGuideFrame",UIParent)
 root:Hide()
 root:SetSize(894,555)
@@ -48,10 +49,20 @@ for i=1,pageSize do
   local n=i
   encounters[i]=button(-225,240+(i-1)*33,206,"",function() choose(raid,offset()+n) end,"list",n)
 end
-local notesButton=button(-225,507,206,"Personal Notes",function()
+local notesButton=button(-225,507,124,"Personal Notes",function()
   writing=not writing
   refresh()
 end)
+
+local languages={}
+for i,code in ipairs({"enUS","plPL"}) do
+  local lang=code
+  languages[i]=button(-95+(i-1)*40,507,36,code:sub(1,2):upper(),function()
+    addon.setLanguage(lang,true)
+    refresh()
+  end)
+  languages[i].code=code
+end
 
 -- Render the client creature model. The icon remains if model data is unavailable.
 local portrait=CreateFrame("PlayerModel",nil,f)
@@ -109,7 +120,7 @@ editor:SetSize(526,267)
 editor:SetMultiLine(true)
 editor:SetAutoFocus(false)
 editor:SetFontObject(GameFontHighlight)
-editor:SetFont(STANDARD_TEXT_FONT,15,"")
+editor:SetFont("Interface/AddOns/RaidWise/Media/PTSerif.ttf",15,"")
 editor:SetTextColor(.20,.12,.07)
 editor:SetShadowOffset(0,0)
 editor:SetMaxLetters(3000)
@@ -158,7 +169,10 @@ end,"primary")
 local controls={hints,tactic,textView,mapView}
 refresh=function()
   setPortrait()
-  heading:SetText(g.raid)
+  addon.write(heading,(g.raid:gsub("PLAYERS$",L("PLAYERS"))))
+  addon.write(hints,L("Hints"))
+  addon.write(textView,L("Text"))
+  addon.write(done,L("Done"))
   title:SetText(g.title)
   for i,b in ipairs(raids) do b:Select(i==raid) end
   local start=offset()
@@ -174,13 +188,13 @@ refresh=function()
       b:Select(start+i==boss)
     end
   end
-  notesButton:SetText(writing and "Back to Guide" or "Personal Notes")
+  addon.write(notesButton,L(writing and "Back to Guide" or "Personal Notes"))
   local data=full and g.phases or g.roles
   local index=full and phase or role
   for i,b in ipairs(tabs) do
     if not writing and data[i] and #data>1 then
       b:Show()
-      b:SetText(full and data[i].name or data[i][1])
+      addon.write(b,L(full and data[i].name or data[i][1]))
       b:Select(i==index)
     else b:Hide() end
   end
@@ -189,13 +203,13 @@ refresh=function()
     rows[#rows+1]=pair
   end
   if writing then
-    mode:SetText("Personal Notes")
+    addon.write(mode,L("Personal Notes"))
     add({"Private to this character","Type below. Your notes are saved automatically."})
   elseif full then
-    mode:SetText(g.preview and "Mechanics Preview / Unverified" or "Full tactic / "..data[phase].range)
+    addon.write(mode,g.preview and L("Mechanics Preview / Unverified") or L("Full tactic / ")..L(data[phase].range))
     for _,pair in ipairs(data[phase].rows) do add(pair) end
   else
-    mode:SetText("Pre-pull hints")
+    addon.write(mode,L("Pre-pull hints"))
     for _,pair in ipairs(g.hints) do add(pair) end
     add(g.roles[role])
   end
@@ -215,20 +229,24 @@ refresh=function()
     map:Draw(full and phase or 1,not full and role,g)
   elseif map then map:Hide() end
   anchor(notesButton,-225,y)
+  for i,b in ipairs(languages) do
+    anchor(b,-95+(i-1)*40,y)
+    b:Select(b.code==addon.language())
+  end
   foot:SetShown(writing)
   done:SetShown(writing)
   for _,control in ipairs(controls) do control:SetShown(not writing) end
   if writing then
     anchor(foot,18,y+9)
-    foot:SetText("Up to 3000 characters.")
+    addon.write(foot,L("Up to 3000 characters."))
     anchor(done,448,y)
   else
     anchor(hints,12,y)
     anchor(tactic,110,y)
     anchor(textView,370,y)
     anchor(mapView,476,y)
-    tactic:SetText(g.preview and "Mechanics Preview" or "Full Tactic")
-    mapView:SetText(not full and "Starting Map" or g.preview and "Mechanic Map" or "Phase Map")
+    addon.write(tactic,L(g.preview and "Mechanics Preview" or "Full Tactic"))
+    addon.write(mapView,L(not full and "Starting Map" or g.preview and "Mechanic Map" or "Phase Map"))
     hints:Select(not full)
     tactic:Select(full)
     textView:Select(not viewingMap)
@@ -267,6 +285,7 @@ root:SetScript("OnEvent",function(_,event,name)
   if event=="ADDON_LOADED" then
     if name=="RaidWise" then
       RaidWiseNotes=RaidWiseNotes or {}
+      addon.setLanguage(RaidWiseLanguage or (GetLocale and GetLocale()))
       addon.CreateMinimapButton(toggleJournal)
     end
   elseif event=="PLAYER_REGEN_DISABLED" then root:Hide()

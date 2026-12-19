@@ -32,9 +32,9 @@ local guide={
   },
   mapLegend={
     {{"Peak4","Kathris"}},
-    {{"Peak4","Kathris"},{"SoulRip","Soul Rip target"},{"SoulPath","Run out"}},
-    {{"Peak4","Kathris"},{"SoulRip","Soul Rip target"},{"SoulPath","Run out"}},
-    {{"Peak4","Kathris"},{"SoulRip","Soul Rip target"},{"SoulPath","Run out"}}
+    {{"Peak4","Kathris"},{"SoulRip","Soul Rip target"},{"SoulPath","Ghost path"}},
+    {{"Peak4","Kathris"},{"SoulRip","Soul Rip target"},{"SoulPath","Ghost path"}},
+    {{"Peak4","Kathris"},{"SoulRip","Soul Rip target"},{"SoulPath","Ghost path"}}
   },
   mapText={
     {"Opening positions","Gold / Kathris","Keep the lower side open for runners. Assign a backup interrupt and split curse removal."},

@@ -1,8 +1,10 @@
 -- Minimal WoW UI simulation. Only explicitly listed visual operations are ignored.
-return function(savedNotes,savedAngle)
+return function(savedNotes,savedAngle,locale,savedLanguage)
   local ui = {objects = {}, combat = false, addon = {}}
   local env = setmetatable({
     RaidWiseMinimapAngle=savedAngle,
+    STANDARD_TEXT_FONT="GameFont.ttf",
+    RaidWiseLanguage=savedLanguage, GetLocale=function() return locale or "enUS" end,
     GetCursorPosition=function() return ui.mouseX,ui.mouseY end,
     UISpecialFrames = {}, SlashCmdList = {}, RaidWiseNotes = savedNotes,
     InCombatLockdown = function() return ui.combat end,
@@ -43,6 +45,7 @@ return function(savedNotes,savedAngle)
     t.layer,t.level=layer,level
     return t
   end
+  function m:SetFont(path,size) self.font=path end
   function m:SetTexture(path) self.path=path end
   function m:GetWidth() return 1280 end
   function m:GetHeight() return ui.height or 720 end
@@ -107,6 +110,7 @@ return function(savedNotes,savedAngle)
   end
   ui.event("ADDON_LOADED","RaidWise")
   ui.minimap=env.RaidWiseMinimapButton
+  function ui.savedLanguage() return env.RaidWiseLanguage end
   function ui.savedAngle() return env.RaidWiseMinimapAngle end
   ui.notes=env.RaidWiseNotes
   ui.open()
