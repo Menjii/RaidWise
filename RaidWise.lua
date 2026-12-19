@@ -54,14 +54,24 @@ local notesButton=button(-225,507,124,"Personal Notes",function()
   refresh()
 end)
 
-local languages={}
-for i,code in ipairs({"enUS","plPL"}) do
-  local lang=code
-  languages[i]=button(-95+(i-1)*40,507,36,code:sub(1,2):upper(),function()
-    addon.setLanguage(lang,true)
+-- Open upwards so the selector fits even on the last row of the sidebar.
+local languages={{"enUS","English"},{"plPL","Polski"},{"deDE","Deutsch"}}
+local menu
+local selector=button(-95,507,76,"",function()
+  menu:SetShown(not menu:IsShown())
+end)
+menu=CreateFrame("Frame",nil,selector)
+menu:SetSize(206,8+36*#languages)
+menu:EnableMouse(true)
+menu:Hide()
+menu:SetPoint("BOTTOMRIGHT",selector,"TOPRIGHT",0,3)
+J.box(menu,0,0,206,8+36*#languages,{.12,.085,.075})
+for i,entry in ipairs(languages) do
+  local code=entry[1]
+  entry.option=J.button(menu,5,5+(i-1)*36,196,entry[2],function()
+    addon.setLanguage(code,true)
     refresh()
   end)
-  languages[i].code=code
 end
 
 -- Render the client creature model. The icon remains if model data is unavailable.
@@ -229,9 +239,11 @@ refresh=function()
     map:Draw(full and phase or 1,not full and role,g)
   elseif map then map:Hide() end
   anchor(notesButton,-225,y)
-  for i,b in ipairs(languages) do
-    anchor(b,-95+(i-1)*40,y)
-    b:Select(b.code==addon.language())
+  anchor(selector,-95,y)
+  menu:Hide()
+  selector:SetText(addon.language():sub(1,2):upper().."  ^")
+  for _,entry in ipairs(languages) do
+    entry.option:Select(entry[1]==addon.language())
   end
   foot:SetShown(writing)
   done:SetShown(writing)

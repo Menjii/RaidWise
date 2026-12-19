@@ -6,6 +6,7 @@
 ## SavedVariablesPerCharacter: RaidWiseNotes, RaidWiseMinimapAngle, RaidWiseLanguage
 Localization.lua
 plPL.lua
+deDE.lua
 Onyxia.lua
 Chillhowl.lua
 Amethrax.lua

@@ -1,7 +1,7 @@
-RaidWise 0.5.8-alpha | WoW Forever 1.60.1 | English and Polish
+RaidWise 0.5.8-alpha | WoW Forever 1.60.1 | English, Polish and German
 Copy RaidWise (including the Media folder) to _forever_/Interface/AddOns/ and restart the game.
 No dependencies.
-Choose EN or PL beside Personal Notes. Polish covers all 22 encounters.
+Use the menu beside Personal Notes to choose English, Polski or Deutsch.
 Your language choice is saved per character. Boss and ability names remain in English.
 PT Serif by ParaType is included under the SIL Open Font License (Media/PTSerif-OFL.txt).
 

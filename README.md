@@ -40,7 +40,7 @@ Maps show example positions. RaidWise has no live player tracking, timers or com
 
 ## Installation
 
-**WoW Forever 1.60.1** · English and Polish · No dependencies
+**WoW Forever 1.60.1** · English, Polish and German · No dependencies
 
 ### CurseForge App
 
@@ -60,7 +60,7 @@ To try unreleased changes, select the branch you want to test on GitHub and choo
 
 Restart WoW and enable RaidWise in the AddOns menu. Type `/raidwise` or click the **owl icon next to your minimap** to open the journal.
 
-Choose **EN** or **PL** beside Personal Notes. Your character remembers the choice. Polish covers all 22 encounters. Boss and ability names stay in English for easy reference.
+Open the language menu beside Personal Notes and choose **English**, **Polski** or **Deutsch**. All three cover 22 encounters. RaidWise remembers the choice for each character. Boss and ability names stay in English for easy reference.
 
 Drag the owl around the minimap to reposition it. RaidWise saves its position for each character.
 
