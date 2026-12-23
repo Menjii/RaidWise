@@ -25,7 +25,7 @@ local guide={
       {"If a bait is rooted","The free player moves farther back. Break the roots from range so the rescue team does not carry lightning into the group."}}},
     {name="Brambles",range="Crushing Brambles",rows={
       {"Five targets","Watch for the first roots around 30 seconds. Anyone can be trapped, including a tank. A player still trapped at the end of the cast dies."},
-      {"Free the group","Attack your own roots immediately. Cleave nearby brambles and use ranged attacks for isolated players. Stun the brambles to buy time."},
+      {"Free the group","Attack your own roots first. Cleave nearby brambles and help isolated allies from range. Stun brambles to reset their cast before it finishes."},
       {"Healing","Roots inflict Nature damage every 1.5 seconds on top of Rootbound Agony. Keep healing until everyone is free."}}},
     {name="Dream",range="Unstable Dream",rows={
       {"Full mana","At full mana Nythus starts Unstable Dream. For 30 seconds the raid gains 15% haste and greatly increased mana regeneration."},

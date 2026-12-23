@@ -42,6 +42,8 @@ return function(ui)
     "The icon must sit above the backing and anchor directly to the journal")
   assert(not bosses[2].preview and #bosses[2].phases==4)
   ui.click("Starting Map")
+  assert(mapArt("StoneFist")==0 and mapArt("TacticArrow")==1)
+  checkMap()
   ui.click("Full Tactic")
   local models={250081,250081,250080,261790}
   local headers={"Peak2","FelMask","StoneFist","AstralStar"}
@@ -49,6 +51,9 @@ return function(ui)
     if i>1 then ui.click(bosses[2].phases[i].name) end
     assert(ui.model:visible() and ui.model.npc==models[i])
     assert(not icon:visible() and icon.path=="Interface/AddOns/RaidWise/Media/"..headers[i]..".tga")
+    assert(mapArt("StoneFist")==((i==1 or i==3) and 1 or 0))
+    assert(mapArt("TrailFlame")== (i==2 and 5 or 0))
+    assert(mapArt("TacticArrow")== ({1,0,2,0})[i])
     assert(mapArt("TimeCourt")==1 and mapArt(art[1])==art[2])
     checkMap()
   end
@@ -76,6 +81,7 @@ return function(ui)
   for i,phase in ipairs(bosses[3].phases) do
     if i>1 then ui.click(phase.name) end
     assert(mapArt("MistFen")==1 and mapArt("MistPost")==4)
+    assert(mapArt("MistVeil")==1 and mapArt("GroundPing")== (i==4 and 1 or 0))
     assert(mapArt("MistPush")== (i==2 and 1 or 0))
     assert(mapArt("MistHorror")== (i==4 and 1 or 0))
     checkMap()
@@ -135,7 +141,7 @@ return function(ui)
     assert(mapArt("Rootspire")==1)
     assert(mapArt("SilkenWeb")== (i==1 and 5 or 0))
     assert(mapArt("TankGap")== ((i==2 or i==4) and 1 or 0))
-    assert(mapArt("WildSpirit")== (i==3 and 1 or 0))
+    assert(mapArt("WildSpirit")== ((i==3 or i==4) and 1 or 0))
     assert(mapArt("ShadowPool")== (i==4 and 2 or 0))
     checkMap()
   end
@@ -260,5 +266,5 @@ return function(ui)
   ui.click("Personal Notes")
   assert(ui.editor.text=="Bait lightning")
   ui.click("Barrow Deeps")
-  assert(ui.model:visible() and ui.model.npc==259867 and not ui.find(">"))
+  assert(ui.model:visible() and ui.model.npc==259867 and ui.find(">") and not ui.find("<"))
 end

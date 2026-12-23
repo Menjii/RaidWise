@@ -27,6 +27,11 @@ return function(ui)
   check(2)
   click("3 - Resurgence")
   check(4)
+  click("Wind last")
+  for i,name in ipairs({"Fire","Water","Earth","Wind"}) do
+    assert(ui.find(i..". "..name,"Label"))
+  end
+  assert(not ui.find("2. Wind","Label"))
   click("Hints")
   assert(ui.find("Text").enabled)
   check(0)

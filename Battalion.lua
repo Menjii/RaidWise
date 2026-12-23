@@ -5,10 +5,10 @@ local guide={
   hasMap=true,hintKey="Keep ten yards apart",
   hints={
     {"Before the pull","Assign two tanks, magic dispels and curse removal. Agree who calls each target change."},
-    {"Positioning","Spread across the courtyard. Keep the edges clear for movement and watch the southwest approach."}
+    {"Positioning","Pull Vaelorian toward the entrance. Spread out, leaving the edge clear for fire and the southwest open for adds."}
   },
   roles={
-    {"Tank","One tank starts on the boss. The other gathers adds and watches for the next boss."},
+    {"Tank","Bring Vaelorian toward the entrance. The other tank picks up adds from the southwest and prepares for Basaltus."},
     {"Healer","Split magic dispels by group. Keep both tanks in range during handoffs."},
     {"Melee","Leave space around the tank. Wait for the switch call and check your escape route."},
     {"Ranged","Watch for adds from the southwest. Focus them once the tank has control."}
@@ -32,41 +32,80 @@ local guide={
       {"Phasic Rend","Watch the tank's stacking damage. Prepare for a raid-wide hit when the debuff ends."}}}
   },
   mapLegend={
-    {{"FelMask","Vaelorian"}},
-    {{"FelMask","Vaelorian"},{"PowerPulse","Fel Kindling"}},
-    {{"StoneFist","Basaltus"},{"BoulderLane","Boulder path"}},
+    {{"FelMask","Vaelorian"},{"StoneFist","Basaltus"},{"TacticArrow","Tank pickup"}},
+    {{"FelMask","Vaelorian"},{"PowerPulse","Fel Kindling"},{"TrailFlame","Chaos Brand"}},
+    {{"StoneFist","Basaltus"},{"BoulderLane","Boulder path"},{"TacticArrow","Dodge sideways"}},
     {{"AstralStar","Astraea"},{"PowerPulse","Arcane Bloom"}}
   },
   mapText={
-    {"Opening spread","Green / Vaelorian","The spare tank covers the southwest. On the first round, pick up the next boss at 50% and switch DPS at 40%."},
-    {"Fel Kindling","Red / Four dispels","Dispel marked players immediately. Keep ten yards apart through Chaotic Attack."},
+    {"First handoff","Green / Vaelorian","At 50%, the free tank takes Basaltus. Keep hitting Vaelorian until he withdraws."},
+    {"Fel Kindling","Red / Four dispels","Drop fire along the edge. Dispel Kindling immediately. Stay 10 yards apart during Chaotic Attack."},
     {"Boulder Toss","Orange / Throw path","Remove the curse immediately. Dodge sideways based on where Basaltus faces."},
     {"Arcane Bloom","Red / Isolated target","Move outside the group before a dispel. Unlike Fel Kindling, Bloom explodes when removed."}
   }
 }
+-- Each formation lists two tanks, six melee, four healers and eight ranged.
+local opening={
+  {188,310},{98,248},
+  {149,263},{227,263},{149,228},{227,228},{171,202},{205,202},
+  {85,179},{144,145},{232,145},{291,179},
+  {53,116},{103,92},{158,70},{218,70},{273,92},{323,116},{51,230},{303,244}
+}
+local layouts={
+  { -- First handoff. DPS are still on Vaelorian.
+    {156,310},{283,104},
+    {117,264},{195,264},{117,229},{195,229},{140,203},{172,203},
+    {72,212},{103,141},{206,145},{283,207},
+    {55,151},{79,89},{133,66},{190,79},{153,126},{244,179},{231,251},{316,254}
+  },
+  { -- The branded tank moves along the southern edge.
+    {270,311},{83,235},
+    {200,267},{276,260},{193,228},{270,215},{223,193},{303,184},
+    {104,170},{162,147},{239,140},{316,121},
+    {53,117},{108,95},{172,69},{239,70},{299,65},{57,181},{146,218},{140,278}
+  },
+  { -- Keep the projected boulder lane clear.
+    {188,51},{77,222},
+    {145,94},{231,94},{134,128},{242,128},{134,163},{242,163},
+    {77,158},{132,253},{244,253},{299,158},
+    {73,89},{303,89},{56,275},{90,308},{144,314},{232,314},{286,308},{299,222}
+  },
+  { -- Leave a gap on the right for the Bloom carrier.
+    {144,67},{66,184},
+    {105,110},{183,110},{105,145},{183,145},{127,171},{161,171},
+    {76,237},{135,216},{193,216},{234,149},
+    {54,112},{89,293},{150,309},{211,293},{249,249},{244,87},{190,260},{321,190}
+  },
+  opening
+}
+guide.startingMap=5
+guide.mapLegend[5]={{"FelMask","Vaelorian"},{"TacticArrow","Incoming adds"}}
+guide.mapText[5]={"Opening spread","","Bring Vaelorian toward the entrance. The other tank picks up adds from the southwest and prepares for Basaltus."}
+local symbols={"FelMask","FelMask","StoneFist","AstralStar","FelMask"}
+local burning={[19]=true,[8]=true,[9]=true,[16]=true}
 function guide.drawings(art,caption,pin,layers)
-  local team={
-    {1,188,61},{1,66,235},
-    {3,134,102},{3,242,102},{3,117,155},{3,259,155},{3,161,190},{3,215,190},
-    {2,67,180},{2,133,239},{2,243,239},{2,309,180},
-    {4,65,112},{4,311,112},{4,71,297},{4,127,302},{4,161,266},{4,215,266},{4,249,302},{4,305,297}
-  }
-  local symbols={"FelMask","FelMask","StoneFist","AstralStar"}
-  local burning={[3]=true,[8]=true,[12]=true,[16]=true}
   for i,f in ipairs(layers) do
     art(f,"TimeCourt",188,188,376,"BACKGROUND")
-    art(f,symbols[i],188,115,43)
-    if i==3 then art(f,"BoulderLane",188,223,210,"BORDER") end
-    for n,p in ipairs(team) do
-      local role,x,y=unpack(p)
-      if i==3 and (n==7 or n==17) then x=x-13 end
-      if i==3 and (n==8 or n==18) then x=x+13 end
-      if i==2 and burning[n] then art(f,"PowerPulse",x,y,56,"BORDER") end
-      if i==4 and n==20 then
-        x,y=320,60
-        art(f,"PowerPulse",x,y,75,"BORDER")
+    if i==1 or i==2 or i==5 then caption(f,128,342,120,"ENTRANCE",13) end
+    if i==1 then
+      art(f,"StoneFist",283,145,40)
+      art(f,"TacticArrow",240,104,42)
+    elseif i==2 then
+      for x=102,222,30 do art(f,"TrailFlame",x,311,23) end
+    elseif i==3 then
+      art(f,"BoulderLane",188,224,210,"BORDER")
+      art(f,"TacticArrow",143,209,46):SetTexCoord(1,0,0,1)
+      art(f,"TacticArrow",233,209,46)
+    elseif i==5 then
+      art(f,"TacticArrow",58,277,44)
+    end
+    local center=({{156,264},{238,260},{188,94},{144,110},{188,263}})[i]
+    art(f,symbols[i],center[1],center[2],40)
+    for n,p in ipairs(layouts[i]) do
+      if (i==2 and burning[n]) or (i==4 and n==20) then
+        art(f,"PowerPulse",p[1],p[2],i==2 and 52 or 74,"BORDER")
       end
-      pin(f,role,x,y,22)
+      pin(f,n<=2 and 1 or n<=8 and 3 or n<=12 and 2 or 4,p[1],p[2],21)
     end
   end
 end

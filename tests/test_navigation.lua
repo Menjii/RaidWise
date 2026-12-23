@@ -14,9 +14,9 @@ return function(ui)
   assert(ui.find("After landing","Label"))
   click("Barrow Deeps")
   local bosses=ui.addon.raids[2].bosses
-  assert(#bosses==8)
+  assert(#bosses==9 and bosses[9].npc==259913)
   for i,g in ipairs(bosses) do
-    if i>1 then click(g.short or g.title) end
+    if i==9 then click(">") elseif i>1 then click(g.short or g.title) end
     assert(ui.model.npc==g.npc and ui.find(g.title,"Label"))
     assert(ui.find("Starting Map") and ui.find("Pre-pull hints","Label"))
     assert(#g.roles==4)
@@ -24,9 +24,16 @@ return function(ui)
       if ui.find(role[1]).enabled then click(role[1]) end
       assert(ui.find(role[2],"Label"))
     end
-    click(i>5 and "Mechanics Preview" or "Full Tactic")
+    click(i==9 and "Mechanics Preview" or "Full Tactic")
     assert(ui.find(g.phases[1].rows[1][2],"Label"))
   end
+  click("Marks")
+  click("Mechanic Map")
+  assert(ui.find("Mark of Doom","Label") and ui.find("Mark of Chaos","Label"))
+  click("Adds")
+  assert(ui.find("Rain of Chaos","Label") and not ui.find("Mark of Doom","Label"))
   click("Hints")
+  click("<")
+  assert(ui.model.npc==bosses[1].npc and ui.find(">"))
   assert(ui.find("Pre-pull hints","Label"))
 end
