@@ -32,7 +32,7 @@ return function(ui,create)
   local pl=create(nil,nil,"plPL")
   assert(pl.find("Moje notatki") and not pl.savedLanguage())
   assert(pl.addon.L("Unknown")== "Unknown")
-  assert(create(nil,nil,"frFR").find("Personal Notes"))
+  assert(create(nil,nil,"xxXX").find("Personal Notes"))
   local de=create(nil,nil,"deDE")
   assert(de.find("Notizen"))
   de.click("DE  ^")
@@ -69,7 +69,20 @@ return function(ui,create)
     assert(create(nil,nil,locale,"enUS").find("Personal Notes"))
     assert(create(nil,nil,"enUS",es.savedLanguage()).find("Mis notas"))
   end
-  for _,locale in ipairs({"deDE","esES"}) do
+  local fr=create(nil,nil,"frFR")
+  assert(fr.find("Mes notes") and fr.find("FR  ^"))
+  fr.click("Distance")
+  fr.click("Plan de départ")
+  fr.click("Stratégie")
+  fr.click("2 - En vol")
+  assert(fr.find("Esquive latérale","Label"))
+  switch(fr,"English")
+  assert(fr.find("Air phase","Label"))
+  switch(fr,"Français")
+  assert(fr.find("Phase aérienne","Label") and fr.savedLanguage()=="frFR")
+  assert(create(nil,nil,"frFR","enUS").find("Personal Notes"))
+  assert(create(nil,nil,"enUS",fr.savedLanguage()).find("Mes notes"))
+  for _,locale in ipairs({"deDE","esES","frFR"}) do
     local entries=ui.addon.locales[locale]
     for source in pairs(pl.addon.locales.plPL) do
       local value=entries[source]
