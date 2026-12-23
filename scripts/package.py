@@ -29,6 +29,8 @@ def build(tag, destination):
         if not re.fullmatch(r"[A-Za-z0-9_-]+\.lua", name) or name in files:
             raise ValueError(f"Unexpected or duplicate TOC entry: {name}")
         files[name] = (ROOT / name).read_bytes()
+    for asset in ("Media/PTSerif.ttf", "Media/PTSerif-OFL.txt"):
+        files[asset] = (ROOT / asset).read_bytes()
     media = sorted((ROOT / "Media").glob("*.tga"))
     if not media or "RaidWise.lua" not in files:
         raise ValueError("Missing media or entry point")

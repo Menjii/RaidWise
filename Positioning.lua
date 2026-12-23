@@ -31,7 +31,7 @@ function addon.CreateMap(parent)
   local function caption(frame,x,y,w,s,size)
     local l=J.text(frame,x,y,w,size or 13,nil,"CENTER")
     l:SetShadowOffset(1,-1)
-    l:SetText(s)
+    addon.bindLabel(l,s)
     return l
   end
   local rings={}
@@ -79,7 +79,7 @@ function addon.CreateMap(parent)
     for j,entry in ipairs(entries) do
       local y=legendY+(j-1)*legendStep
       art(frame,entry[1],407,y,20)
-      J.text(frame,427,y-6,175,13,{.98,.79,.46}):SetText(entry[2])
+      addon.bindLabel(J.text(frame,427,y-6,175,13,{.98,.79,.46}),entry[2])
     end
   end
   local active
@@ -127,13 +127,13 @@ function addon.CreateMap(parent)
     local y=49+(i-1)*26
     pin(map,i,407,y,20)
     roleLabels[i]=J.text(map,427,y-6,175,12)
-    roleLabels[i]:SetText(name)
+    addon.bindLabel(roleLabels[i],name)
   end
   J.box(map,393,dividerY,203,1,{.51,.37,.22})
   local key=J.text(map,393,dividerY+16,210,13,gold)
   local note=J.text(map,393,dividerY+45,209,14)
   note:SetSpacing(3)
-  J.text(map,393,350,210,12,{.77,.73,.68}):SetText("Example only. Not live positions.")
+  addon.bindLabel(J.text(map,393,350,210,12,{.77,.73,.68}),"Example only. Not live positions.")
   function map:Draw(phase,role,guide)
     if role and guide.startingMap then phase=guide.startingMap end
     showPhase(guide,phase)
@@ -147,14 +147,14 @@ function addon.CreateMap(parent)
     note:SetPoint("TOPLEFT",393,-(legend and legendY+legendStep*#legend or dividerY+45))
     if guide.mapText then
       local copy=guide.mapText[phase]
-      title:SetText(copy[1])
-      if not legend then key:SetText(role and guide.hintKey or copy[2]) end
-      note:SetText(role and guide.roles[role][2] or copy[3])
+      addon.write(title,addon.L(copy[1]))
+      if not legend then addon.write(key,addon.L(role and guide.hintKey or copy[2])) end
+      addon.write(note,addon.L(role and guide.roles[role][2] or copy[3]))
       self:Show()
       return
     end
-    title:SetText(phases[phase])
-    note:SetText(advice[role] or notes[phase])
+    addon.write(title,addon.L(phases[phase]))
+    addon.write(note,addon.L(advice[role] or notes[phase]))
     self:Show()
   end
   return map

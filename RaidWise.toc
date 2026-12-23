@@ -3,7 +3,12 @@
 ## Notes: Onyxia, Barrow Deeps and Hyjal Summit. Type /raidwise or click the owl icon next to your minimap.
 ## Version: 0.5.8-alpha
 ## IconTexture: Interface\AddOns\RaidWise\Media\RaidWise.tga
-## SavedVariablesPerCharacter: RaidWiseNotes, RaidWiseMinimapAngle
+## SavedVariablesPerCharacter: RaidWiseNotes, RaidWiseMinimapAngle, RaidWiseLanguage
+Localization.lua
+plPL.lua
+deDE.lua
+esES.lua
+frFR.lua
 Onyxia.lua
 Chillhowl.lua
 Amethrax.lua
