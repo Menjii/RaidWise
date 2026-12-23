@@ -7,7 +7,7 @@ PT Serif by ParaType is included under the SIL Open Font License (Media/PTSerif-
 
 Type /raidwise or click the owl icon next to your minimap to open the journal.
 The journal closes at the start of combat. Use either shortcut to reopen it during the fight.
-All 22 encounters include maps with legends. Positions are illustrative.
+All 23 encounters include maps with legends. Positions are illustrative.
 Drag the owl to move it. Its position is saved per character.
 
 Guide controls
@@ -28,8 +28,8 @@ For errors, use /console scriptErrors 1 and /reload. Save the first error and li
 
 Maps are illustrative and do not track the encounter. Phase thresholds are approximate.
 Barrow Deeps
-Choose Barrow Deeps on the left. All eight encounters have maps with legends.
-The final three encounters offer ability previews and suggested responses pending raid verification.
+Choose Barrow Deeps on the left. All nine encounters have maps with legends.
+Use > for Umbrinoth (09). The first eight encounters have full guides.
 Personal Notes saves up to 3000 characters per encounter per character. Click Done to return.
 Use /reload after editing to check persistence. WoW writes saved variables on reload or logout.
 When entering a supported raid, the browser selects its first encounter without opening the window.
@@ -73,7 +73,7 @@ https://www.method.gg/wow-forever/raids/the-barrow-deeps/amethrax
 
 Elder Tangleclaw | 0.5.2-alpha
 Select Starting Map for the opening spread. Full Tactic unlocks a sample pair
-and the 30% overlap. Numbers indicate priority among totems, not spawn order.
+and the 30% overlap. Wind last offers an alternate order for the same overlap.
 The arena and locations are schematic. No live tracking.
 https://www.method.gg/wow-forever/raids/the-barrow-deeps/elder-tangleclaw
 
@@ -91,33 +91,18 @@ fight. Targets, distances and pool positions are illustrative.
 https://www.method.gg/wow-forever/raids/the-barrow-deeps/well-of-sorrow
 https://guildos.me/forever/raids/barrow-deeps/well-of-sorrow?lang=en
 
-Ravus and Darlissa | 0.5.5-alpha
-Mechanics Preview covers shared health, Subjects and Primal Attraction.
-The room, split, counts and linked players are examples. These tabs explain
-abilities, not a phase order. No confirmed way to break the link is assumed.
-https://guildos.me/forever/raids/barrow-deeps/ravus-and-darlissa?lang=en
-
-Del'lynar Songwood | 0.5.6-alpha
-Mechanics Preview illustrates Tempest, Orb and Advance. The prison background,
-player assignments, distances and number of images are illustrative.
-https://www.icy-veins.com/wow-forever/dellynar-songwood-boss-guide
-
-Sonya Darkhallow | 0.5.7-alpha
-Open Mechanics Preview for Knives, Ambush and Barrage. The arena, movement,
-targets and pool size are examples. The tabs do not imply a cast order.
-
-Mechanics Preview | Log review, 2026-12-16
-GuildOS summaries of public kills inform the combat log notes. Sampled damage
-does not establish an optimal strategy, cast order or exact player positions.
-https://guildos.me/forever/raids/barrow-deeps/ravus-and-darlissa?lang=en
-https://guildos.me/forever/raids/barrow-deeps/del-lynar-songwood?lang=en
-https://guildos.me/forever/raids/barrow-deeps/sonya-darkhollow?lang=en
-The last encounter is also listed as Sonya Darkhollow. RaidWise retains
-the original Darkhallow spelling for existing personal notes.
+Barrow Deeps | Updated guides
+https://www.method.gg/wow-forever/raids/the-barrow-deeps/elder-tangleclaw
+https://www.method.gg/wow-forever/raids/the-barrow-deeps/ravus-and-darlissa
+https://www.method.gg/wow-forever/raids/the-barrow-deeps/dellynar-songwood
+https://www.method.gg/wow-forever/raids/the-barrow-deeps/sonya-darkhallow
+Umbrinoth | Mechanics Preview
+https://www.icy-veins.com/wow-forever/umbrinoth-boss-guide
+https://www.hotspawn.com/world-of-warcraft/news/barrow-deeps-secret-boss-umbrinoth-wow-forever
 
 Hyjal Summit (20 players)
 Use > beside ENCOUNTERS for 09-13 and < to return. Numbers are for navigation.
-Bandalar has a Full Tactic with four views of one phase. Time-Lost Battalion covers both rounds and all three bosses. Old Gloomlurker includes example search parties and marker calls. Kathris shows three Soul Rip waves. Elder Minderel covers both phases and dispel assignments. Council of Thorns shows four simultaneous tank assignments. The Wild King has a separate pull map and four form tabs. Ancient of Decay covers dispel placement and group movement. Sylvestris Dusksong includes all three phases. Gharalis covers the shoreline and Kathris burst window. Anara covers both mark types and movement around the well. Tracker Stillwind covers fire, frost traps and wind shifts. Nythus covers lightning, brambles and Dreamless Waking. All 13 encounters have Full Tactic guides. The maps illustrate
+Bandalar has a Full Tactic with four views of one phase. Time-Lost Battalion covers both rounds and all three bosses. Old Gloomlurker shows a compact starting group, search sectors and a ground ping. Kathris shows three Soul Rip waves. Elder Minderel covers both phases and dispel assignments. Council of Thorns shows four simultaneous tank assignments. The Wild King has a separate pull map and four form tabs. Ancient of Decay covers dispel placement and group movement. Sylvestris Dusksong includes all three phases. Gharalis covers the shoreline and Kathris burst window. Anara covers both mark types and movement around the well. Tracker Stillwind covers fire, frost traps and wind shifts. Nythus covers lightning, brambles and Dreamless Waking. All 13 encounters have Full Tactic guides. The maps illustrate
 example assignments. Distances and terrain are schematic.
 References
 https://guildos.me/forever/raids/hyjal-summit?lang=en
@@ -127,7 +112,7 @@ https://www.method.gg/wow-forever/raids/hyjal-summit/old-gloomlurker
 https://www.method.gg/wow-forever/raids/hyjal-summit/kathris-the-haunted
 https://www.method.gg/wow-forever/raids/hyjal-summit/elder-minderel
 https://www.method.gg/wow-forever/raids/hyjal-summit/council-of-thorns
-https://infinitysims.org/raid-guides/hyjal-summit/the-wild-king/
+https://www.method.gg/wow-forever/raids/hyjal-summit/the-wild-king
 https://www.method.gg/wow-forever/raids/hyjal-summit/ancient-of-decay
 https://www.method.gg/wow-forever/raids/hyjal-summit/sylvestris-dusksong
 https://www.method.gg/wow-forever/raids/hyjal-summit/gharalis-the-abyssal

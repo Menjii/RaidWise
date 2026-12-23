@@ -4,7 +4,7 @@
 <h1 align="center">RaidWise</h1>
 <p align="center">
   A visual raid journal for WoW Forever<br>
-  <strong>3 raids · 22 encounters · 4 roles</strong>
+  <strong>3 raids · 23 encounters · 4 roles</strong>
 </p>
 <p align="center">
   <a href="#screenshots">Screenshots</a> ·
@@ -60,7 +60,7 @@ To try unreleased changes, select the branch you want to test on GitHub and choo
 
 Restart WoW and enable RaidWise in the AddOns menu. Type `/raidwise` or click the **owl icon next to your minimap** to open the journal.
 
-Open the language menu beside Personal Notes and choose **English**, **Polski**, **Deutsch**, **Español** or **Français**. Both esES and esMX clients default to Spanish. All five cover 22 encounters. RaidWise remembers the choice for each character. Boss and ability names stay in English for easy reference.
+Open the language menu beside Personal Notes and choose **English**, **Polski**, **Deutsch**, **Español** or **Français**. Both esES and esMX clients default to Spanish. All five cover 23 encounters. RaidWise remembers the choice for each character. Boss and ability names stay in English for easy reference.
 
 Drag the owl around the minimap to reposition it. RaidWise saves its position for each character.
 
@@ -77,13 +77,13 @@ Drag the window to move it. Press Escape to close it.
 | Raid | Guide | Bosses |
 |---|---|---|
 | Onyxia’s Lair | Full Tactic | Onyxia |
-| Barrow Deeps | Full Tactic | Chillhowl, Amethrax, Elder Tangleclaw, Khalith the Dreadspinner, Well of Sorrow |
-| Barrow Deeps | Mechanics Preview | Ravus and Darlissa, Del'lynar Songwood, Sonya Darkhallow |
+| Barrow Deeps | Full Tactic | Chillhowl, Amethrax, Elder Tangleclaw, Khalith the Dreadspinner, Well of Sorrow, Ravus and Darlissa, Del'lynar Songwood, Sonya Darkhallow |
+| Barrow Deeps | Mechanics Preview | Umbrinoth (hidden) |
 | Hyjal Summit (20 players) | Full Tactic | Bandalar, Summit Guardian · Time-Lost Battalion · Old Gloomlurker · Kathris the Haunted · Elder Minderel · Council of Thorns · The Wild King · Ancient of Decay · Sylvestris Dusksong · Gharalis the Abyssal · Anara Chillwind · Tracker Stillwind · Nythus the Dreambound |
 
 In Hyjal Summit, use **>** beside Encounters to reach entries 09–13 and **<** to return. You can tackle encounters in any order.
 
-**Mechanics Preview** covers individual abilities. The suggested responses and cast order for those three encounters still need raid verification.
+**Mechanics Preview** covers individual abilities. Use **>** in Barrow Deeps to find encounter 09. The maps suggest positions for individual mechanics. The exact sequence still needs raid verification.
 
 ## Feedback and development
 

@@ -1,7 +1,7 @@
 local _,addon=...
 local guide={
   title="Del'lynar Songwood",npc=259911,raid="BARROW DEEPS   /   10 PLAYERS",
-  preview=true,hasMap=true,mapKey="songwood",hintKey="Example spread",
+  hasMap=true,mapKey="songwood",hintKey="Example spread",
   hints={
     {"Before the pull","Agree on an intercept order and backups. Call out if you cannot take your turn."},
     {"Positioning","Leave room to spread and keep a clear lane to the current target."}
@@ -14,9 +14,9 @@ local guide={
   },
   phases={
     {name="Setup",range="Setup",rows={
-      {"Example formation","The map illustrates one possible formation. The tabs describe individual abilities, not a confirmed sequence."},
-      {"Combat log notes","Arcane Orb caused the most recorded raid damage in the sampled kills. Review the intercept order and backups before pulling."},
-      {"Time Stop","The spell stuns all players for 12 seconds. Its timing and the role of Open Portal are unconfirmed."}}},
+      {"Example formation","Split into two teams of five. Each needs a tank, a healer and three DPS. Start in the center."},
+      {"Arcane Orb","The targeted tank backs away. Three teammates step into the orb's path. The other tank taunts after impact so teams alternate."},
+      {"Inexorable Advance","Start in the middle. Run to the wall opposite the boss when he blinks. Wait for the images to dash to you, then return to center."}}},
     {name="Tempest",range="Runic Tempest",rows={
       {"Runic Tempest","The marked player damages nearby allies for 12 seconds. Keep more than 5 yards between the carrier and everyone else."},
       {"Make room","If marked, move toward open ground. If a teammate is marked, clear their path and avoid following them."}}},
@@ -38,18 +38,18 @@ guide.mapLegend={
 }
 
 guide.mapText={
-  {"Example spread","Prepare backups","Plan an intercept rotation. These examples show individual abilities in no fixed order."},
+  {"Example spread","Prepare backups","Alternate two teams of five. Swap tanks after each orb."},
   {"Runic Tempest","Red / 5 yards","Keep more than 5 yards from the marked player for 12 seconds. Any role may need room."},
-  {"Arcane Orb","Gold / Interceptors","Three different players reduce 4 charges to 1. Avoid repeat hits for 30 seconds. The tank is the example target."},
-  {"Inexorable Advance","Purple / Mana pools","Stay over 10 yards away. Wait 6 seconds for pools to fade."}
+  {"Arcane Orb","Gold / Interceptors","Three allies intercept for their tank. Swap tanks on impact. The other team takes the next orb."},
+  {"Inexorable Advance","Purple / Mana pools","Run to the opposite wall. Let the images dash to you, then return to center. Avoid the pools."}
 }
 function guide.drawings(art,caption,pin,layers)
   local spread={{1,188,51},{3,151,117},{3,225,117},{3,188,146},{2,90,183},{2,286,183},
-    {4,65,257},{4,145,294},{4,231,294},{4,311,257}}
+    {4,65,257},{1,145,294},{4,231,294},{4,311,257}}
   local orb={{1,188,320},{3,188,154},{3,188,205},{3,188,256},{2,90,183},{2,286,183},
-    {4,65,257},{4,130,294},{4,246,294},{4,311,257}}
+    {4,65,257},{1,80,200},{4,246,294},{4,311,257}}
   local safe={{1,188,235},{3,122,235},{3,254,235},{3,188,285},{2,66,253},{2,310,253},
-    {4,92,316},{4,143,316},{4,233,316},{4,284,316}}
+    {4,92,316},{1,143,316},{4,233,316},{4,284,316}}
   for i,f in ipairs(layers) do
     art(f,"ArcaneHall",188,188,376,"BACKGROUND")
     art(f,"Songwood",188,i==3 and 77 or 95,40)

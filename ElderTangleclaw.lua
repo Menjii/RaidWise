@@ -18,13 +18,13 @@ local guide={
       {"Set assignments","This example uses one tank, two healers and seven DPS. A second tank also works. Split ranged coverage so either side can get help."},
       {"Plan the finish","Reserve group healing, mitigation and burst damage for Totemic Resurgence at 30% health."}}},
     {name="2 - Totems",range="Random pair",rows={
-      {"Two random totems","Call the pair as it appears. Use single-target attacks. Among active totems, focus Fire, then Wind, Water and Earth. The map shows one example."},
+      {"Two random totems","Focus active totems with single-target attacks. Break Crushing Waters immediately, then follow the agreed order. The map shows one possible pair."},
       {"Fire and Wind","Fire pulses become more dangerous with each stack. Heal the raid between pulses. Wind speeds up melee hits on the tank. Rotate defensives and focus healing."},
       {"Water and Crushing Waters","Break the bubble itself to free a trapped player. Prioritize trapped healers immediately. Melee can rescue nearby allies while ranged cover distant targets."},
       {"Earth","Pick up Raging Rumblers. Killing the Earth totem removes its adds. Restore your spread after each switch."}}},
     {name="3 - Resurgence",range="30% health",rows={
       {"Totemic Resurgence","All four elements become active at 30%. Existing totems heal to full. If a totem is nearly dead, finish it before pushing through the threshold."},
-      {"Focus together","Use burst damage on Fire, then Wind, Water and Earth. Break bubbles on healers right away. The numbers show totem priority, not fixed spawn points."},
+      {"Focus together","Break Crushing Waters first. Default: Fire, Wind, Water, Earth. If tanks can handle faster hits, try Fire, Water, Earth, Wind."},
       {"Survive the overlap","Use raid healing for Fire and tank defensives for Wind. Collect the adds while DPS focus the totems. Keep your spacing until the boss falls."}}}
   }
 }
@@ -37,19 +37,32 @@ guide.mapLegend={
 guide.mapText={
   {"Opening spread","Chain Lightning","Keep 5+ yards between players. Preserve gaps when switching targets. Example group: one tank, two healers and seven DPS."},
   {"Example pair","Fire first, then Wind","Two random totems appear. Attack them directly. Heal through Fire pulses and protect the tank against Wind."},
-  {"Resurgence at 30%","Numbers / Totem priority","Follow the numbered order. Free trapped healers first. Spots may vary."}
+  {"Resurgence at 30%","Numbers / Totem priority","Break bubbles first. Numbers show the default. With tank cooldowns, try Fire, Water, Earth, Wind."}
 }
+-- Alternate priority for the same 30% event, not an extra phase.
+guide.phases[4]={name="Wind last",range="30% health",rows={
+  guide.phases[3].rows[1],
+  {"Wind last","Break bubbles first. Kill Fire, Water, Earth, then Wind. Cover the tank with cooldowns until Wind falls."},
+  guide.phases[3].rows[3]
+}}
+local standard=guide.mapLegend[3]
+guide.mapLegend[4]={standard[1],standard[3],standard[4],standard[2]}
+guide.mapText[4]={"Wind last","","Break bubbles first. Kill Fire, Water, Earth, then Wind. Cover the tank with cooldowns until Wind falls."}
 local players={{1,188,119},{2,55,187},{2,321,187},{3,141,175},{3,235,175},{3,188,229},{4,145,67},{4,231,67},{4,145,302},{4,231,302}}
-local totems={{"Fire",81,104},{"Wind",295,104},{"Water",295,252},{"Earth",81,252}}
+local totems={TotemFire={"Fire",81,104},TotemWind={"Wind",295,104},TotemWater={"Water",295,252},TotemEarth={"Earth",81,252}}
 function guide.drawings(art,caption,pin,layers)
   for i,f in ipairs(layers) do
     art(f,"Grove",188,188,376,"BACKGROUND")
     art(f,"Elder",188,177,44)
     for _,p in ipairs(players) do pin(f,p[1],p[2],p[3],26) end
-    for j=1,(i-1)*2 do
-      local t=totems[j]
-      art(f,"Totem"..t[1],t[2],t[3],39)
-      caption(f,t[2]-40,t[3]+21,80,j..". "..t[1],13)
+    local rank=0
+    for _,entry in ipairs(guide.mapLegend[i]) do
+      local t=totems[entry[1]]
+      if t then
+        art(f,entry[1],t[2],t[3],39)
+        rank=rank+1
+        caption(f,t[2]-40,t[3]+21,80,rank..". "..t[1],13)
+      end
     end
     caption(f,78,342,220,"ELDER TANGLECLAW",13)
   end

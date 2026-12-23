@@ -18,6 +18,7 @@ WellOfSorrow.lua
 RavusDarlissa.lua
 Songwood.lua
 Sonya.lua
+Umbrinoth.lua
 Bandalar.lua
 Battalion.lua
 Gloomlurker.lua
