@@ -35,6 +35,7 @@ end
 function addon.language() return active end
 
 function addon.setLanguage(code,save)
+  if code=="esMX" then code="esES" end
   if not addon.locales[code] then code="enUS" end
   if save then RaidWiseLanguage=code end
   if active==code then return end

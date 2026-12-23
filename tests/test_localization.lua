@@ -54,9 +54,27 @@ return function(ui,create)
   de.open()
   assert(de.find("DE  ^") and not de.find("Polski"))
   assert(create(nil,nil,"enUS",de.savedLanguage()).find("Notizen"))
-  for source in pairs(pl.addon.locales.plPL) do
-    local value=de.addon.locales.deDE[source]
-    assert(value and value~="" and (#source<=50 or value~=source),source)
+  for _,locale in ipairs({"esES","esMX"}) do
+    local es=create(nil,nil,locale)
+    assert(es.find("Mis notas") and es.find("ES  ^"))
+    es.click("A distancia")
+    es.click("Mapa inicial")
+    es.click("Estrategia")
+    es.click("2 - Vuelo")
+    assert(es.find("Esquiva lateral","Label"))
+    switch(es,"English")
+    assert(es.find("Air phase","Label"))
+    switch(es,"Español")
+    assert(es.find("Fase aérea","Label") and es.savedLanguage()=="esES")
+    assert(create(nil,nil,locale,"enUS").find("Personal Notes"))
+    assert(create(nil,nil,"enUS",es.savedLanguage()).find("Mis notas"))
+  end
+  for _,locale in ipairs({"deDE","esES"}) do
+    local entries=ui.addon.locales[locale]
+    for source in pairs(pl.addon.locales.plPL) do
+      local value=entries[source]
+      assert(value and value~="" and (#source<=50 or value~=source),locale.." / "..source)
+    end
   end
   pl.click("Barrow Deeps")
   assert(pl.find("Chillhowl") and pl.find("Ustawienie"))

@@ -7,6 +7,7 @@
 Localization.lua
 plPL.lua
 deDE.lua
+esES.lua
 Onyxia.lua
 Chillhowl.lua
 Amethrax.lua

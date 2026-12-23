@@ -55,7 +55,7 @@ local notesButton=button(-225,507,124,"Personal Notes",function()
 end)
 
 -- Open upwards so the selector fits even on the last row of the sidebar.
-local languages={{"enUS","English"},{"plPL","Polski"},{"deDE","Deutsch"}}
+local languages={{"enUS","English"},{"plPL","Polski"},{"deDE","Deutsch"},{"esES","Español"}}
 local menu
 local selector=button(-95,507,76,"",function()
   menu:SetShown(not menu:IsShown())
